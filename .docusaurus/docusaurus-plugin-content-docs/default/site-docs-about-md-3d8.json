@@ -1,0 +1,12 @@
+{
+  "unversionedId": "about",
+  "id": "about",
+  "isDocsHomePage": false,
+  "title": "Resumo",
+  "description": "Francisco de Assis de Souza Rodrigues, atualmente é full stack developer na startup Realm, trabalhou no Colégio Objetivo - Juazeiro do Norte como professor de informática, programação e robótica educacional; no Colégio Nossa Senhora de Fátima - Barbalha na função de professor de robótica educacional; é o criador do DeepNLPF um framework para integrar análise linguística e anotação semântica de documentos de texto, apoiado pelo UFPE CIn, Laboratoire d’Informatique et Systèmes - LIS Marseille França e UFRPE; membro do grupo de pesquisa Text Mining UFRPE; co-fundador e editor do site Clube dos Geeks.",
+  "source": "@site/docs/about.md",
+  "slug": "/about",
+  "permalink": "/docs/about",
+  "editUrl": "https://github.com/facebook/docusaurus/edit/master/website/docs/about.md",
+  "version": "current"
+}
