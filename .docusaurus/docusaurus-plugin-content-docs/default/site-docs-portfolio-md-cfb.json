@@ -1,0 +1,12 @@
+{
+  "unversionedId": "portfolio",
+  "id": "portfolio",
+  "isDocsHomePage": false,
+  "title": "Portfolio",
+  "description": "Aqui estão alguns dos trabalhos que desenvolvi ao longo dos anos...",
+  "source": "@site/docs/portfolio.md",
+  "slug": "/portfolio",
+  "permalink": "/docs/portfolio",
+  "editUrl": "https://github.com/facebook/docusaurus/edit/master/website/docs/portfolio.md",
+  "version": "current"
+}
