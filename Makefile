@@ -14,7 +14,7 @@ DEPLOYMENT_BRANCH ?= gh-pages
 
 .PHONY: help install deps up down restart status logs \
 	build preview serve clear deploy \
-	up-en up-fr cv-pdf clean sync-pesquisa
+	up-en up-fr cv-pdf clean sync-pesquisa sync-disciplinas-slides
 
 help: ## Lista os comandos disponíveis
 	@echo "Comandos:"
@@ -111,6 +111,10 @@ deploy: ## Publica no GitHub Pages (branch gh-pages via SSH)
 
 sync-pesquisa: ## Valida layout phd/diario → static/pesquisa (fonte única local)
 	@./scripts/sync-pesquisa-from-phd.sh
+
+sync-disciplinas-slides: ## Copia slides UniFAP (backup) → static/disciplinas-slides/ e actualiza índices
+	@./scripts/sync-disciplinas-slides.sh
+	@node scripts/gen-disciplinas-slide-lists.mjs
 
 clean: down clear ## Derruba o server e limpa cache + artefatos locais
 	rm -rf build $(PID_DIR)

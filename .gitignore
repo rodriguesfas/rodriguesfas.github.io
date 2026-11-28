@@ -28,3 +28,7 @@ tips.md
 # Workspace PhD local (admin, papers, caa, cursos, …) — não publicar
 /phd/
 .secrets/
+
+# Slides UniFAP (binários ~500MB) — sync local: make sync-disciplinas-slides
+/static/disciplinas-slides/*
+!/static/disciplinas-slides/README.md
