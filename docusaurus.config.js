@@ -113,9 +113,11 @@ const config = {
           { to: "/docs/Projetos", label: "Projetos", position: "left" },
           { to: "/publications", label: "Publicações", position: "left" },
           {
-            href: "/pesquisa/",
+            // pathname:// = carga HTML completa (static/pesquisa/), sem React Router
+            href: "pathname:///pesquisa/",
             label: "Pesquisa",
             position: "left",
+            target: "_self",
           },
           { to: "/cv", label: "CV", position: "left" },
           { to: "/trajetoria", label: "Trajetória", position: "left" },
@@ -145,7 +147,11 @@ const config = {
           {
             title: "Acadêmico",
             items: [
-              { label: "Pesquisa (diário)", href: "/pesquisa/" },
+              {
+                label: "Pesquisa (diário)",
+                href: "pathname:///pesquisa/",
+                target: "_self",
+              },
               { label: "CV", to: "/cv" },
               { label: "Trajetória", to: "/trajetoria" },
               { label: "Publicações", to: "/publications" },
