@@ -144,10 +144,10 @@ sidebar_position: 3
         <td>Schneider et al. — NestedClinBr / BioNestedNER</td>
         <td>2025/26</td>
         <td>Corpus + método NER nested</td>
-        <td>PT-BR cardio</td>
-        <td><span className="tag seed">semente</span></td>
-        <td>Nested/discontinuous — gap estrutural face a SemClinBr flat</td>
-        <td><a href="https://github.com/HAILab-PUCPR/NestedClinBr">corpus</a> · <a href="https://journals-sol.sbc.org.br/index.php/jbcs/article/view/5790">JBCS</a></td>
+        <td>126 notas cardio PT-BR; 1045 nested + 133 discontinuous</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Fecha NER complexo pt-BR; não sobe a relações→KG nem GraphRAG</td>
+        <td><a href="https://github.com/HAILab-PUCPR/NestedClinBr">corpus</a> · <a href="https://journals-sol.sbc.org.br/index.php/jbcs/article/view/5790">JBCS</a> · <a href="#s12">ficha</a></td>
       </tr>
       <tr>
         <td>S13</td>
@@ -212,7 +212,7 @@ sidebar_position: 3
     </tbody>
   </table>
 
-  <p>Próximas linhas: S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> (GraphRAG clínico, IE→KG; infra PT em <a href="/pesquisa/bibliografia">bibliografia</a> §5 / <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>). Próxima semente a fichar em profundidade: <strong>S12 NestedClinBr / BioNestedNER</strong> (gap estrutural face ao NER flat).</p>
+  <p>Próximas linhas: S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> (GraphRAG clínico, IE→KG; infra PT em <a href="/pesquisa/bibliografia">bibliografia</a> §5 / <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>). Próxima semente a fichar em profundidade: <strong>S18 REBEL-Portuguese</strong> ou eixo GraphRAG (IE→KG).</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -236,6 +236,17 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> BioBERTpt fixa o encoder NER clínico pt-BR de referência sobre SemClinBr, mas para no span flat — não cobre nested/discontinuous, extracção de relações→KG, nem consulta/raciocínio GraphRAG sobre a estrutura.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01 e S11 fichadas).</p>
+  <h2 id="s12">Ficha S12 — NestedClinBr / BioNestedNER</h2>
+  <p className="cite"><strong>Schneider et al.</strong> — <a href="https://journals-sol.sbc.org.br/index.php/jbcs/article/view/5790">Journal of the Brazilian Computer Society</a> · corpus <a href="https://github.com/HAILab-PUCPR/NestedClinBr">NestedClinBr</a> · código <a href="https://github.com/HAILab-PUCPR/BioNestedNER">BioNestedNER</a> · <a href="https://huggingface.co/datasets/pucpr-br/nestedclinbr">HF</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
+  <ul>
+    <li><strong>Problema.</strong> NER tradicional assume entidades contínuas e não sobrepostas; em texto clínico/biomédico há nested, discontinuous e multi-type, e em pt-BR faltava recurso + método para essa complexidade (SemClinBr/BioBERTpt ficam no flat).</li>
+    <li><strong>Método.</strong> IE / NER complexo (híbrido): fase 1 — Transformer encoder em formulação MRC/QA-NER (query = tipo de entidade); fase 2 — CRF multi-rótulo para nested/multi-type; variante para discontinuous. Entrega também o corpus NestedClinBr. Não é KG/RAG/LLM generativo — é extracção estruturada de menções complexas.</li>
+    <li><strong>Dataset / idioma.</strong> NestedClinBr (novo): 126 notas cardio pt-BR (de TempClinBr); 2 966 frases / 22 464 tokens; 4 167 entidades (Problem/Treatment/Test/Anatomy); 1 045 nested + 133 discontinuous; IAA F1 94,08%; split 100/26. Também eval em SemClinBr (multi-type) e, na tese, GENIA / RareDisease (EN).</li>
+    <li><strong>Métrica + resultado.</strong> Micro F1. NestedClinBr: 0,863 (+2,1% vs 2.º); SemClinBr (multi-type): 0,782 (+11,5% vs 2.º). Na tese: SOTA micro F1 em 6/9 experiências (PT + EN).</li>
+    <li><strong>Limitações (autores).</strong> NestedClinBr é pequeno e só cardio; treino QA-NER escala com o número de tipos (cada frase × t); nested/discontinuous do mesmo tipo limitados a ~2 níveis; CRF sozinho não cobre discontinuous bem; desbalanceamento entre classes só parcialmente mitigado.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Fecha o gap estrutural de menções complexas em pt-BR clínico, mas continua no nível entidade — não constrói grafo de relações operacional nem avalia consulta GraphRAG/LLM sobre a estrutura.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01, S11 e S12 fichadas).</p>
 
 </div>
