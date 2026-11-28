@@ -209,10 +209,81 @@ sidebar_position: 3
         <td>Caminho IE→KG em PT; domínio não clínico</td>
         <td><a href="https://huggingface.co/datasets/ju-resplande/rebel-pt">HF</a> · <a href="#s18">ficha</a></td>
       </tr>
+      <tr>
+        <td>S19</td>
+        <td>Edge et al. — GraphRAG</td>
+        <td>2024/25</td>
+        <td>GraphRAG (método)</td>
+        <td>Corpora privados ~1M tokens (EN)</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Âncora do método; domínio não clínico; custo de communities</td>
+        <td><a href="https://arxiv.org/abs/2404.16130">arXiv</a> · <a href="#s19">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S20</td>
+        <td>Wu et al. — MedGraphRAG</td>
+        <td>2025</td>
+        <td>GraphRAG clínico</td>
+        <td>MIMIC-IV + MedC-K/UMLS; MultiMedQA</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>SOTA GraphRAG médico EN; PT e eval de construção de grafo fracos</td>
+        <td><a href="https://aclanthology.org/2025.acl-long.1381/">ACL</a> · <a href="https://doi.org/10.18653/v1/2025.acl-long.1381">doi</a> · <a href="#s20">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S21</td>
+        <td>Zhao et al. — MedRAG (KG-elicited)</td>
+        <td>2025</td>
+        <td>RAG + KG diagnóstico</td>
+        <td>DDXPlus + CPDD (hospital)</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>KG hierárquico + RAG para diagnóstico; não PT; não GraphRAG genérico</td>
+        <td><a href="https://arxiv.org/abs/2502.04413">arXiv</a> · <a href="#s21">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S22</td>
+        <td>Scoping review — eval RAG/GraphRAG saúde</td>
+        <td>2026</td>
+        <td>Avaliação</td>
+        <td>157 estudos; 27 GraphRAG</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Eval offline dominante; construção de grafo pouco medida</td>
+        <td><a href="https://doi.org/10.2196/90046">doi</a> · <a href="#s22">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S23</td>
+        <td>MediGRAF — Hybrid Graph RAG EHR</td>
+        <td>2026</td>
+        <td>GraphRAG híbrido EHR</td>
+        <td>MIMIC-IV (10 pacientes)</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Híbrido Cypher+vector; escala n=10; EN</td>
+        <td><a href="https://arxiv.org/abs/2602.00009">arXiv</a> · <a href="#s23">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S24</td>
+        <td>Liu et al. — KG-RAG triage portal</td>
+        <td>2025</td>
+        <td>KG-RAG clínico</td>
+        <td>1020 mensagens portal (VUMC)</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>KG de protocolo de triage; não IE de prontuário PT</td>
+        <td><a href="https://doi.org/10.1093/jamia/ocaf059">doi</a> · <a href="#s24">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S25</td>
+        <td>Survey — Unifying LLMs and KGs (BioMedKLM)</td>
+        <td>2025</td>
+        <td>Survey LLM+KG</td>
+        <td>Literatura biomédica/saúde</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Mapa LLM↔KG; PT e GraphRAG clínico operacional pouco cobertos</td>
+        <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12995553/">PMC</a> · <a href="#s25">ficha</a></td>
+      </tr>
+
     </tbody>
   </table>
 
-  <p>Sementes S01–S18 fechadas em ficha completa (28/11/2026). Próximas linhas S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> — prioridade: GraphRAG clínico e IE→KG com eval em PT.</p>
+  <p>Sementes S01–S25 fechadas (28/11/2026), incluindo bloco GraphRAG/IE→KG (S19–S25). Próximo: filtrar 3–5 gaps residuais fortes e aprofundar full texts / O01–O20.</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -414,6 +485,84 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Caminho técnico IE→KG em PT; falta transferir/adaptar a texto clínico e avaliar consulta sobre o grafo.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S18 fichadas).</p>
+
+  <h2 id="s19">Ficha S19 — Edge et al. (GraphRAG)</h2>
+  <p className="cite"><strong>Edge et al.</strong> — <a href="https://arxiv.org/abs/2404.16130">arXiv:2404.16130</a> (Microsoft Research) · docs <a href="https://microsoft.github.io/graphrag/">microsoft.github.io/graphrag</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> RAG denso falha em perguntas <em>globais</em> sobre um corpus inteiro (sensemaking / QFS); métodos clássicos de QFS não escalam aos volumes indexados por RAG.</li>
+    <li><strong>Método.</strong> GraphRAG: LLM extrai entidades/relações → grafo; comunidades (Leiden) + sumários hierárquicos; resposta global por map-reduce sobre community reports (local search para perguntas entity-centric).</li>
+    <li><strong>Dataset / idioma.</strong> Corpora privados de texto (~1M tokens) em inglês; domínio geral, não clínico.</li>
+    <li><strong>Métrica + resultado.</strong> Melhorias substanciais vs RAG convencional em comprehensiveness e diversity em perguntas de sensemaking global.</li>
+    <li><strong>Limitações (autores / leitura).</strong> Construção de grafo e communities é cara; não é domínio clínico; qualidade do grafo depende do LLM extractor.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Define o método-base a especializar; falta GraphRAG sobre IE clínica pt-BR e eval de construção/artefactos intermédios.</li>
+  </ul>
+
+  <h2 id="s20">Ficha S20 — MedGraphRAG</h2>
+  <p className="cite"><strong>Wu et al.</strong> — <a href="https://aclanthology.org/2025.acl-long.1381/">ACL 2025</a> · <a href="https://doi.org/10.18653/v1/2025.acl-long.1381">doi</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> RAG médico carece de respostas evidenciáveis e de síntese holística; GraphRAG genérico liga entidades triviais e é custoso em communities.</li>
+    <li><strong>Método.</strong> Triple Graph Construction (docs utilizador ↔ papers ↔ UMLS/definições) + U-Retrieval (tags médicas, top-down + bottom-up refinement) sobre MIMIC-IV + repositório MedC-K/UMLS.</li>
+    <li><strong>Dataset / idioma.</strong> RAG data: MIMIC-IV; repo: MedC-K + UMLS + FakeHealth/PubHealth; testes MultiMedQA (9), fact-checking (2), DiverseHealth; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> vs sem retrieval: ~+10% fact-check, ~+8% QA; vs GraphRAG: ~+8% fact-check, ~+5% QA; SOTA em 11 datasets com GPT/Llama grandes; ablação Triple+U-Retrieval sobe MedQA/PubMedQA/MedMCQA.</li>
+    <li><strong>Limitações (autores).</strong> Futuro: updates em tempo real e validação em dados clínicos reais de fluxo; custo de hops/camadas; ruído se retrieval demasiado largo.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Melhor referência GraphRAG médico EN — PT-BR, IE a partir de notas clínicas e eval da qualidade do grafo construído continuam abertos.</li>
+  </ul>
+
+  <h2 id="s21">Ficha S21 — Zhao et al. (MedRAG, KG-elicited)</h2>
+  <p className="cite"><strong>Zhao, Liu, Yang &amp; Miao</strong> — <a href="https://arxiv.org/abs/2502.04413">arXiv:2502.04413</a> · código <a href="https://github.com/SNOWTEAM2023/MedRAG">SNOWTEAM2023/MedRAG</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> RAG heurístico falha a distinguir doenças com manifestações semelhantes; diagnóstico pouco específico.</li>
+    <li><strong>Método.</strong> KG diagnóstico hierárquico de 4 níveis (diferenças críticas) + retrieval de EHRs similares + reasoning no LLM; gera follow-up questions.</li>
+    <li><strong>Dataset / idioma.</strong> DDXPlus (subconjunto ~13k) + CPDD privado (dor crónica, Tan Tock Seng); inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Melhor/2.º em múltiplas métricas; L3 (especificidade) +11,32% (CPDD) e +1,23% (DDXPlus) vs 2.º; KG-elicited sobe fortemente modelos menores (ex. Mixtral L3 22%→63%).</li>
+    <li><strong>Limitações.</strong> KG por base de dados; modelos pequenos podem degradar L1 com conhecimento granular; CPDD privado.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Mostra valor de KG estruturado no diagnóstico — paralelo à tese IE→grafo; falta transferência a prontuário PT e a consulta GraphRAG multi-hop.</li>
+  </ul>
+
+  <h2 id="s22">Ficha S22 — Eval RAG/GraphRAG em saúde (scoping)</h2>
+  <p className="cite"><a href="https://doi.org/10.2196/90046">J Med Internet Res / doi:10.2196/90046</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13432247/">PMC</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Práticas de avaliação de RAG e GraphRAG em saúde são heterogéneas; dificulta comparar readiness clínica.</li>
+    <li><strong>Método.</strong> Scoping review (PRISMA-ScR) até mai/2026; PubMed, WoS, IEEE, ACM, arXiv, medRxiv.</li>
+    <li><strong>Dataset / idioma.</strong> 157 estudos; 27 GraphRAG; literatura EN.</li>
+    <li><strong>Métrica + resultado.</strong> 89,2% só offline; retrieval-layer independente 29,9%; grounding/faithfulness 26,1%; verificação fina 14%; safety formal 28,7%; em GraphRAG: artefactos intermédios 40,7%, construção do grafo 22,2%.</li>
+    <li><strong>Limitações (autores).</strong> Definições inconsistentes; pouca eval prospectiva/workflow; GraphRAG ainda exploratório em número.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Agenda de eval: medir construção do grafo, paths/provenance e segurança — obrigatório num contributo GraphRAG clínico PT.</li>
+  </ul>
+
+  <h2 id="s23">Ficha S23 — MediGRAF</h2>
+  <p className="cite"><strong>MediGRAF</strong> — <a href="https://arxiv.org/abs/2602.00009">arXiv:2602.00009</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> EHR mistura estruturado e narrativa; soluções isolam SQL/Cypher ou vector search e falham a integrar ambos para QA do percurso do doente.</li>
+    <li><strong>Método.</strong> Hybrid Graph RAG: Neo4j Text2Cypher + embeddings sobre narrativa; consultas NL sobre jornada do paciente.</li>
+    <li><strong>Dataset / idioma.</strong> 10 pacientes MIMIC-IV → 5 973 nós / 5 963 relações; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Queries simples/médias: hybrid 100% accuracy/recall vs Cypher-only 80% / 51,6%; complexas: qualidade média 4,25/5, zero violações de segurança (n=10 expert).</li>
+    <li><strong>Limitações.</strong> Escala n=10; precisão N/A no hybrid (respostas enriquecidas); preprint.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Híbrido estruturado+texto é direcção certa para prontuário; falta escala, PT e grafo construído a partir de IE clínica.</li>
+  </ul>
+
+  <h2 id="s24">Ficha S24 — KG-RAG triage (portal messages)</h2>
+  <p className="cite"><strong>Liu et al. (JAMIA)</strong> — <a href="https://doi.org/10.1093/jamia/ocaf059">doi:10.1093/jamia/ocaf059</a> · <a href="https://academic.oup.com/jamia/article/32/6/1032/8112816">JAMIA 2025</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Mensagens de portal podem indicar emergência; precisa triage automático seguro.</li>
+    <li><strong>Método.</strong> Quatro setups: prompt-only, naïve RAG, KG-RAG local search, KG-RAG global search; KG a partir de livro de triage (225 protocolos).</li>
+    <li><strong>Dataset / idioma.</strong> 1020 mensagens Vanderbilt (2022–2023); inglês.</li>
+    <li><strong>Métrica + resultado.</strong> KG-RAG global: accuracy 0,99; sensitivity 0,98; specificity 0,99 — melhor que LLM sem retrieval e naïve RAG.</li>
+    <li><strong>Limitações (autores).</strong> Expandir o KG e deploy para medir impacto em outcomes; domínio triage ≠ IE longitudinal de prontuário.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Evidência de que KG-RAG supera RAG denso numa tarefa clínica de segurança; arquitectura transferível, dados/idioma não.</li>
+  </ul>
+
+  <h2 id="s25">Ficha S25 — Survey BioMedKLM (LLMs ∪ KGs)</h2>
+  <p className="cite"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12995553/">PMC12995553</a> · KDD 2025 proceedings.</p>
+  <ul>
+    <li><strong>Problema.</strong> LLMs falham em factualidade/raciocínio rigoroso em biomedicina; KGs sozinhos não cobrem geração; falta framework unificador.</li>
+    <li><strong>Método.</strong> Survey / framework BioMedKLM: dados (construir KG), modelo (LLM+conhecimento), aplicações; cobre extracção, grounding, reasoning.</li>
+    <li><strong>Dataset / idioma.</strong> Literatura do domínio (EN predominante).</li>
+    <li><strong>Métrica + resultado.</strong> Síntese conceptual — inventaria linhas LLM→KG, KG→LLM e aplicações; não é benchmark único.</li>
+    <li><strong>Limitações.</strong> Amplitude alta; GraphRAG clínico operacional e PT-BR ficam nas margens.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Mapa do campo LLM↔KG; posiciona a tese na junção IE clínica → grafo → consulta, com eval em PT.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S25; bloco GraphRAG S19–S25).</p>
 
 </div>
