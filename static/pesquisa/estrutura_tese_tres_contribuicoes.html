@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estrutura da tese — três contribuições</title>
+  <style>
+    :root {
+      --fg: #1a1a1a; --muted: #555; --border: #d0d0d0; --bg: #fafafa;
+      --card: #fff; --link: #0b57d0; --accent: #1a5f4a; --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--fg); background:var(--bg); font:16px/1.55 "Libertinus Serif","Source Serif 4","Georgia",serif; }
+    main { max-width:none; margin:0 auto; padding:2.5rem 3.5rem 4rem; }
+    h1 { font-size:1.65rem; line-height:1.25; margin:0 0 0.4rem; }
+    .meta { color:var(--muted); font-size:0.95rem; margin-bottom:0.75rem; }
+    a { color:var(--link); }
+    h2 { font-size:1.2rem; margin:2rem 0 0.75rem; padding-bottom:0.35rem; border-bottom:1px solid var(--border); }
+    p { margin:0.85rem 0; text-align:justify; }
+    ul, ol { margin:0.5rem 0 0.85rem 1.25rem; padding:0; }
+    li { margin:0.35rem 0; }
+    .box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); padding:1rem 1.15rem; margin:1rem 0 1.5rem; }
+    .box.warn { border-left-color:var(--warn); }
+    .box p { margin:0.45rem 0; }
+    .box p:first-child { margin-top:0; } .box p:last-child { margin-bottom:0; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.85rem 0 1.25rem; background:var(--card); }
+    th, td { border:1px solid var(--border); padding:0.4rem 0.5rem; text-align:left; vertical-align:top; }
+    th { background:#f0f0f0; }
+    .foot { margin-top:2.75rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.88rem; }
+  </style>
+  <link rel="stylesheet" href="assets/diario.css">
+</head>
+<body class="diario">
+<main>
+  <h1>Estrutura da tese — três contribuições</h1>
+  <p class="meta">Esqueleto metodológico do doutorado · alinhado a <a href="metodologia_wazlawick.html">Wazlawick</a> · 13/11/2026</p>
+
+  <div class="box">
+    <p>O doutorado organiza-se em <strong>três contribuições</strong> ao longo do ciclo (~4 anos). O enunciado fino do problema ainda se aprofunda (ordem de meses), mas o formato do entregável científico já está definido: não basta «um sistema» nem «um assistente clínico».</p>
+  </div>
+
+  <h2>As três contribuições</h2>
+  <table>
+    <thead>
+      <tr><th>#</th><th>Contribuição</th><th>Forma</th><th>Critério de maturidade</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td>
+        <td>Mapa do estado da arte</td>
+        <td>Artigo de revisão (<em>survey</em>), tipicamente 30–40 páginas; literatura recente (a partir de ~2022); protocolo de revisão aceite na comunidade</td>
+        <td>Cobertura da técnica, do domínio e da intersecção; sem «não encontrei nada»</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Diagnóstico experimental</td>
+        <td>Análise minuciosa de abordagens existentes nos mesmos protocolos / datasets</td>
+        <td>Lacunas medidas (classes de erro, regimes em que falham), não só ranking de leaderboard</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Método inédito</td>
+        <td>Proposta nova, avaliada em <strong>≥3 conjuntos de dados</strong>, comparada ao estado da arte</td>
+        <td>«Presumivelmente melhor» (e, se houver teste-padrão, «reconhecidamente melhor») — Wazlawick</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="box warn">
+    <p>A contribuição&nbsp;1 (survey) vem <strong>antes</strong> de fechar o objectivo fino da contribuição&nbsp;3. Levantamento exaustivo na intersecção evita contestação na qualificação por literatura omitida. Trabalho do survey: pasta <a href="survey/index.html">survey/</a>. A <a href="revisao_exploratoria_gaps_llm_saude.html">revisão exploratória</a> e a <a href="estrategia_benchmarks_desafios.html">estratégia por benchmarks</a> alimentam o survey; não o substituem.</p>
+  </div>
+
+  <h2>Direcção de trabalho em aprofundamento</h2>
+  <p>Linha prioritária em estudo: <strong>grafos de conhecimento e representação semântica no domínio clínico</strong> — da extracção de informação em texto médico à construção de um grafo estruturado (orientado por ontologias / esquemas), com etapas posteriores de mineração, perfilagem, embeddings e raciocínio sobre relações que o RAG por fragmentos de texto não cobre bem.</p>
+  <ul>
+    <li>Extracção → grafo: há literatura consolidada; sozinha raramente sustenta doutorado.</li>
+    <li>Análise do grafo, embeddings, similaridade e perguntas complexas sobre o historial: candidato a núcleo da contribuição&nbsp;3 — a delimitar com evidência.</li>
+    <li>Contraste experimental obrigatório com RAG convencional (chunk + LLM) e com baselines de extracção — ver também linha O11 na <a href="matriz_oportunidades.html">matriz</a>.</li>
+  </ul>
+  <p>Base experimental inicial em preparação: dataset clínico com entidades e relações anotadas (acesso via colaboração de pesquisa; detalhes e URL no registo administrativo). O survey e a contribuição&nbsp;2 dirão se o problema residual nesse dataset (e em ≥2 outros) justifica o método novo.</p>
+
+  <h2>O que isto não resolve ainda</h2>
+  <ul>
+    <li>Objectivo em forma «demonstrar que…» (Wazlawick) — depende do survey + erros medidos.</li>
+    <li>Escolha definitiva entre propostas A–C e o eixo de grafos — podem <em>fundir-se</em> (grafo como representação longitudinal/rastreável), não são necessariamente rivais.</li>
+    <li>Idioma e disponibilidade: PT-BR vs. corpora anotados noutras línguas; generalização a medir.</li>
+  </ul>
+
+  <p class="foot"><a href="temas_clinico_llm.html">propostas</a> · <a href="metodologia_wazlawick.html">metodologia</a> · <a href="matriz_oportunidades.html">matriz</a> · <a href="bibliografia.html">bibliografia</a>. Nota de 13/11/2026.</p>
+</main>
+<script src="assets/nav.js" defer></script>
+</body>
+</html>
