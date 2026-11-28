@@ -279,11 +279,81 @@ sidebar_position: 3
         <td>Mapa LLM↔KG; PT e GraphRAG clínico operacional pouco cobertos</td>
         <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12995553/">PMC</a> · <a href="#s25">ficha</a></td>
       </tr>
+      <tr>
+        <td>S26</td>
+        <td>GraphRAG-ADR</td>
+        <td>2026</td>
+        <td>GraphRAG + extracção ADR</td>
+        <td>PsyTAR; MedDRA/SIDER/CADEC</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>GraphRAG para IE de narrativas (EN); não PT nem construção longitudinal</td>
+        <td><a href="https://doi.org/10.1186/s13040-026-00597-3">doi</a> · <a href="#s26">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S27</td>
+        <td>Sesen et al. — RAG vs GraphRAG CDS (CKD)</td>
+        <td>2026</td>
+        <td>Eval GraphRAG clínico</td>
+        <td>Guidelines CKD; 70 casos sintéticos</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>GraphRAG ↑ especificidade, não correctness vs RAG; EN</td>
+        <td><a href="https://doi.org/10.1136/bmjdh-2026-000041">doi</a> · <a href="#s27">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S28</td>
+        <td>MedKGent — KG médico temporal</td>
+        <td>2025/26</td>
+        <td>Construção IE→KG (literatura)</td>
+        <td>~10M abstracts PubMed; 2,97M triplos</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Maior KG LLM médico temporal; fonte literatura, não prontuário PT</td>
+        <td><a href="https://doi.org/10.1038/s41746-026-03058-7">doi</a> · <a href="https://arxiv.org/abs/2508.12393">arXiv</a> · <a href="#s28">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S29</td>
+        <td>AMG-RAG</td>
+        <td>2025</td>
+        <td>Graph-RAG agentic QA</td>
+        <td>MEDQA / MEDMCQA</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Construção+update automático de KG médico; benchmarks QA EN</td>
+        <td><a href="https://arxiv.org/abs/2502.13010">arXiv</a> · <a href="#s29">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S30</td>
+        <td>MED-COPILOT</td>
+        <td>2026</td>
+        <td>GraphRAG + casos similares</td>
+        <td>WHO/NICE KG; 36k casos MIMIC/Synthea</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>GraphRAG de guidelines + analogia de pacientes; EN</td>
+        <td><a href="https://arxiv.org/abs/2603.00460">arXiv</a> · <a href="#s30">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S31</td>
+        <td>medIKAL</td>
+        <td>2024</td>
+        <td>LLM+KG diagnóstico EMR</td>
+        <td>EMR chinês open-source</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>KG assiste LLM em diagnóstico; não PT; não GraphRAG genérico</td>
+        <td><a href="https://arxiv.org/abs/2406.14326">arXiv</a> · <a href="#s31">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S32</td>
+        <td>Trust the Edge — audit KG causal clínico</td>
+        <td>2026</td>
+        <td>Eval construção de grafo</td>
+        <td>328 839 altas MIMIC-IV; SemMedDB</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Mostra que sinais de validação de KG text-mined são fracos — agenda de eval</td>
+        <td><a href="https://arxiv.org/abs/2610.24390">arXiv</a> · <a href="#s32">ficha</a></td>
+      </tr>
 
     </tbody>
   </table>
 
-  <p>Sementes S01–S25 fechadas (28/11/2026), incluindo bloco GraphRAG/IE→KG (S19–S25). Próximo: filtrar 3–5 gaps residuais fortes e aprofundar full texts / O01–O20.</p>
+  <p>Sementes S01–S25 + 1.ª triagem string A → S26–S32 (28/11/2026). Próximo: continuar triagem A (fila incerto), ACM/IEEE, depois filtrar 3–5 gaps vs O01–O20.</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -563,6 +633,83 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Mapa do campo LLM↔KG; posiciona a tese na junção IE clínica → grafo → consulta, com eval em PT.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S25; bloco GraphRAG S19–S25).</p>
+  <h2 id="s26">Ficha S26 — GraphRAG-ADR</h2>
+  <p className="cite"><strong>Elbiach, Nfaoui &amp; Grissette</strong> — <a href="https://doi.org/10.1186/s13040-026-00597-3">BioData Mining, 2026</a> · PMID <a href="https://pubmed.ncbi.nlm.nih.gov/43021354/">43021354</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Extrair ADR de narrativas de pacientes é difícil (linguagem informal, gap face a terminologia padrão); LLMs só textuais não usam conhecimento biomédico estruturado.</li>
+    <li><strong>Método.</strong> GraphRAG-ADR: grafo dirigido atribuído (MedDRA + SIDER + expressões CADEC) + retrieval híbrido (similaridade semântica + estrutura) → contexto para o LLM alinhar expressões a conceitos ADR.</li>
+    <li><strong>Dataset / idioma.</strong> Eval em PsyTAR; recursos EN (MedDRA/SIDER/CADEC).</li>
+    <li><strong>Métrica + resultado.</strong> Strict F1 73,02%; relaxed F1 83,11% — supera baselines no mesmo protocolo.</li>
+    <li><strong>Limitações.</strong> Foco ADR/farmacovigilância; não cobre prontuário multipropósito nem PT.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Mostra GraphRAG a servir IE (não só QA) — paralelo útil; falta transferência a notas clínicas pt-BR e a relações para além de ADR.</li>
+  </ul>
+
+  <h2 id="s27">Ficha S27 — RAG vs GraphRAG CDS (CKD)</h2>
+  <p className="cite"><strong>Sesen, Yeung &amp; Asgari</strong> — <a href="https://doi.org/10.1136/bmjdh-2026-000041">BMJ Digital Health &amp; AI, 2026</a> · PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42990834/">42990834</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> LLMs sem grounding são pouco fiáveis para CDS; falta comparar RAG vector vs GraphRAG em guidelines clínicas reais.</li>
+    <li><strong>Método.</strong> Três setups: GPT-4o baseline, RAG com índice vectorial, GraphRAG (KG-enhanced) sobre guidelines de CKD; 9 perguntas clínicas × coorte sintética de 70 pacientes.</li>
+    <li><strong>Dataset / idioma.</strong> Guidelines CKD + casos sintéticos; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> RAG com melhor correctness avaliada por clínicos; GraphRAG sobe especificidade ao paciente sem ganho correspondente de correctness; trade-off especificidade↔clareza ligado ao comprimento; κ clínico–LLM 0,13–0,97 conforme tipo de tarefa.</li>
+    <li><strong>Limitações (autores).</strong> Escopo do guideline indexado; eval aberta com baixa concordância; governança clínica necessária.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Evidência directa de que «GraphRAG ≠ automaticamente melhor» em CDS — reforça a necessidade de eval de artefacto (grafo + resposta) e não só de QA; ainda EN / guidelines, não IE de prontuário PT.</li>
+  </ul>
+
+  <h2 id="s28">Ficha S28 — MedKGent</h2>
+  <p className="cite"><strong>Zhang et al.</strong> — <a href="https://doi.org/10.1038/s41746-026-03058-7">npj Digital Medicine, 2026</a> · <a href="https://arxiv.org/abs/2508.12393">arXiv:2508.12393</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Construção de KG médico a partir da literatura não escala nem modela dinâmica temporal do conhecimento.</li>
+    <li><strong>Método.</strong> Dois agentes LLM: Extractor (triplos + confiança) e Constructor (integração temporal, reforço, resolução de conflitos); actualização diária.</li>
+    <li><strong>Dataset / idioma.</strong> &gt;10M abstracts PubMed (1975–2023) → 156 275 entidades / 2 971 384 triplos; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Validade de triplos ~90% (auto + expert); KG melhora RAG em 5 LLMs × 7 benchmarks de QA médico.</li>
+    <li><strong>Limitações.</strong> Fonte = literatura, não narrativa de EHR; idioma EN; custo de pipeline agentic.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Referência forte de IE→KG temporal com eval de validade do triplo — o análogo em notas clínicas pt-BR (e eval de construção sobre SemClinBr-like) continua aberto.</li>
+  </ul>
+
+  <h2 id="s29">Ficha S29 — AMG-RAG</h2>
+  <p className="cite"><strong>Rezaei et al.</strong> — <a href="https://arxiv.org/abs/2502.13010">arXiv:2502.13010</a> (Agentic Medical Graph-RAG).</p>
+  <ul>
+    <li><strong>Problema.</strong> Conhecimento médico evolui; actualizar recursos de domínio à mão não acompanha; LLMs sozinhos ficam desactualizados.</li>
+    <li><strong>Método.</strong> AMG-RAG: construção/actualização automática de KG médico + reasoning + evidência externa (PubMed, WikiSearch).</li>
+    <li><strong>Dataset / idioma.</strong> MEDQA, MEDMCQA; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> F1 74,1% MEDQA; accuracy 66,34% MEDMCQA — supera modelos comparáveis e alguns 10–100× maiores, sem ↑ overhead computacional reportado.</li>
+    <li><strong>Limitações.</strong> Benchmarks de exame, não prontuário multipropósito; preprint.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Linha agentic de manter KG vivo é útil para a tese; falta o elo IE clínica PT → grafo auditável.</li>
+  </ul>
+
+  <h2 id="s30">Ficha S30 — MED-COPILOT</h2>
+  <p className="cite"><strong>Chen et al.</strong> — <a href="https://arxiv.org/abs/2603.00460">arXiv:2603.00460</a> · demo <a href="https://huggingface.co/spaces/Cryo3978/Med_GraphRAG">HF Spaces</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> CDS exige guidelines + trajectórias de casos semelhantes; LLMs alucinam e lidam mal com documentos longos estruturados.</li>
+    <li><strong>Método.</strong> GraphRAG sobre KG de guidelines WHO/NICE (comunidades) + retrieval híbrido de pacientes similares (semântico+keyword) a partir de 36 000 casos (MIMIC-IV SOAP + Synthea).</li>
+    <li><strong>Dataset / idioma.</strong> Guidelines + MIMIC/Synthea; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Superam LLM paramétrico e RAG standard em completude de notas e QA médico (fidelidade + accuracy de raciocínio).</li>
+    <li><strong>Limitações.</strong> Preprint; KG de guideline ≠ grafo extraído de IE de prontuário.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Arquitectura dual (guideline-graph + analogia de casos) é um padrão a contrastar; idioma e construção a partir de IE PT ficam de fora.</li>
+  </ul>
+
+  <h2 id="s31">Ficha S31 — medIKAL</h2>
+  <p className="cite"><strong>Jia, Duan, Song &amp; Wang</strong> — <a href="https://arxiv.org/abs/2406.14326">arXiv:2406.14326</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> EMRs complexos e redundantes dificultam diagnóstico por LLM; falta integrar KG como assistente do raciocínio.</li>
+    <li><strong>Método.</strong> medIKAL: pesos por tipo de entidade no EMR → localização de doenças candidatas no KG; fusão residual diagnóstico-LLM ⊕ paths do KG; rerank por caminho + prompt fill-in-the-blank.</li>
+    <li><strong>Dataset / idioma.</strong> Novo corpus EMR chinês open-source (experiências reportadas pelos autores).</li>
+    <li><strong>Métrica + resultado.</strong> Melhoria do diagnóstico clínico vs baselines LLM no dataset chinês (detalhe numérico no paper).</li>
+    <li><strong>Limitações.</strong> Domínio chinês; não é GraphRAG de comunidades; foco diagnóstico pontual.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Caso não-EN de LLM+KG sobre EMR — reforça que o buraco em pt-BR clínico estruturado permanece.</li>
+  </ul>
+
+  <h2 id="s32">Ficha S32 — Trust the Edge (audit de KG causal clínico)</h2>
+  <p className="cite"><strong>Lan et al.</strong> — <a href="https://arxiv.org/abs/2610.24390">arXiv:2610.24390</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Sistemas de RAG causal clínico usam KG minerados de notas, mas asserções extraídas são só <em>candidatas</em> — falta audit de suporte EHR e de direcção.</li>
+    <li><strong>Método.</strong> Grafo dirigido candidato a partir de 328 839 altas MIMIC-IV (LLM + normalização UMLS); três sinais vs SemMedDB: lift de co-ocorrência intra-admissão, precedência temporal por códigos entre admissões, corroboração literária.</li>
+    <li><strong>Dataset / idioma.</strong> MIMIC-IV; inglês; referência SemMedDB.</li>
+    <li><strong>Métrica + resultado.</strong> Lift filtra co-menções sem suporte mas não prova causalidade; ordem de códigos = sinal fraco de direcção (54,2% acordo SemMedDB vs 69,4% do extractor no mesmo subconjunto); literatura cobre só 30,4% das relações candidatas.</li>
+    <li><strong>Limitações.</strong> Preprint; foco causal / SemMedDB; não GraphRAG end-to-end.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Âncora metodológica para <em>avaliar a construção do grafo</em> (não só a resposta final) — exactamente o buraco assinalado na scoping S22; aplicar o mesmo rigor a IE→KG em PT.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S32; triagem A → S26–S32).</p>
 
 </div>
