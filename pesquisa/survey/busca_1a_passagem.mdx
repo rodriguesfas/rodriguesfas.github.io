@@ -27,7 +27,7 @@ sidebar_position: 4
       <tr><td>arXiv</td><td>B</td><td><strong>84</strong></td><td>idem</td></tr>
       <tr><td>arXiv</td><td>C</td><td><strong>15</strong></td><td>idem; volume baixo — útil</td></tr>
       <tr><td>ACL Anthology</td><td>A/C (exploratória)</td><td>não contado API</td><td>Hits relevantes manuais: MedGraphRAG, MED-COPILOT, AMG-RAG, medIKAL; PT: BRATECA, SemClinBr-citas, PROPOR 2026 (anafilaxia; narrativas→ontologia)</td></tr>
-      <tr><td>ACM DL / IEEE</td><td>A</td><td>pendente</td><td>Correr na próxima sessão (login / export)</td></tr>
+      <tr><td>ACM DL / IEEE</td><td>A</td><td>amostral (web)</td><td>Sem export RIS completo (paywall); triagem §8</td></tr>
       <tr><td>Google Scholar</td><td>—</td><td>—</td><td>Só snowball após triagem (protocolo)</td></tr>
     </tbody>
   </table>
@@ -107,11 +107,26 @@ sidebar_position: 4
     </tbody>
   </table>
 
-  <h2>8. Próximos passos</h2>
+  <h2>8. ACM DL / IEEE / BRACIS / PROPOR (amostral string A+C)</h2>
+  <table>
+    <thead>
+      <tr><th>Decisão</th><th>Trabalho</th><th>Nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Já fichado</td><td>MedRAG (WWW’25); BioMedKLM (KDD’25)</td><td>S21 / S25</td></tr>
+      <tr><td><strong>Incluir</strong></td><td>Baptista &amp; Garcia GraphRAG EHR FHIR (BRACIS 2025)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s48">S48</a></td></tr>
+      <tr><td><strong>Incluir</strong> (PROPOR/PhysioNet)</td><td>BRATECA; narrativas→ontologia; anafilaxia; NormaTex-MapSNOMED; DATASUS KG</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s43">S43</a>–<a href="/pesquisa/survey/matriz_artigos#s47">S47</a></td></tr>
+      <tr><td>Incerto / snowball</td><td>EMERGE (CIKM’24); JBI ontology-grounded GraphRAG 2026; EagleCare ICU-KG; MGPRAG (IEEE Access); ClinicalGraph (IEEE)</td><td>EN; prioridade baixa face a G1–G3</td></tr>
+      <tr><td>Excluir</td><td>Graph RAG MeSH/MedQA genérico sem IE de notas</td><td>Redundante com S19–S21</td></tr>
+    </tbody>
+  </table>
+  <p>Export RIS completo ACM/IEEE continua desejável para auditoria; a amostragem web + ACL/PROPOR já cobriu os hits alinhados ao recorte.</p>
+
+  <h2>9. Próximos passos</h2>
   <ol>
-    <li>ACM/IEEE A; snowball leve a partir de S26–S42.</li>
-    <li>PROPOR 2026 / BRATECA se ainda fora da matriz.</li>
-    <li>Sintetizar eixos e filtrar 3–5 gaps vs O01–O20.</li>
+    <li>Snowball leve a partir de S39–S48 (1–2 rondas).</li>
+    <li>Escrever secções de síntese do artigo a partir de <a href="/pesquisa/survey/gaps_residuais">gaps residuais</a> G1–G4.</li>
+    <li>Opcional: export RIS ACM/IEEE para fechar N auditável.</li>
   </ol>
 
   <p className="foot"><a href="/pesquisa/survey/">índice survey</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a>. 28/11/2026.</p>
