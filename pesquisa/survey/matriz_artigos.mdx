@@ -449,11 +449,71 @@ sidebar_position: 3
         <td>RE fora do EN; não PT; não sobe a KG operacional</td>
         <td><a href="https://arxiv.org/abs/2601.09367">arXiv</a> · <a href="#s42">ficha</a></td>
       </tr>
+      <tr>
+        <td>S43</td>
+        <td>BRATECA</td>
+        <td>2022</td>
+        <td>Corpus EHR pt-BR (escala)</td>
+        <td>&gt;70k admissões; &gt;2,5M notas</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Escala MIMIC-like BR; sem gold IE/KG</td>
+        <td><a href="https://doi.org/10.13026/ay8n-qf21">doi</a> · <a href="#s43">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S44</td>
+        <td>Narrativas→ontologia (PROPOR)</td>
+        <td>2026</td>
+        <td>Ontologia leve pt-BR</td>
+        <td>Derivada de anotações de corpus</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Fecha schema ontológico leve; não GraphRAG/eval</td>
+        <td><a href="https://aclanthology.org/2026.propor-2.20/">ACL</a> · <a href="#s44">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S45</td>
+        <td>Corpus anafilaxia pt-BR</td>
+        <td>2026</td>
+        <td>Classificação documental</td>
+        <td>969 notas; ~5% positivos</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Tarefa estreita; inclui fatia SemClinBr</td>
+        <td><a href="https://aclanthology.org/2026.propor-2.15/">ACL</a> · <a href="#s45">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S46</td>
+        <td>NormaTex-MapSNOMED</td>
+        <td>2026</td>
+        <td>Normalização→SNOMED</td>
+        <td>Narrativas clínicas PT-BR</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Elo terminológico; não RE→KG</td>
+        <td><a href="https://aclanthology.org/2026.propor-1.115/">ACL</a> · <a href="#s46">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S47</td>
+        <td>DATASUS RTS → KG RDF</td>
+        <td>2026</td>
+        <td>KG terminológico BR</td>
+        <td>~1,4M triplos</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>KG de terminologia DATASUS, não IE de notas</td>
+        <td><a href="https://aclanthology.org/2026.propor-1.90/">ACL</a> · <a href="#s47">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S48</td>
+        <td>Baptista &amp; Garcia — GraphRAG EHR (BRACIS)</td>
+        <td>2025</td>
+        <td>GraphRAG sobre FHIR</td>
+        <td>Dados sintéticos FHIR; 5 LLMs</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>GraphRAG EHR no Brasil; sintético/EN schema FHIR</td>
+        <td><a href="https://sol.sbc.org.br/index.php/bracis/article/view/40804">BRACIS</a> · <a href="#s48">ficha</a></td>
+      </tr>
 
     </tbody>
   </table>
 
-  <p>S01–S42 (28/11/2026): A+C+1.ª B (S39–S42). Próximo: ACM/IEEE; síntese 3–5 gaps vs O01–O20.</p>
+  <p>S01–S48 (28/11/2026). Gaps residuais filtrados em <a href="/pesquisa/survey/gaps_residuais">gaps residuais</a>.</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -920,6 +980,73 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Mostra que RE clínico cross-lingual é viável fora do EN — reforça a urgência de um eixo PT-BR equivalente (SemClinBr relações → grafo).</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S42).</p>
+
+  <h2 id="s43">Ficha S43 — BRATECA</h2>
+  <p className="cite"><strong>Dias &amp; Ulbrich</strong> — <a href="https://doi.org/10.13026/ay8n-qf21">PhysioNet, 2022</a> · <a href="https://physionet.org/content/brateca/1.1/">physionet.org/brateca</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Datasets clínicos em escala são quase só EN (MIMIC); falta colecção nacional BR para AI clínica em português.</li>
+    <li><strong>Método.</strong> Extracção de 10 hospitais (2 estados), desidentificação (Bi-LSTM-CRF nomes F1 0,94 + revisão; datas por regex/shift); 5 tabelas ligadas por IDs.</li>
+    <li><strong>Dataset / idioma.</strong> &gt;70 000 admissões / ~53k adultos; &gt;2,5M notas livres + exames + prescrições; pt-BR; acesso credenciado.</li>
+    <li><strong>Métrica + resultado.</strong> Recurso (não benchmark IE); usado em desidentificação e detecção de outliers de prescrição pelos autores.</li>
+    <li><strong>Limitações.</strong> Sem gold de entidades/relações; notas não são SemClinBr; acesso restrito.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Escala para pré-treino/IR em pt-BR — não substitui corpus anotado para IE→KG; candidato a dataset «em bruto» se houver parceria de anotação.</li>
+  </ul>
+
+  <h2 id="s44">Ficha S44 — Narrativas clínicas → ontologia (PROPOR)</h2>
+  <p className="cite"><strong>Oliveira &amp; Rodrigues</strong> — <a href="https://aclanthology.org/2026.propor-2.20/">PROPOR 2026</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Corpora anotados em pt-BR têm esquemas flat; falta estrutura semântica alinhável a terminologias para interoperabilidade.</li>
+    <li><strong>Método.</strong> Ontologia de domínio leve (entidades, qualificadores contextuais, relações) derivada das anotações do corpus e alinhada conceptualmente a standards.</li>
+    <li><strong>Dataset / idioma.</strong> Narrativas clínicas pt-BR (a partir de corpus anotado existente).</li>
+    <li><strong>Métrica + resultado.</strong> Infraestrutura: normalização, busca semântica, anotação guiada por ontologia — não é eval GraphRAG.</li>
+    <li><strong>Limitações.</strong> Ontologia leve; não demonstra consulta multi-hop nem construção automática a escala.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Passo schema em PT — falta o pipeline IE→instâncias→consulta/eval (o buraco O11 em português).</li>
+  </ul>
+
+  <h2 id="s45">Ficha S45 — Corpus anafilaxia pt-BR</h2>
+  <p className="cite"><strong>Machado et al.</strong> — <a href="https://aclanthology.org/2026.propor-2.15/">PROPOR 2026</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Detecção automática de anafilaxia em narrativas exige corpus rotulado; recursos PT escassos.</li>
+    <li><strong>Método.</strong> 969 narrativas (sintéticas + casos reescritos + fatia SemClinBr); rótulo presença/ausência por alergologistas; prevalência ~5%.</li>
+    <li><strong>Dataset / idioma.</strong> pt-BR; classificação documental.</li>
+    <li><strong>Métrica + resultado.</strong> Recurso reutilizável para classificação/IE/LM no domínio.</li>
+    <li><strong>Limitações.</strong> Tarefa binária estreita; mistura sintético/real.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Útil como dataset de aplicação; não fecha KG/GraphRAG.</li>
+  </ul>
+
+  <h2 id="s46">Ficha S46 — NormaTex-MapSNOMED</h2>
+  <p className="cite"><strong>Araujo, Moro &amp; Martinez</strong> — <a href="https://aclanthology.org/2026.propor-1.115/">PROPOR 2026</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Mapear termos clínicos pt-BR a <a href="https://www.snomed.org/">SNOMED CT</a> é difícil fora do inglês.</li>
+    <li><strong>Método.</strong> Componente NormaTex: LLM com prompt estruturado atribui termos já extraídos a categorias alinhadas a SNOMED; eval lexical (Levenshtein), contextual (BERT) e semântica (LLM).</li>
+    <li><strong>Dataset / idioma.</strong> Narrativas clínicas em português.</li>
+    <li><strong>Métrica + resultado.</strong> Eval LLM supera baselines lexical/contextual; doenças &gt; sintomas em precisão.</li>
+    <li><strong>Limitações.</strong> Assume termos já extraídos; categorias ≠ ligação completa a códigos SNOMED; não RE.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Elo de normalização necessário a qualquer KG clínico PT — complementar a IE, não substitui construção/consulta de grafo.</li>
+  </ul>
+
+  <h2 id="s47">Ficha S47 — DATASUS RTS → KG RDF</h2>
+  <p className="cite"><strong>Pires, Griebler &amp; Meneguzzi</strong> — <a href="https://aclanthology.org/2026.propor-1.90/">PROPOR 2026</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Terminologia DATASUS em formato relacional limita interoperabilidade e consulta semântica.</li>
+    <li><strong>Método.</strong> Engenharia de conhecimento (NeOn Scenario 2) → KG RDF/OWL W3C a partir do repositório de terminologia em saúde.</li>
+    <li><strong>Dataset / idioma.</strong> ~1,4M triplos (~700k por inferência lógica); português.</li>
+    <li><strong>Métrica + resultado.</strong> Recurso fundacional para query estrutural/semântica em PT.</li>
+    <li><strong>Limitações.</strong> KG de terminologia/admin, não de narrativas de prontuário.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Mostra capacidade BR de KG formal em saúde — o gap permanece na instanciação a partir de texto clínico (IE→grafo do paciente).</li>
+  </ul>
+
+  <h2 id="s48">Ficha S48 — GraphRAG sobre EHR (BRACIS)</h2>
+  <p className="cite"><strong>Baptista &amp; Garcia</strong> — <a href="https://sol.sbc.org.br/index.php/bracis/article/view/40804">BRACIS 2025</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> RAG denso falha na natureza interligada de dados clínicos; GraphRAG promete melhor acesso a EHR.</li>
+    <li><strong>Método.</strong> GraphRAG com expansão 1-hop sobre dados médicos em FHIR; baseline lexical + expansão de grafo; eval em 5 LLMs.</li>
+    <li><strong>Dataset / idioma.</strong> Pacientes sintéticos FHIR; perguntas alvo; venue brasileira.</li>
+    <li><strong>Métrica + resultado.</strong> Expansão 1-hop supera baseline em comprehensiveness/diversity e frequentemente em answer/contextual relevancy.</li>
+    <li><strong>Limitações.</strong> Dados sintéticos; schema FHIR estruturado ≠ IE de notas livres pt-BR; eval subjectiva parcial.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Único GraphRAG EHR com afiliação BR na triagem — ainda não fecha notas reais pt-BR nem eval de construção do grafo a partir de IE.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a> · <a href="/pesquisa/survey/gaps_residuais">gaps</a>. 20/11/2026 · revista 28/11/2026 (S01–S48).</p>
 
 </div>
