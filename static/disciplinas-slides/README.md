@@ -1,10 +1,7 @@
 # Slides das disciplinas (UniFAP)
 
-Ficheiros `.pptx` / `.ppt` sincronizados do backup local.
+- `make sync-disciplinas-slides` — copia `.pptx` do backup
+- `make convert-disciplinas-slides` — gera `.pdf` e actualiza índices (links **PDF** e **Web**)
+- `viewer.html` — visualização web (passar slides com setas)
 
-```bash
-make sync-disciplinas-slides
-```
-
-Não vão para o GitHub (tamanho). No `npm start` / Pages local ficam em `/disciplinas-slides/<disciplina>/…`.
-Para publicar na internet: Drive, outro host, ou remover o ignore e fazer push (repo fica ~500 MB mais pesado).
+Os binários (pptx/pdf) não entram no GitHub (~500 MB+). O `viewer.html` e este README sim.
