@@ -122,11 +122,29 @@ sidebar_position: 4
   </table>
   <p>Export RIS completo ACM/IEEE continua desejável para auditoria; a amostragem web + ACL/PROPOR já cobriu os hits alinhados ao recorte.</p>
 
-  <h2>9. Próximos passos</h2>
+  <h2>9. Snowball ronda 1 (Semantic Scholar, 28/11/2026)</h2>
+  <p>Sementes: arXiv S39 (falhou 429), S40 ANCHOR-RE (refs), S32 Trust the Edge (refs), Edge/MedKGent/RELATE (429 parcial). Filtro título GraphRAG/KG/RE/clinical.</p>
+  <table>
+    <thead>
+      <tr><th>Decisão</th><th>Trabalho</th><th>Nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Incluir</strong></td><td>KARE — KG community retrieval (arXiv:2410.04585)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s49">S49</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>CausalRAG (arXiv:2503.19878)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s50">S50</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>Causal-Audit (arXiv:2607.15281 / ACL Findings)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s51">S51</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>KAT-GNN (arXiv:2511.01249)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s52">S52</a></td></tr>
+      <tr><td>Já na matriz</td><td>MedGraphRAG, Edge GraphRAG, RELATE</td><td>Dedupe</td></tr>
+      <tr><td>Incerto (r2)</td><td>PubMed KG 2.0; BiomedRAG; ZSRE BioRE benchmark; LLM+KG anti-hallucination; LEAP (JAMIA RE)</td><td>Literatura/KG geral — baixa prioridade face a G1</td></tr>
+      <tr><td>Excluir</td><td>Drug-drug contrastive RE; calibration-only NLP</td><td>Fora do eixo IE→KG clínico / regimes</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Full text / abstract profundo (âncoras G2/G3):</strong> S27 TLDR confirma RAG &gt; GraphRAG em correctness CDS; S20 MedGraphRAG Triple Graph + U-Retrieval, 129 cites ACL; S22 scoping — eval layer-specific e safety ainda inconsistentes.</p>
+
+  <h2>10. Próximos passos</h2>
   <ol>
-    <li>Snowball leve a partir de S39–S48 (1–2 rondas).</li>
-    <li>Expandir <a href="/pesquisa/survey/sintese">síntese</a> com full texts selectivos.</li>
-    <li>Opcional: export RIS ACM/IEEE para fechar N auditável.</li>
+    <li>Snowball r2 só se G1–G3 pedirem (fila incerto §9).</li>
+    <li>Expandir <a href="/pesquisa/survey/sintese">síntese</a> / prosa do artigo com full texts S20, S27, S32, S39, S51.</li>
+    <li>Opcional: RIS ACM/IEEE para N auditável.</li>
   </ol>
 
   <p className="foot"><a href="/pesquisa/survey/">índice survey</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a>. 28/11/2026.</p>

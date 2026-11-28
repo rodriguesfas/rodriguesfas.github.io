@@ -34,15 +34,15 @@ sidebar_position: 6
 
   <h2 id="e3">3. LLMs, RAG e GraphRAG em saúde</h2>
   <ul>
-    <li><strong>Método-base.</strong> <a href="/pesquisa/survey/matriz_artigos#s19">Edge et al.</a> (comunidades + map-reduce); especializações clínicas: <a href="/pesquisa/survey/matriz_artigos#s20">MedGraphRAG</a>, <a href="/pesquisa/survey/matriz_artigos#s21">MedRAG</a> (KG-elicited), <a href="/pesquisa/survey/matriz_artigos#s23">MediGRAF</a>, <a href="/pesquisa/survey/matriz_artigos#s24">Liu KG-RAG triage</a>, <a href="/pesquisa/survey/matriz_artigos#s29">AMG-RAG</a>, <a href="/pesquisa/survey/matriz_artigos#s30">MED-COPILOT</a>, <a href="/pesquisa/survey/matriz_artigos#s33">BEACON-SP</a>, <a href="/pesquisa/survey/matriz_artigos#s26">GraphRAG-ADR</a>, <a href="/pesquisa/survey/matriz_artigos#s34">CUICurate</a>.</li>
-    <li><strong>Contraste crítico.</strong> <a href="/pesquisa/survey/matriz_artigos#s27">Sesen et al.</a>: em CDS de CKD, RAG vectorial teve melhor correctness clínica; GraphRAG subiu especificidade ao paciente sem ganho correspondente de correctness. Scoping <a href="/pesquisa/survey/matriz_artigos#s22">S22</a>: eval offline dominante; construção de grafo pouco medida.</li>
+    <li><strong>Método-base.</strong> <a href="/pesquisa/survey/matriz_artigos#s19">Edge et al.</a> (comunidades + map-reduce); especializações clínicas: <a href="/pesquisa/survey/matriz_artigos#s20">MedGraphRAG</a> (Triple Graph + U-Retrieval; ACL 2025), <a href="/pesquisa/survey/matriz_artigos#s21">MedRAG</a>, <a href="/pesquisa/survey/matriz_artigos#s23">MediGRAF</a>, <a href="/pesquisa/survey/matriz_artigos#s24">Liu KG-RAG triage</a>, <a href="/pesquisa/survey/matriz_artigos#s29">AMG-RAG</a>, <a href="/pesquisa/survey/matriz_artigos#s30">MED-COPILOT</a>, <a href="/pesquisa/survey/matriz_artigos#s33">BEACON-SP</a>, <a href="/pesquisa/survey/matriz_artigos#s26">GraphRAG-ADR</a>, <a href="/pesquisa/survey/matriz_artigos#s34">CUICurate</a>, <a href="/pesquisa/survey/matriz_artigos#s49">KARE</a> (communities para predição), <a href="/pesquisa/survey/matriz_artigos#s50">CausalRAG</a>.</li>
+    <li><strong>Contraste crítico.</strong> <a href="/pesquisa/survey/matriz_artigos#s27">Sesen et al.</a> (TLDR peer-review): RAG ↑ correctness clínica; GraphRAG ↑ especificidade sem ↑ correctness em CDS CKD. Scoping <a href="/pesquisa/survey/matriz_artigos#s22">S22</a>: reporting inconsistente por camadas; falta eval safety/clinicamente contextualizada antes de deploy.</li>
     <li><strong>Brasil / FHIR.</strong> <a href="/pesquisa/survey/matriz_artigos#s48">Baptista &amp; Garcia (BRACIS)</a> — GraphRAG 1-hop sobre EHR sintético FHIR; melhora comprehensiveness, não fecha notas livres pt-BR.</li>
     <li><strong>Leitura.</strong> G2 (mapa de regimes) é obrigatório: tipo de pergunta × densidade do grafo × custo. GraphRAG é hipótese a testar, não default.</li>
   </ul>
 
   <h2 id="e4">4. Raciocínio temporal / longitudinal / multi-hop</h2>
   <ul>
-    <li><strong>EN.</strong> TIMER (viés de recência em EHR); MedKGent (dinâmica do conhecimento na literatura); multi-hop em benchmarks tipo MedHopQA (estratégia de benchmarks); BEACON-SP e MediGRAF exploram evidência temporal/multi-hop no paciente.</li>
+    <li><strong>EN.</strong> TIMER (viés de recência em EHR); MedKGent (dinâmica do conhecimento na literatura); <a href="/pesquisa/survey/matriz_artigos#s52">KAT-GNN</a> (SNOMED + temporal GNN em EHR); multi-hop em benchmarks tipo MedHopQA; BEACON-SP e MediGRAF no paciente.</li>
     <li><strong>PT.</strong> TempClinBr / CardioBERTpt na linha de sementes; SemClinBr sem eixo temporal rico; ClinicalBr (<a href="/pesquisa/survey/matriz_artigos#s35">S35</a>) avalia decisão clínica em casos SciELO, não timeline de prontuário.</li>
     <li><strong>Leitura.</strong> G4: timeline multidocumento pt-BR ligada a grafo consultável — extensão natural de G1 se houver dados; não substitui G1–G3 como núcleo.</li>
   </ul>
@@ -50,7 +50,7 @@ sidebar_position: 6
   <h2 id="e5">5. Avaliação, segurança, abstenção</h2>
   <ul>
     <li>Scoping RAG/GraphRAG saúde (<a href="/pesquisa/survey/matriz_artigos#s22">S22</a>): heterogeneidade de métricas; deploy e incerteza pouco cobertos.</li>
-    <li>Audit de construção (<a href="/pesquisa/survey/matriz_artigos#s32">S32</a>) e validade de triplos (<a href="/pesquisa/survey/matriz_artigos#s28">S28</a>) são as âncoras mais úteis para G3.</li>
+    <li>Audit de construção (<a href="/pesquisa/survey/matriz_artigos#s32">S32</a>), paths causais explícitos (<a href="/pesquisa/survey/matriz_artigos#s51">Causal-Audit</a>) e validade de triplos (<a href="/pesquisa/survey/matriz_artigos#s28">S28</a>) são as âncoras mais úteis para G3.</li>
     <li>Garcia et al. (PROPOR, bulas): retrieve ingénuo pode induzir anchoring — cautela para qualquer RAG/GraphRAG em PT.</li>
     <li><strong>Leitura.</strong> Agenda mínima de eval para um método novo: (i) qualidade do grafo; (ii) QA por regime de pergunta; (iii) proveniência path/span; (iv) falha calibrada / abstenção onde o grafo é incompleto.</li>
   </ul>
@@ -82,11 +82,11 @@ sidebar_position: 6
 
   <h2>8. Limites desta síntese</h2>
   <ul>
-    <li>1.ª passagem: PubMed+arXiv completos em N bruto; ACM/IEEE amostral (sem RIS completo).</li>
-    <li>Fichas S26+ são triagem título/abstract + abstract profundo — full text selectivo ainda pode corrigir números.</li>
-    <li>Snowball a partir de S39–S48 ainda não corrido (próxima ronda).</li>
+    <li>1.ª passagem: PubMed+arXiv em N bruto; ACM/IEEE amostral (sem RIS completo).</li>
+    <li>Fichas S26+ = triagem + abstract; full text selectivo (S20/S22/S27 aprofundados via Semantic Scholar TLDR/abstract) — números finos ainda podem mudar.</li>
+    <li>Snowball r1 (S49–S52) feito; r2 só se G1–G3 pedirem (fila incerto no <a href="/pesquisa/survey/busca_1a_passagem">log</a> §9).</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/survey/">índice</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 28/11/2026.</p>
+  <p className="foot"><a href="/pesquisa/survey/">índice</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 28/11/2026 (S01–S52).</p>
 
 </div>
