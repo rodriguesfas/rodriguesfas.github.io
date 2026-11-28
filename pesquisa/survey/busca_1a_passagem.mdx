@@ -1,0 +1,55 @@
+---
+title: "Survey — log 1.ª passagem de busca"
+sidebar_label: "Survey — log de busca"
+sidebar_position: 4
+---
+
+{/* Log operacional da 1.ª passagem — N bruto por base/string. */}
+
+<div className="diario-doc">
+
+<p className="meta">1.ª passagem · corrida 28/11/2026 · strings no <a href="/pesquisa/survey/protocolo">protocolo</a> §4</p>
+
+  <div className="box">
+    <p>Objectivo deste log: tornar a busca <em>auditável</em> (data, query, N). Ainda <strong>não</strong> é a triagem título/abstract nem a contagem final do survey. Sementes S01–S25 já fichadas ficam de fora da «novidade» até dedupe.</p>
+  </div>
+
+  <h2>1. N bruto (filtros 2022–2026 quando a base permite)</h2>
+  <table>
+    <thead>
+      <tr><th>Base</th><th>String</th><th>N bruto</th><th>Notas</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>PubMed</td><td>A</td><td><strong>679</strong></td><td>eutils; pdat 2022–2026</td></tr>
+      <tr><td>PubMed</td><td>B</td><td><strong>233</strong></td><td>idem</td></tr>
+      <tr><td>PubMed</td><td>C</td><td><strong>172</strong></td><td>idem; inclui muitos hits fracos (Portuguese + clinical genérico)</td></tr>
+      <tr><td>arXiv</td><td>A</td><td><strong>475</strong></td><td>cs.CL∪cs.AI∪cs.IR; submittedDate 2022–2026</td></tr>
+      <tr><td>arXiv</td><td>B</td><td><strong>84</strong></td><td>idem</td></tr>
+      <tr><td>arXiv</td><td>C</td><td><strong>15</strong></td><td>idem; volume baixo — útil</td></tr>
+      <tr><td>ACL Anthology</td><td>A/C (exploratória)</td><td>não contado API</td><td>Hits relevantes manuais: MedGraphRAG, MED-COPILOT, AMG-RAG, medIKAL; PT: BRATECA, SemClinBr-citas, PROPOR 2026 (anafilaxia; narrativas→ontologia)</td></tr>
+      <tr><td>ACM DL / IEEE</td><td>A</td><td>pendente</td><td>Correr na próxima sessão (login / export)</td></tr>
+      <tr><td>Google Scholar</td><td>—</td><td>—</td><td>Só snowball após triagem (protocolo)</td></tr>
+    </tbody>
+  </table>
+
+  <p><strong>Soma bruta (só PubMed+arXiv, sem dedupe entre bases):</strong> A 679+475; B 233+84; C 172+15. Sobreposição PubMed↔arXiv e A∩B será grande — a ordem de magnitude útil para triagem é «centenas», não milhares únicos.</p>
+
+  <h2>2. Leitura operacional</h2>
+  <ul>
+    <li><strong>A</strong> é a corrida principal (KG/GraphRAG/RAG clínico) — triar primeiro por título com termos GraphRAG / knowledge graph / retrieval-augmented.</li>
+    <li><strong>B</strong> é apoio IE→estrutura — filtrar NER flat sem caminho a ontologia/KG/relações.</li>
+    <li><strong>C</strong> em arXiv é manejável (15); em PubMed exige filtro agressivo (corpus/NER/LLM clínico PT).</li>
+    <li>ACL já devolve candidatos novos face a S01–S25 (ex.: MED-COPILOT, AMG-RAG, medIKAL, PROPOR 2026).</li>
+  </ul>
+
+  <h2>3. Próximos passos</h2>
+  <ol>
+    <li>Exportar PubMed A (RIS) + arXiv A (Atom/CSV) e deduplicar por DOI/título vs matriz.</li>
+    <li>Triagem título/abstract → incluir / excluir / incerto.</li>
+    <li>Fichar 5–10 novos no núcleo GraphRAG/IE→KG (S26…).</li>
+    <li>Correr ACM/IEEE A; completar C ACL/PROPOR.</li>
+  </ol>
+
+  <p className="foot"><a href="/pesquisa/survey/">índice survey</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a>. 28/11/2026.</p>
+
+</div>
