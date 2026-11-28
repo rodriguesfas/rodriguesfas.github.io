@@ -86,14 +86,30 @@ sidebar_position: 4
   <ul>
     <li><strong>A</strong>: núcleo GraphRAG EN fechou S26–S34; cauda PubMed/arXiv ainda tem volume mas retornos marginais.</li>
     <li><strong>C</strong>: 1.ª leva PT devolveu ClinicalBr, LusoClin, HealthBench-BR, NER-benchmark — nenhum fecha IE→KG/GraphRAG em PT.</li>
-    <li><strong>B</strong> e ACM/IEEE A ainda pendentes.</li>
+    <li><strong>B</strong>: 1.ª leva fechou S39–S42 (IE→KG / RE ontológica / RE bilingue).</li>
+    <li>ACM/IEEE A ainda pendente.</li>
     <li>Achados fortes para o gap: eval de construção (S32), GraphRAG ≠ sempre melhor CDS (S27), teto NER PT actualizado (S38), guidelines SUS sem grafo (S37).</li>
   </ul>
 
-  <h2>7. Próximos passos</h2>
+  <h2>7. Triagem string B (1.ª leva IE→estrutura)</h2>
+  <table>
+    <thead>
+      <tr><th>Decisão</th><th>Trabalho</th><th>Nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Incluir</strong></td><td>Clinical KG multi-LLM RAG (arXiv:2601.01844)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s39">S39</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>ANCHOR-RE (arXiv:2608.03154)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s40">S40</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>RELATE (arXiv:2509.19057)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s41">S41</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>RE clínico EN–TR (arXiv:2601.09367)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s42">S42</a></td></tr>
+      <tr><td>Incerto</td><td>GapDNER; joint concept/assertion/RE (Cheng); PubMedCausal</td><td>Úteis se full text mostrar caminho a KG</td></tr>
+      <tr><td>Já coberto</td><td>NestedClinBr / BioNestedNER (S13); SemClinBr relações (S01)</td><td>Dedupe</td></tr>
+      <tr><td>Excluir</td><td>RE só em abstracts sem schema; NER flat genérico</td><td>Sem caminho a estrutura/KG</td></tr>
+    </tbody>
+  </table>
+
+  <h2>8. Próximos passos</h2>
   <ol>
-    <li>Triagem string B (IE→estrutura).</li>
-    <li>ACM/IEEE A; snowball leve a partir de S26–S38.</li>
+    <li>ACM/IEEE A; snowball leve a partir de S26–S42.</li>
     <li>PROPOR 2026 / BRATECA se ainda fora da matriz.</li>
     <li>Sintetizar eixos e filtrar 3–5 gaps vs O01–O20.</li>
   </ol>
