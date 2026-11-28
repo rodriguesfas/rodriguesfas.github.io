@@ -349,11 +349,71 @@ sidebar_position: 3
         <td>Mostra que sinais de validação de KG text-mined são fracos — agenda de eval</td>
         <td><a href="https://arxiv.org/abs/2610.24390">arXiv</a> · <a href="#s32">ficha</a></td>
       </tr>
+      <tr>
+        <td>S33</td>
+        <td>BEACON-SP — GraphRAG ontológico</td>
+        <td>2026</td>
+        <td>GraphRAG + ontologia clínica</td>
+        <td>100 pacientes; 1 500 queries</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Ontology-grounded GraphRAG (suicídio); EN; nicho</td>
+        <td><a href="https://arxiv.org/abs/2610.09026">arXiv</a> · <a href="#s33">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S34</td>
+        <td>CUICurate — GraphRAG UMLS</td>
+        <td>2026</td>
+        <td>GraphRAG para concept sets</td>
+        <td>UMLS KG; 5 conceitos; MIMIC-III</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Grafo UMLS→curadoria de CUI sets; não IE de prontuário PT</td>
+        <td><a href="https://arxiv.org/abs/2602.17949">arXiv</a> · <a href="#s34">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S35</td>
+        <td>ClinicalBr — benchmark clínico PT-BR</td>
+        <td>2026</td>
+        <td>Benchmark LLM clínico</td>
+        <td>2 892 casos SciELO; PT∥EN</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Gap PT↔EN task-dependent; sem GraphRAG/IE→KG</td>
+        <td><a href="https://arxiv.org/abs/2606.07853">arXiv</a> · <a href="#s35">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S36</td>
+        <td>LusoClin — notas sintéticas PT-EU</td>
+        <td>2026</td>
+        <td>Corpus sintético + IR</td>
+        <td>Notas sintéticas PT-EU; entidades BERT</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Fecha IR clínico PT-EU sintético; não gold KG</td>
+        <td><a href="https://arxiv.org/abs/2611.23454">arXiv</a> · <a href="#s36">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S37</td>
+        <td>Abonizio et al. — guidelines SUS / HealthBench-BR</td>
+        <td>2026</td>
+        <td>LLM + protocolos BR</td>
+        <td>178 PCDT; HealthBench-BR; PCDT-QA</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Injecção de guidelines SUS em LLM; não GraphRAG sobre IE</td>
+        <td><a href="https://arxiv.org/abs/2605.01077">arXiv</a> · <a href="#s37">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S38</td>
+        <td>Almeida et al. — NER clínico PT benchmark</td>
+        <td>2026</td>
+        <td>Benchmark NER PT</td>
+        <td>SemClinBr + dataset mama privado</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>mmBERT F1 0,76 em SemClinBr; para no NER flat</td>
+        <td><a href="https://arxiv.org/abs/2603.26510">arXiv</a> · <a href="#s38">ficha</a></td>
+      </tr>
 
     </tbody>
   </table>
 
-  <p>Sementes S01–S25 + 1.ª triagem string A → S26–S32 (28/11/2026). Próximo: continuar triagem A (fila incerto), ACM/IEEE, depois filtrar 3–5 gaps vs O01–O20.</p>
+  <p>S01–S38 (28/11/2026): sementes + triagem A (S26–S34) + 1.ª triagem C PT (S35–S38). Próximo: string B, ACM/IEEE, filtrar 3–5 gaps vs O01–O20.</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -710,6 +770,72 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Âncora metodológica para <em>avaliar a construção do grafo</em> (não só a resposta final) — exactamente o buraco assinalado na scoping S22; aplicar o mesmo rigor a IE→KG em PT.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S32; triagem A → S26–S32).</p>
+  <h2 id="s33">Ficha S33 — BEACON-SP</h2>
+  <p className="cite"><strong>Davaslioglu et al.</strong> — <a href="https://arxiv.org/abs/2610.09026">arXiv:2610.09026</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Avaliação de risco de suicídio exige evidência heterogénea (clínica, comportamental, social, temporal); RAG vectorial perde multi-hop estruturado.</li>
+    <li><strong>Método.</strong> BEACON-SP: GraphRAG ontológico — KG do paciente + retrieval guiado por ontologia que unifica Three-Step Theory, IMV e Suicide SDOH Ontology; raciocínio multi-hop.</li>
+    <li><strong>Dataset / idioma.</strong> 100 pacientes; 1 500 queries / 15 categorias clínicas; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> vs RAG vector: melhor completeness, relevância clínica e grounding; ganho pequeno em factual accuracy; GraphRAG preferido em 76,4% das comparações pareadas.</li>
+    <li><strong>Limitações.</strong> Domínio nicho; preprint; ontologia de domínio ≠ IE genérica de prontuário.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Caso claro de ontology-grounded GraphRAG com eval head-to-head vs RAG — padrão a contrastar; PT e construção a partir de IE clínica abertos.</li>
+  </ul>
+
+  <h2 id="s34">Ficha S34 — CUICurate</h2>
+  <p className="cite"><strong>Blake et al.</strong> — <a href="https://arxiv.org/abs/2602.17949">arXiv:2602.17949</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> NER clínico mapeia a CUIs UMLS isolados; tarefas a jusante precisam de <em>concept sets</em> (sinónimos, subtipos) — curadoria manual é cara e inconsistente.</li>
+    <li><strong>Método.</strong> GraphRAG sobre KG UMLS embutido: expansão por grafo → filtro/classificação com LLM (GPT-5, Qwen3-32B).</li>
+    <li><strong>Dataset / idioma.</strong> Cinco conceitos clínicos vs sets manuais/gold; observação em 10 000 notas MIMIC-III; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Sets maiores/mais completos que curadoria manual; GPT-5 retém ≥95% dos CUIs gold definitivos.</li>
+    <li><strong>Limitações.</strong> Curadoria de vocabulário, não extracção de relações de notas; EN.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Mostra GraphRAG útil na camada UMLS/terminologia — complementar a IE→KG de narrativas; em PT a camada UMLS/SemClinBr STY ainda não tem este tipo de curadoria automatizada publicada.</li>
+  </ul>
+
+  <h2 id="s35">Ficha S35 — ClinicalBr</h2>
+  <p className="cite"><strong>Souza, Melo, Lima &amp; Schneider</strong> — <a href="https://arxiv.org/abs/2606.07853">arXiv:2606.07853</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Benchmarks clínicos de LLM são quase só EN; falta medir o gap cross-lingual em decisão clínica real BR.</li>
+    <li><strong>Método.</strong> ClinicalBr: 2 892 casos SciELO (28 revistas, 18 especialidades), pares PT∥EN; tarefas: retrieval de diagnóstico, diferencial, exames, tratamento; eval MedGemma-27B, Sabiá-4, DeepSeek-R1, o3-mini.</li>
+    <li><strong>Dataset / idioma.</strong> pt-BR e inglês paralelo; casos reais publicados (não EHR bruto).</li>
+    <li><strong>Métrica + resultado.</strong> Gap PT↔EN é <em>task-dependent</em>: em diagnóstico EN +7,5–12,1 accuracy; nas outras três tarefas ICs cruzam zero; condições endémicas BR não foram mais difíceis; recomendação de exames é a tarefa mais dura (F1 &lt; 0,10).</li>
+    <li><strong>Limitações.</strong> Casos publicados ≠ notas de prontuário; sem estrutura KG/GraphRAG.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Fecha eval de LLM clínico em PT-BR, mas não IE→grafo nem consulta estruturada — o survey precisa deste contraste «LLM PT ok em algumas tarefas / zero estrutura».</li>
+  </ul>
+
+  <h2 id="s36">Ficha S36 — LusoClin</h2>
+  <p className="cite"><strong>Lopes &amp; Félix</strong> — <a href="https://arxiv.org/abs/2611.23454">arXiv:2611.23454</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Falta texto clínico em escala para IR em português europeu por restrições de privacidade.</li>
+    <li><strong>Método.</strong> Dataset sintético: pré-processar dados reais → fine-tune Llama 3.2 3B (QLoRA) → geração por prompt; anotação automática de entidades com BERT; eval de utility/fidelity/diversity/privacy.</li>
+    <li><strong>Dataset / idioma.</strong> Notas clínicas sintéticas PT-EU (público).</li>
+    <li><strong>Métrica + resultado.</strong> Captura padrões clínicos úteis para IR; anotadores distinguem sintético vs real; inconsistências médicas persistem.</li>
+    <li><strong>Limitações.</strong> Sintético; PT-EU ≠ pt-BR; não gold de relações/KG.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Recurso PT-EU para retrieval — contraste com SemClinBr (BR, anotado gold) e com a ausência de GraphRAG sobre qualquer dos dois.</li>
+  </ul>
+
+  <h2 id="s37">Ficha S37 — Guidelines SUS / HealthBench-BR</h2>
+  <p className="cite"><strong>Abonizio, Lopes, Lotufo &amp; Nogueira</strong> — <a href="https://arxiv.org/abs/2605.01077">arXiv:2605.01077</a> · <a href="https://github.com/hugoabonizio/clinical-protocols-br">GitHub</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> LLMs falham em conhecimento específico dos protocolos clínicos oficiais do SUS; não havia benchmark de recall grounded em PCDT pt-BR.</li>
+    <li><strong>Método.</strong> Continual pre-training + GRPO a partir de 178 guidelines (~5,4M tokens → ~70M sintéticos); benchmarks HealthBench-BR (1 780 T/F) e PCDT-QA (890 abertas).</li>
+    <li><strong>Dataset / idioma.</strong> Protocolos SUS / PCDT; pt-BR; pesos e dados libertados.</li>
+    <li><strong>Métrica + resultado.</strong> Melhor modelo 14B: 83,9% HealthBench-BR e 85,4% PCDT-QA — supera GPT-5.2, Claude Sonnet 4.6, Gemini 3.1 Pro e RAG web do Google AI Overview nos protocolos reportados.</li>
+    <li><strong>Limitações.</strong> Conhecimento de guideline ≠ IE de prontuário; não constrói KG consultável.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Melhor injecção de conhecimento clínico BR em LLM paramétrico — paralelo a MED-COPILOT/S27 (guidelines), mas sem eixo grafo; oportunidade: GraphRAG sobre PCDT + IE de notas PT.</li>
+  </ul>
+
+  <h2 id="s38">Ficha S38 — NER clínico PT (benchmark moderno)</h2>
+  <p className="cite"><strong>Almeida et al.</strong> — <a href="https://arxiv.org/abs/2603.26510">arXiv:2603.26510</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Benchmarks de NER clínico em português continuam escassos face a BERT modernos e LLMs.</li>
+    <li><strong>Método.</strong> Compara BioBERTpt, BERTimbau, ModernBERT, mmBERT e LLMs (GPT-5, Gemini-2.5) sob protocolo idêntico; estratificação iterativa / weighted loss / oversampling para imbalance.</li>
+    <li><strong>Dataset / idioma.</strong> <a href="https://doi.org/10.1186/s13326-022-00269-1">SemClinBr</a> + dataset privado de cancro da mama; português.</li>
+    <li><strong>Métrica + resultado.</strong> mmBERT-base melhor (micro F1 0,76); estratificação iterativa ajuda; modelos multilingues fortes e corríveis localmente.</li>
+    <li><strong>Limitações.</strong> Continua NER flat; dataset mama privado limita reproducibilidade parcial.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Actualiza o teto NER sobre SemClinBr pós-BioBERTpt — confirma que o gargalo para a tese já não é «falta encoder PT», e sim subir a RE→KG / GraphRAG.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S38).</p>
 
 </div>
