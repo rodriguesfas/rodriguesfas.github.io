@@ -35,9 +35,9 @@ sidebar_position: 3
         <td>2022</td>
         <td>Corpus / IE PT</td>
         <td>1000 notas PT-BR; 65 117 entidades; 11 263 relações</td>
-        <td><span className="tag seed">semente</span></td>
-        <td>Recurso de base para IE/KG em PT; não cobre longitudinal/LLM/GraphRAG sozinho</td>
-        <td><a href="https://doi.org/10.1186/s13326-022-00269-1">doi</a></td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Fecha entidades/relações pt-BR; não entrega KG operacional, longitudinal/temporal nem GraphRAG/LLM</td>
+        <td><a href="https://doi.org/10.1186/s13326-022-00269-1">doi</a> · <a href="#s01">ficha</a></td>
       </tr>
       <tr>
         <td>S02</td>
@@ -212,8 +212,19 @@ sidebar_position: 3
     </tbody>
   </table>
 
-  <p>Próximas linhas: S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> (GraphRAG clínico, IE→KG; infra PT em <a href="/pesquisa/bibliografia">bibliografia</a> §5 / <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>).</p>
+  <p>Próximas linhas: S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> (GraphRAG clínico, IE→KG; infra PT em <a href="/pesquisa/bibliografia">bibliografia</a> §5 / <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>). Próxima semente a fichar em profundidade: <strong>S11 BioBERTpt</strong> (encoder sobre SemClinBr).</p>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026.</p>
+  <h2 id="s01">Ficha S01 — SemClinBr</h2>
+  <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
+  <ul>
+    <li><strong>Problema.</strong> Ausência de corpus clínico multipropósito anotado semanticamente em português brasileiro (pt-BR) para desenvolver e avaliar algoritmos de PLN sobre EHR — a maioria dos recursos está em inglês.</li>
+    <li><strong>Método.</strong> Construção de corpus anotado (recurso) para IE clínica: esquema fino baseado em tipos semânticos <a href="https://www.nlm.nih.gov/research/umls/">UMLS</a>, anotação dupla + adjudicação, ferramenta web com sugestões UMLS; relações <code>associated_with</code> e <code>negation_of</code>. Não é KG/RAG/LLM — é infraestrutura para NER, negação e extracção de relações.</li>
+    <li><strong>Dataset / idioma.</strong> 1000 notas clínicas reais, multi-instituição e multi-especialidade; tipos: ambulatorial (506), enfermagem (232), admissão (148), alta (126). ~148k tokens; 65 117–65 129 entidades e 11 263 relações; divisão gold/silver por IAA ≥ 0,67. Idioma: pt-BR. Acesso sob pedido (licença não comercial).</li>
+    <li><strong>Métrica + resultado.</strong> IAA conceitos ~0,71 (strict) → ~0,92 (relaxed); relações ~0,86. Extrínseco: negação F1 92,6 (cue) / 83–85 (scope); NER CRF F1 até 0,84 (Pharmacologic Substance); <a href="https://aclanthology.org/2020.clinicalnlp-1.7/">BioBERTpt</a> +7,4 F1 vs CRF. Conclusão dos autores: primeiro corpus clínico partilhável em pt-BR.</li>
+    <li><strong>Limitações (autores).</strong> Guidelines evoluíram ao longo da anotação → inconsistências sem homogenização sistemática; assistente de anotação propagou erros; spans e granularidade UMLS (Finding vs Sign/Symptom) são o maior atrito; relações deliberadamente simplificadas; falta expandir para temporalidade; falta medir correlação IAA×desempenho por STY noutros tarefas; efeito da homogenização no ML ainda por estudar.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> SemClinBr fecha o recurso de entidades/relações em pt-BR clínico, mas não entrega grafo de conhecimento operacional, raciocínio longitudinal/temporal, nem avaliação GraphRAG/LLM sobre a estrutura — fica como base de IE, não como método de consulta/raciocínio.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01 fichada).</p>
 
 </div>
