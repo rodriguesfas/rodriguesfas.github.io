@@ -1,0 +1,8 @@
+{
+  "label": "Survey",
+  "position": 20,
+  "link": {
+    "type": "doc",
+    "id": "survey/index"
+  }
+}

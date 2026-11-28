@@ -4,11 +4,11 @@ This website is built using [Docusaurus 3](https://docusaurus.io/), a modern sta
 
 ### Pesquisa (diário do doutorado)
 
-HTML partilhável em **`static/pesquisa/`** → https://rodriguesfas.github.io/pesquisa/
+Docs Docusaurus em **`pesquisa/`** → https://rodriguesfas.github.io/pesquisa/ (mesmo template do Explorador).
 
-- Contém survey, bibliografia, matriz, metodologia.
-- Workspace local completo em **`phd/`** (admin, papers, caa, …) — **não** vai para o GitHub (`.gitignore`).
-- `phd/diario` é symlink para `static/pesquisa/` (fonte única). Validar: `make sync-pesquisa`.
+- Notas MDX: survey, bibliografia, matriz, metodologia.
+- Resumos visuais / Archify: `static/diario-assets/`.
+- Workspace local completo em **`phd/`** (gitignore). `phd/diario` → `pesquisa/`.
 
 ### Requisitos
 
