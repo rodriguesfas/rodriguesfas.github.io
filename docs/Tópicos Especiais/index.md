@@ -1,15 +1,7 @@
 ---
 id: index
-title: Início
-sidebar_label: Índice
-tags: ['Tópicos Especiais', 'Início']
+title: Tópicos Especiais (movido)
+sidebar_label: Tópicos Especiais (movido)
 ---
 
-# Ementa
-
-# Sumário
-
-- [Computação em Nuvem]('')
-- [Processamento de Linguagem Natural]('')
-- [Fundamentos de Inteligência Artificial]('')
-- [Introdução ao Machine Learning]('')
+Este material passou para **[Disciplinas → Tópicos Especiais](/disciplinas/topicos-especiais/)**.

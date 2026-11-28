@@ -88,7 +88,6 @@ const config = {
     ],
   ],
 
-  // Diário de pesquisa — mesmo template do Explorador (docs), rota /pesquisa/
   plugins: [
     [
       "@docusaurus/plugin-content-docs",
@@ -97,6 +96,18 @@ const config = {
         path: "pesquisa",
         routeBasePath: "pesquisa",
         sidebarPath: require.resolve("./sidebarsPesquisa.js"),
+        editUrl:
+          "https://github.com/rodriguesfas/rodriguesfas.github.io/tree/main/",
+        exclude: docsExcludePatterns,
+      },
+    ],
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "disciplinas",
+        path: "disciplinas",
+        routeBasePath: "disciplinas",
+        sidebarPath: require.resolve("./sidebarsDisciplinas.js"),
         editUrl:
           "https://github.com/rodriguesfas/rodriguesfas.github.io/tree/main/",
         exclude: docsExcludePatterns,
@@ -124,6 +135,13 @@ const config = {
             docId: "bem-vindo",
             position: "left",
             label: "Explorador",
+          },
+          {
+            type: "docSidebar",
+            sidebarId: "disciplinasSidebar",
+            docsPluginId: "disciplinas",
+            position: "left",
+            label: "Disciplinas",
           },
           { to: "/blog", label: "Eventos", position: "left" },
           { to: "/docs/Startups", label: "Startups", position: "left" },
@@ -156,6 +174,7 @@ const config = {
             title: "Explorar",
             items: [
               { label: "Bem-vindo", to: "/docs/bem-vindo" },
+              { label: "Disciplinas", to: "/disciplinas/" },
               { label: "Startups", to: "/docs/Startups" },
               { label: "Projetos", to: "/docs/Projetos" },
               { label: "Eventos", to: "/blog" },
