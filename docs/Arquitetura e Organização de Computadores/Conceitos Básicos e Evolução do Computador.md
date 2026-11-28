@@ -1,7 +1,7 @@
 ---
-id: 01
-title: Conceitos Básicos e Evolução do Computador
-sidebar_label: 01 - Conceitos Básicos e Evolução do Computador
-tags: ['Conceitos Básicos e Evolução do Computador', 'AOC']
+id: "01"
+title: Conceitos Básicos (movido)
+sidebar_label: 01 (movido)
 ---
 
+Ver **[Disciplinas → OAC](/disciplinas/oac/)**.
