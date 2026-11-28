@@ -4,14 +4,14 @@ sidebar_label: "Survey — log de busca"
 sidebar_position: 4
 ---
 
-{/* Log operacional da 1.ª passagem — N bruto por base/string. */}
+{/* Log operacional da 1.ª passagem — N bruto por base/string + 1.ª triagem A. */}
 
 <div className="diario-doc">
 
-<p className="meta">1.ª passagem · corrida 28/11/2026 · strings no <a href="/pesquisa/survey/protocolo">protocolo</a> §4</p>
+<p className="meta">1.ª passagem · corrida 28/11/2026 · strings no <a href="/pesquisa/survey/protocolo">protocolo</a> §4 · triagem A (hi-signal) 28/11/2026</p>
 
   <div className="box">
-    <p>Objectivo deste log: tornar a busca <em>auditável</em> (data, query, N). Ainda <strong>não</strong> é a triagem título/abstract nem a contagem final do survey. Sementes S01–S25 já fichadas ficam de fora da «novidade» até dedupe.</p>
+    <p>Objectivo deste log: tornar a busca <em>auditável</em> (data, query, N) e registar a 1.ª triagem título/abstract da string A. Sementes S01–S25 já fichadas entram no dedupe; novos inclui → S26–S32.</p>
   </div>
 
   <h2>1. N bruto (filtros 2022–2026 quando a base permite)</h2>
@@ -34,20 +34,51 @@ sidebar_position: 4
 
   <p><strong>Soma bruta (só PubMed+arXiv, sem dedupe entre bases):</strong> A 679+475; B 233+84; C 172+15. Sobreposição PubMed↔arXiv e A∩B será grande — a ordem de magnitude útil para triagem é «centenas», não milhares únicos.</p>
 
-  <h2>2. Leitura operacional</h2>
+  <h2>2. Recorte hi-signal (string A) — export para triagem</h2>
+  <p>Em vez de triar os 679+475 de uma vez, 1.ª passagem de triagem usou consultas de alta densidade GraphRAG/KG+RAG clínico (ainda dentro do espaço A):</p>
   <ul>
-    <li><strong>A</strong> é a corrida principal (KG/GraphRAG/RAG clínico) — triar primeiro por título com termos GraphRAG / knowledge graph / retrieval-augmented.</li>
-    <li><strong>B</strong> é apoio IE→estrutura — filtrar NER flat sem caminho a ontologia/KG/relações.</li>
-    <li><strong>C</strong> em arXiv é manejável (15); em PubMed exige filtro agressivo (corpus/NER/LLM clínico PT).</li>
-    <li>ACL já devolve candidatos novos face a S01–S25 (ex.: MED-COPILOT, AMG-RAG, medIKAL, PROPOR 2026).</li>
+    <li><strong>PubMed hi:</strong> GraphRAG / graph RAG / knowledge graph ∧ (RAG|retrieval-augmented) ∧ (clinical|EHR|biomedical|healthcare|medical) → ~86–200 IDs únicos sumarizados (266 após união de duas variantes).</li>
+    <li><strong>arXiv hi:</strong> mesma família de termos em cs.CL∪cs.AI∪cs.IR, 2022–2026 → N bruto da query hi ~447; top 100 por data usados na triagem.</li>
   </ul>
 
-  <h2>3. Próximos passos</h2>
+  <h2>3. Dedupe vs S01–S25</h2>
+  <p>Já na matriz (excluídos da «novidade»): Edge GraphRAG (S19), MedGraphRAG (S20), MedRAG KG-elicited (S21), scoping eval (S22), MediGRAF (S23), Liu KG-RAG triage (S24), BioMedKLM (S25). Hits PubMed/arXiv que só repetem esses títulos → <em>excluído-duplicado</em>.</p>
+
+  <h2>4. Triagem título/abstract (1.ª leva A hi-signal)</h2>
+  <table>
+    <thead>
+      <tr><th>Decisão</th><th>Trabalho</th><th>Nota</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Incluir</strong></td><td>GraphRAG-ADR (PMID 43021354)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s26">S26</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>Sesen et al. RAG vs GraphRAG CDS CKD (PMID 42990834)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s27">S27</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>MedKGent (PMID 43058248 / arXiv:2508.12393)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s28">S28</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>AMG-RAG (arXiv:2502.13010)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s29">S29</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>MED-COPILOT (arXiv:2603.00460)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s30">S30</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>medIKAL (arXiv:2406.14326)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s31">S31</a></td></tr>
+      <tr><td><strong>Incluir</strong></td><td>Trust the Edge — audit KG causal (arXiv:2610.24390)</td><td>→ <a href="/pesquisa/survey/matriz_artigos#s32">S32</a></td></tr>
+      <tr><td>Incerto</td><td>BEACON-SP (arXiv:2610.09026)</td><td>GraphRAG ontológico clínico (suicídio); nicho — 2.ª leva</td></tr>
+      <tr><td>Incerto</td><td>CUICurate (arXiv:2602.17949)</td><td>GraphRAG para curadoria de concept sets UMLS; 2.ª leva</td></tr>
+      <tr><td>Incerto</td><td>Vithanage et al. RAG configs IE EHR (PMID 42964527)</td><td>RAG sem grafo; útil para contraste IE — fila B/A mista</td></tr>
+      <tr><td>Incerto</td><td>Waikar &amp; Ramanathan KG+RAG protocols (PMID 42952574)</td><td>KG+RAG farmacologia de protocolos; 2.ª leva</td></tr>
+      <tr><td>Excluir</td><td>Maioria RAG clínico sem KG/grafo (chatbots, nursing scoping genérico, vacinação, etc.)</td><td>Fora do eixo IE→estrutura / GraphRAG</td></tr>
+      <tr><td>Excluir</td><td>GraphRAG genérico não clínico (legal, enterprise code, audio, privacy-only)</td><td>Fora do domínio</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Leitura operacional</h2>
+  <ul>
+    <li><strong>A</strong> continua a corrida principal — a hi-signal já devolveu 7 fichas novas; a cauda dos 679/475 ainda tem incerto.</li>
+    <li><strong>B</strong> e <strong>C</strong> ainda não tiveram triagem sistemática nesta sessão.</li>
+    <li>Padrão que emerge: GraphRAG clínico EN avança; <em>eval da construção do grafo</em> (S32) e <em>GraphRAG ≠ sempre melhor CDS</em> (S27) são os achados mais úteis para o gap da tese.</li>
+  </ul>
+
+  <h2>6. Próximos passos</h2>
   <ol>
-    <li>Exportar PubMed A (RIS) + arXiv A (Atom/CSV) e deduplicar por DOI/título vs matriz.</li>
-    <li>Triagem título/abstract → incluir / excluir / incerto.</li>
-    <li>Fichar 5–10 novos no núcleo GraphRAG/IE→KG (S26…).</li>
-    <li>Correr ACM/IEEE A; completar C ACL/PROPOR.</li>
+    <li>2.ª leva: fila «incerto» + resto PubMed/arXiv A (dedupe DOI/título).</li>
+    <li>Triagem B e C (C arXiv = 15, fechável rápido).</li>
+    <li>Correr ACM/IEEE A; PROPOR 2026 / BRATECA na C.</li>
+    <li>Sintetizar eixos e filtrar 3–5 gaps vs O01–O20.</li>
   </ol>
 
   <p className="foot"><a href="/pesquisa/survey/">índice survey</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a>. 28/11/2026.</p>
