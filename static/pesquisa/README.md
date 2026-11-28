@@ -3,13 +3,7 @@
 HTML de estudo do doutorado (UFPE/CIn): survey, bibliografia, matriz, metodologia.
 
 - **URL:** https://rodriguesfas.github.io/pesquisa/
-- **Inclui:** notas científicas partilháveis (`diario/` do workspace Phd).
-- **Não inclui:** `admin/reunioes`, atas, e-mail institucional, material privado.
+- **Fonte canónica:** esta pasta (`static/pesquisa/`), versionada no site.
+- **Workspace local:** `../../phd/` (symlink `phd/diario` → aqui). Admin, papers e dados pesados ficam só no disco, fora do Git.
 
-Sincronizar a partir do Phd (quando ainda houver cópia local):
-
-```bash
-./scripts/sync-pesquisa-from-phd.sh
-```
-
-O site público é a prateleira de leitura. Rascunhos privados ficam fora deste diretório.
+`admin/reunioes` e material privado **não** entram nesta pasta.
