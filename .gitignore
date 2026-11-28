@@ -27,3 +27,4 @@ tips.md
 .env
 # Workspace PhD local (admin, papers, caa, cursos, …) — não publicar
 /phd/
+.secrets/
