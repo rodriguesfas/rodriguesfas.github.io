@@ -27,7 +27,7 @@ sidebar_position: 5
   <h3 id="g2">G2 — Mapa de regimes: quando o grafo justifica o custo</h3>
   <p><span className="tag l2">L2</span> · ancora em <strong>O11</strong></p>
   <ul>
-    <li><strong>O que a literatura fechou.</strong> GraphRAG base (<a href="/pesquisa/survey/matriz_artigos#s19">S19</a>); ganhos em QA médico EN (<a href="/pesquisa/survey/matriz_artigos#s20">S20</a>, <a href="/pesquisa/survey/matriz_artigos#s24">S24</a>, <a href="/pesquisa/survey/matriz_artigos#s33">S33</a>); scoping de eval (<a href="/pesquisa/survey/matriz_artigos#s22">S22</a>).</li>
+    <li><strong>O que a literatura fechou.</strong> GraphRAG base (<a href="/pesquisa/survey/matriz_artigos#s19">S19</a>); ganhos em QA médico EN (<a href="/pesquisa/survey/matriz_artigos#s20">S20</a>, <a href="/pesquisa/survey/matriz_artigos#s24">S24</a>, <a href="/pesquisa/survey/matriz_artigos#s33">S33</a>, <a href="/pesquisa/survey/matriz_artigos#s49">KARE</a>); variantes causais (<a href="/pesquisa/survey/matriz_artigos#s50">CausalRAG</a>); scoping de eval (<a href="/pesquisa/survey/matriz_artigos#s22">S22</a>).</li>
     <li><strong>O que continua aberto.</strong> <a href="/pesquisa/survey/matriz_artigos#s27">S27</a> mostra GraphRAG ↑ especificidade sem ↑ correctness vs RAG em CDS de guidelines — «grafo ≠ sempre melhor». Falta protocolo que delimite regimes (tipo de pergunta, densidade do grafo, custo) em dados clínicos, idealmente com fatia PT.</li>
     <li><strong>Hipótese de trabalho.</strong> Em subconjunto relacional/composto o grafo ganha; em lookup lexical o denso empata ou ganha — relatório de regimes com ≥3 datasets (O11).</li>
   </ul>
@@ -35,7 +35,7 @@ sidebar_position: 5
   <h3 id="g3">G3 — Avaliação da construção do grafo (não só da resposta)</h3>
   <p><span className="tag l2">L2</span> · ancora em <strong>O11</strong> + rastreio <strong>O07</strong></p>
   <ul>
-    <li><strong>O que a literatura fechou.</strong> Scoping: construção pouco medida (<a href="/pesquisa/survey/matriz_artigos#s22">S22</a>); audit de KG causal text-mined com sinais fracos de direcção (<a href="/pesquisa/survey/matriz_artigos#s32">S32</a>); validade de triplos em KG de literatura (~90%, <a href="/pesquisa/survey/matriz_artigos#s28">S28</a>); predicados ontológicos para RE (<a href="/pesquisa/survey/matriz_artigos#s41">S41</a>).</li>
+    <li><strong>O que a literatura fechou.</strong> Scoping: construção pouco medida (<a href="/pesquisa/survey/matriz_artigos#s22">S22</a>); audit de KG causal text-mined (<a href="/pesquisa/survey/matriz_artigos#s32">S32</a>); chains causais explícitas (<a href="/pesquisa/survey/matriz_artigos#s51">Causal-Audit</a>); validade de triplos (~90%, <a href="/pesquisa/survey/matriz_artigos#s28">S28</a>); predicados ontológicos para RE (<a href="/pesquisa/survey/matriz_artigos#s41">S41</a>).</li>
     <li><strong>O que continua aberto.</strong> Métricas e gold (ou proxies auditáveis) para artefacto intermédio — cobertura de relações, precisão de arestas, paths/provenance — em IE clínica, especialmente PT.</li>
     <li><strong>Hipótese de trabalho.</strong> Optimizar só a resposta final mascara grafos incorrectos; uma eval de construção correlaciona com segurança/correctness em perguntas multi-hop.</li>
   </ul>
@@ -43,7 +43,7 @@ sidebar_position: 5
   <h3 id="g4">G4 — Estrutura temporal / longitudinal a partir de múltiplas notas PT</h3>
   <p><span className="tag l1">L1</span> <span className="tag l2">L2</span> · ancora em <strong>O19</strong> (+ O06)</p>
   <ul>
-    <li><strong>O que a literatura fechou.</strong> TIMER e viés de recência em EN; MedKGent temporal sobre abstracts (<a href="/pesquisa/survey/matriz_artigos#s28">S28</a>); SemClinBr sem eixo temporal rico; TempClinBr/CardioBERTpt na matriz sementes.</li>
+    <li><strong>O que a literatura fechou.</strong> TIMER e viés de recência em EN; MedKGent temporal sobre abstracts (<a href="/pesquisa/survey/matriz_artigos#s28">S28</a>); <a href="/pesquisa/survey/matriz_artigos#s52">KAT-GNN</a> (SNOMED + temporal EHR); SemClinBr sem eixo temporal rico; TempClinBr/CardioBERTpt na matriz sementes.</li>
     <li><strong>O que continua aberto.</strong> Timeline / eventos entre evoluções em pt-BR com inconsistências entre documentos — e ligação dessa timeline a um grafo consultável (não só classificação temporal).</li>
     <li><strong>Hipótese de trabalho.</strong> Modelo ou pipeline multidocumento reduz conflitos temporais vs IE frase a frase; ganho mensurável em perguntas «quando/antes/depois» sobre o paciente.</li>
   </ul>

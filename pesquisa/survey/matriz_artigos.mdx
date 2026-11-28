@@ -509,11 +509,51 @@ sidebar_position: 3
         <td>GraphRAG EHR no Brasil; sintético/EN schema FHIR</td>
         <td><a href="https://sol.sbc.org.br/index.php/bracis/article/view/40804">BRACIS</a> · <a href="#s48">ficha</a></td>
       </tr>
+      <tr>
+        <td>S49</td>
+        <td>KARE — KG community retrieval</td>
+        <td>2024/25</td>
+        <td>KG + reasoning clínico</td>
+        <td>KG multi-fonte + communities</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Communities GraphRAG para predição clínica EN</td>
+        <td><a href="https://arxiv.org/abs/2410.04585">arXiv</a> · <a href="#s49">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S50</td>
+        <td>CausalRAG</td>
+        <td>2025</td>
+        <td>RAG + grafo causal</td>
+        <td>Benchmarks knowledge-intensive</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Grafo causal no retrieve; não IE pt-BR</td>
+        <td><a href="https://arxiv.org/abs/2503.19878">arXiv</a> · <a href="#s50">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S51</td>
+        <td>Causal-Audit</td>
+        <td>2026</td>
+        <td>Raciocínio causal auditável</td>
+        <td>QA de intervenção context-free</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Paths causais explícitos — agenda G3</td>
+        <td><a href="https://arxiv.org/abs/2607.15281">arXiv</a> · <a href="#s51">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S52</td>
+        <td>KAT-GNN — temporal EHR + KG</td>
+        <td>2025</td>
+        <td>GNN temporal + ontologia</td>
+        <td>CGRD + MIMIC-III/IV</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>SNOMED + temporalidade em EHR; não PT</td>
+        <td><a href="https://arxiv.org/abs/2511.01249">arXiv</a> · <a href="#s52">ficha</a></td>
+      </tr>
 
     </tbody>
   </table>
 
-  <p>S01–S48 (28/11/2026). Gaps residuais filtrados em <a href="/pesquisa/survey/gaps_residuais">gaps residuais</a>.</p>
+  <p>S01–S52 (28/11/2026; snowball r1). Gaps em <a href="/pesquisa/survey/gaps_residuais">G1–G4</a> · <a href="/pesquisa/survey/sintese">síntese</a>.</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -1047,6 +1087,51 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Único GraphRAG EHR com afiliação BR na triagem — ainda não fecha notas reais pt-BR nem eval de construção do grafo a partir de IE.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a> · <a href="/pesquisa/survey/gaps_residuais">gaps</a>. 20/11/2026 · revista 28/11/2026 (S01–S48).</p>
+
+  <h2 id="s49">Ficha S49 — KARE (KG community retrieval)</h2>
+  <p className="cite"><strong>Jiang et al.</strong> — <a href="https://arxiv.org/abs/2410.04585">arXiv:2410.04585</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> LLMs clínicos alucinam e RAG clássico recupera contexto esparso/irrelevante para diagnóstico de alto risco.</li>
+    <li><strong>Método.</strong> KARE: KG multi-fonte (bases biomédicas, literatura, insights LLM) + detecção hierárquica de comunidades + sumarização; retrieve ao nível de comunidade + reasoning LLM.</li>
+    <li><strong>Dataset / idioma.</strong> Predição clínica / decisão (EN); detalhe de cohortes no paper.</li>
+    <li><strong>Métrica + resultado.</strong> Autores reportam ganhos face a RAG e baselines LLM em tarefas de predição clínica (números no full text).</li>
+    <li><strong>Limitações.</strong> EN; KG misturado (literatura+LLM) — qualidade de construção pouco auditada no abstract.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Reforça o padrão GraphRAG por comunidades em saúde (paralelo a S19/S20); PT e eval de arestas continuam abertos (G1/G3).</li>
+  </ul>
+
+  <h2 id="s50">Ficha S50 — CausalRAG</h2>
+  <p className="cite"><strong>Wang et al.</strong> — <a href="https://arxiv.org/abs/2503.19878">arXiv:2503.19878</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> RAG por chunks parte a integridade contextual e depende demais de similaridade semântica.</li>
+    <li><strong>Método.</strong> CausalRAG: incorpora grafos causais no retrieve — traça relações causais para preservar continuidade e precisão.</li>
+    <li><strong>Dataset / idioma.</strong> Tarefas knowledge-intensive (eval vs RAG e graph-RAG); inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Superioridade reportada face a RAG regular e graph-based RAG em várias métricas do paper.</li>
+    <li><strong>Limitações.</strong> Domínio não restrito a EHR; construção do grafo causal é parte do método a auditar (ligar a S32).</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Variante de G2: tipo de estrutura (causal vs comunidade vs UMLS) muda o regime — útil no mapa; não cobre IE pt-BR.</li>
+  </ul>
+
+  <h2 id="s51">Ficha S51 — Causal-Audit</h2>
+  <p className="cite"><strong>Lan et al.</strong> — <a href="https://arxiv.org/abs/2607.15281">arXiv:2607.15281</a> · Findings ACL 2026 (<a href="https://doi.org/10.18653/v1/2026.findings-acl.607">doi</a>).</p>
+  <ul>
+    <li><strong>Problema.</strong> QA causal/intervenção com LLMs fica opaco: assunções implícitas, paths não verificáveis, fragilidade sob intervenções.</li>
+    <li><strong>Método.</strong> Quatro estágios sobre grafo causal explícito; construção <em>target-aware</em> que trata a variável-alvo como constraint na expansão (suprime variáveis irrelevantes e arestas espúrias).</li>
+    <li><strong>Dataset / idioma.</strong> QA de intervenção context-free; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Raciocínio auditável com chains explícitas (detalhe no paper ACL).</li>
+    <li><strong>Limitações.</strong> Context-free ≠ prontuário multidocumento; preprint/ACL findings.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Âncora forte para G3 (paths auditáveis) — complementar a S32; transferir o princípio a grafos clínicos construídos por IE.</li>
+  </ul>
+
+  <h2 id="s52">Ficha S52 — KAT-GNN</h2>
+  <p className="cite"><strong>Lin, Kuo, Wang &amp; Tseng</strong> — <a href="https://arxiv.org/abs/2511.01249">arXiv:2511.01249</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> EHR heterogéneo e irregular no tempo dificulta predição de risco; falta fundir conhecimento ontológico com dinâmica temporal.</li>
+    <li><strong>Método.</strong> KAT-GNN: grafos do paciente por modalidade → arestas ontológicas <a href="https://www.snomed.org/">SNOMED CT</a> + priors de co-ocorrência → transformer time-aware sobre representações do grafo.</li>
+    <li><strong>Dataset / idioma.</strong> CAD no Chang Gung Research Database; mortalidade MIMIC-III/IV; inglês/chinês institucional (CGRD).</li>
+    <li><strong>Métrica + resultado.</strong> Eval em três tarefas/datasets de risco (números no paper).</li>
+    <li><strong>Limitações.</strong> Predição estruturada, não QA GraphRAG sobre notas livres; não PT.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Junta G4 (temporal EHR) com ontologia — padrão a contrastar se a contribuição incluir timeline; ainda falta o elo IE de narrativa pt-BR.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a> · <a href="/pesquisa/survey/gaps_residuais">gaps</a> · <a href="/pesquisa/survey/sintese">síntese</a>. 20/11/2026 · revista 28/11/2026 (S01–S52; snowball r1).</p>
 
 </div>
