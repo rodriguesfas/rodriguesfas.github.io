@@ -1,94 +1,17 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
+<!doctype html>
+<html data-has-hydrated="false">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resumos de estudo — base bibliográfica</title>
-  <style>
-    :root {
-      --fg: #1a1a1a; --muted: #555; --border: #d0d0d0; --bg: #fafafa;
-      --card: #fff; --link: #0b57d0; --accent: #1a5f4a;
-    }
-    * { box-sizing: border-box; }
-    body { margin:0; color:var(--fg); background:var(--bg); font:16px/1.55 "Libertinus Serif","Source Serif 4","Georgia",serif; }
-    main { max-width:none; margin:0 auto; padding:2.5rem 3.5rem 4rem; }
-    h1 { font-size:1.65rem; line-height:1.25; margin:0 0 0.4rem; }
-    .meta { color:var(--muted); font-size:0.95rem; margin-bottom:0.75rem; }
-    a { color:var(--link); }
-    h2 { font-size:1.2rem; margin:2rem 0 0.75rem; padding-bottom:0.35rem; border-bottom:1px solid var(--border); }
-    p { margin:0.85rem 0; text-align:justify; }
-    ul { margin:0.5rem 0 0.85rem 1.25rem; padding:0; }
-    li { margin:0.4rem 0; }
-    .box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); padding:1rem 1.15rem; margin:1rem 0 1.5rem; }
-    .box p { margin:0.45rem 0; }
-    .box p:first-child { margin-top:0; } .box p:last-child { margin-bottom:0; }
-    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.85rem 0 1.25rem; background:var(--card); }
-    th, td { border:1px solid var(--border); padding:0.4rem 0.5rem; text-align:left; vertical-align:top; }
-    th { background:#f0f0f0; }
-    .foot { margin-top:2.75rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.88rem; }
-  </style>
-  <link rel="stylesheet" href="../assets/diario.css">
-  <link rel="stylesheet" href="assets/resumo.css">
+<meta charset="UTF-8">
+<meta name="generator" content="Docusaurus v3.9.2">
+<title data-rh="true"></title><link rel="alternate" type="application/rss+xml" href="/en/blog/rss.xml" title="Francisco Rodrigues RSS Feed">
+<link rel="alternate" type="application/atom+xml" href="/en/blog/atom.xml" title="Francisco Rodrigues Atom Feed"><link rel="stylesheet" href="/en/assets/css/styles.74b906a5.css">
+<script src="/en/assets/js/runtime~main.1917f719.js" defer="defer"></script>
+<script src="/en/assets/js/main.0fd6db84.js" defer="defer"></script>
 </head>
-<body class="diario">
-<main>
-  <h1>Resumos de estudo</h1>
-  <p class="meta">Packs visuais a partir da <a href="../bibliografia.html">base bibliográfica</a> · fixar leitura · exportar para Instagram / LinkedIn · nov/2026</p>
-
-  <div class="box">
-    <p>Cada entrada da bibliografia pode ganhar um <strong>pack de resumo</strong> nesta pasta: formatos curtos, factuais, ligados ao PDF/DOI e à nota de estudo. O HTML de estudo permanece no tom de memo técnico; os slides e legendas de partilha ficam no próprio pack, sem marketing.</p>
-    <p>Pedido típico: «gera o pack do paper X» ou «carrossel + one-pager do Wazlawick» — o resultado entra aqui e liga-se na linha correspondente da bibliografia.</p>
-  </div>
-
-  <h2>1. Formatos disponíveis</h2>
-  <ul class="resumo-grid">
-    <li><strong>One-pager</strong><span>Conteúdo completo numa página — revisão rápida.</span></li>
-    <li><strong>Carrossel</strong><span>Sequência 1:1 (1080×1080) para Instagram / LinkedIn.</span></li>
-    <li><strong>Cheat sheet</strong><span>Guia rápido de consulta (tabela / bullets).</span></li>
-    <li><strong>Fact sheet</strong><span>Ficha com factos, números e estatísticas.</span></li>
-    <li><strong>Visual abstract</strong><span>Resumo visual de um artigo (fluxo + achado).</span></li>
-    <li><strong>Process diagram</strong><span>Etapas / método — preferência <a href="https://github.com/tt-a1i/archify">Archify</a>.</span></li>
-    <li><strong>Comparison chart</strong><span>Quadro comparativo (métodos, corpora, gaps).</span></li>
-    <li><strong>Mind map</strong><span>Mapa mental do conceito ou capítulo.</span></li>
-    <li><strong>Timeline</strong><span>Linha do tempo (literatura ou dataset).</span></li>
-    <li><strong>Infográfico</strong><span>Bloco visual denso de informação.</span></li>
-    <li><strong>Explainer graphic</strong><span>Uma imagem que explica um conceito.</span></li>
-    <li><strong>Data visualization</strong><span>Números / métricas do paper.</span></li>
-    <li><strong>Scientific / educational poster</strong><span>Pôster A3/A4 para revisão ou aula.</span></li>
-    <li><strong>Executive summary</strong><span>Resumo executivo visual (1 ecrã).</span></li>
-  </ul>
-
-  <h2>2. Packs prontos</h2>
-  <table>
-    <thead>
-      <tr><th>Fonte</th><th>Formatos</th><th>Nota de estudo</th></tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td><a href="https://biblioteca.ifap.edu.br/bib/26">Wazlawick, 2014</a> — metodologia CC</td>
-        <td>
-          <a href="wazlawick/one-pager.html">one-pager</a> ·
-          <a href="wazlawick/carrossel.html">carrossel</a> ·
-          <a href="wazlawick/cheat-sheet.html">cheat sheet</a> ·
-          <a href="wazlawick/processo.html">process diagram</a> ·
-          <a href="wazlawick/infograficos-capitulos.html">infográficos caps. 1–11</a> ·
-          <a href="wazlawick/infografico-catapulta.html">catapulta</a>
-        </td>
-        <td><a href="../metodologia_wazlawick.html">metodologia</a></td>
-      </tr>
-    </tbody>
-  </table>
-
-  <h2>3. Como exportar para redes</h2>
-  <ol>
-    <li>Abrir o carrossel no browser (página do pack).</li>
-    <li>Cada <code>.slide</code> está em proporção 1:1 — capturar ou imprimir página a página (CSS <code>@media print</code>).</li>
-    <li>Copiar a legenda no fim do HTML do carrossel (caixa «Partilha»).</li>
-    <li>Citar sempre a fonte (autor, ano, DOI/URL) no último slide e na legenda.</li>
-  </ol>
-
-  <p class="foot">Índice vivo. Novos packs acrescentam-se à tabela e à linha da <a href="../bibliografia.html">bibliografia</a>.</p>
-</main>
-<script src="../assets/nav.js" defer></script>
+<body>
+<svg style="display: none;"><defs>
+<symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
+</defs></svg>
+<script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")),document.documentElement.setAttribute("data-theme-choice",t||"system")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><div class="shell_Hw9z" role="dialog" aria-modal="true" aria-labelledby="pesquisa-gate-title"><div class="card_ySat"><p class="lead_BT2n">A carregar…</p></div></div></div>
 </body>
 </html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aula — visualização</title>
+  <style>
+    :root {
+      --bg: #0f1a1e;
+      --fg: #f4f8f7;
+      --muted: #9fb0b0;
+      --accent: #3aad92;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: "Source Sans 3", system-ui, sans-serif;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      padding: 0.55rem 0.9rem;
+      background: #152228;
+      border-bottom: 1px solid #243038;
+      min-height: 3rem;
+    }
+    .bar a, .bar button {
+      color: var(--accent);
+      background: transparent;
+      border: 1px solid #2d4540;
+      border-radius: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      text-decoration: none;
+      cursor: pointer;
+      font: inherit;
+    }
+    .bar button:disabled { opacity: 0.4; cursor: default; }
+    .bar .title {
+      flex: 1;
+      min-width: 10rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .bar .page {
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    #stage {
+      height: calc(100% - 3.1rem);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+    }
+    #stage canvas {
+      max-width: 100%;
+      max-height: 100%;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+      background: #fff;
+    }
+    .err {
+      padding: 2rem;
+      color: #ffb4a8;
+      max-width: 36rem;
+      line-height: 1.5;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.min.mjs" type="module"></script>
+</head>
+<body>
+  <div class="bar">
+    <button type="button" id="prev" disabled>Anterior</button>
+    <button type="button" id="next" disabled>Seguinte</button>
+    <span class="page" id="pageLabel">—</span>
+    <span class="title" id="title">A carregar…</span>
+    <a id="pdfLink" href="#" target="_blank" rel="noopener">PDF</a>
+  </div>
+  <div id="stage"></div>
+  <script type="module">
+    import * as pdfjsLib from "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.min.mjs";
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.8.69/pdf.worker.min.mjs";
+
+    const params = new URLSearchParams(location.search);
+    const file = params.get("file");
+    const stage = document.getElementById("stage");
+    const titleEl = document.getElementById("title");
+    const pageLabel = document.getElementById("pageLabel");
+    const prevBtn = document.getElementById("prev");
+    const nextBtn = document.getElementById("next");
+    const pdfLink = document.getElementById("pdfLink");
+
+    if (!file || !file.startsWith("/disciplinas-slides/")) {
+      stage.innerHTML =
+        '<p class="err">Ficheiro em falta ou inválido. Abra a aula a partir da página da disciplina.</p>';
+      titleEl.textContent = "Erro";
+      throw new Error("bad file");
+    }
+
+    pdfLink.href = file;
+    titleEl.textContent = decodeURIComponent(file.split("/").pop() || "Aula");
+    document.title = titleEl.textContent.replace(/\.pdf$/i, "") + " — web";
+
+    let pdf = null;
+    let pageNum = 1;
+
+    async function render(n) {
+      const page = await pdf.getPage(n);
+      const base = page.getViewport({ scale: 1 });
+      const maxW = stage.clientWidth - 24;
+      const maxH = stage.clientHeight - 24;
+      const scale = Math.min(maxW / base.width, maxH / base.height, 2.5);
+      const viewport = page.getViewport({ scale });
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      stage.replaceChildren(canvas);
+      await page.render({ canvasContext: ctx, viewport }).promise;
+      pageLabel.textContent = n + " / " + pdf.numPages;
+      prevBtn.disabled = n <= 1;
+      nextBtn.disabled = n >= pdf.numPages;
+      pageNum = n;
+    }
+
+    try {
+      pdf = await pdfjsLib.getDocument(encodeURI(file)).promise;
+      await render(1);
+    } catch (e) {
+      stage.innerHTML =
+        '<p class="err">Não foi possível abrir o PDF. Confirme que o ficheiro existe (converta com <code>make convert-disciplinas-slides</code>).</p>';
+      titleEl.textContent = "Erro ao carregar";
+      console.error(e);
+    }
+
+    prevBtn.addEventListener("click", () => pageNum > 1 && render(pageNum - 1));
+    nextBtn.addEventListener("click", () => pageNum < pdf.numPages && render(pageNum + 1));
+    window.addEventListener("keydown", (ev) => {
+      if (!pdf) return;
+      if (ev.key === "ArrowRight" || ev.key === "PageDown" || ev.key === " ") {
+        ev.preventDefault();
+        if (pageNum < pdf.numPages) render(pageNum + 1);
+      } else if (ev.key === "ArrowLeft" || ev.key === "PageUp") {
+        ev.preventDefault();
+        if (pageNum > 1) render(pageNum - 1);
+      } else if (ev.key === "Home") render(1);
+      else if (ev.key === "End") render(pdf.numPages);
+    });
+    window.addEventListener("resize", () => pdf && render(pageNum));
+  </script>
+</body>
+</html>

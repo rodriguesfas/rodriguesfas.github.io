@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkrodriguesfas_github_io=globalThis.webpackChunkrodriguesfas_github_io||[]).push([[4117],{6835(s){s.exports=JSON.parse('{"name":"docusaurus-plugin-content-docs","id":"disciplinas"}')}}]);
