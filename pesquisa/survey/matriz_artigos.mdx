@@ -134,10 +134,10 @@ sidebar_position: 3
         <td>Schneider et al. — BioBERTpt</td>
         <td>2020</td>
         <td>LM / NER PT</td>
-        <td>SemClinBr (+ outros)</td>
-        <td><span className="tag seed">semente</span></td>
-        <td>Encoder clínico PT de referência</td>
-        <td><a href="https://aclanthology.org/2020.clinicalnlp-1.7/">ACL</a> · <a href="https://github.com/HAILab-PUCPR/BioBERTpt">GitHub</a></td>
+        <td>SemClinBr (+ CLINpt); pré-treino notas BR + SciELO/PubMed</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Encoder NER flat de referência; não cobre nested, RE→KG nem GraphRAG</td>
+        <td><a href="https://aclanthology.org/2020.clinicalnlp-1.7/">ACL</a> · <a href="https://github.com/HAILab-PUCPR/BioBERTpt">GitHub</a> · <a href="#s11">ficha</a></td>
       </tr>
       <tr>
         <td>S12</td>
@@ -212,7 +212,7 @@ sidebar_position: 3
     </tbody>
   </table>
 
-  <p>Próximas linhas: S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> (GraphRAG clínico, IE→KG; infra PT em <a href="/pesquisa/bibliografia">bibliografia</a> §5 / <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>). Próxima semente a fichar em profundidade: <strong>S11 BioBERTpt</strong> (encoder sobre SemClinBr).</p>
+  <p>Próximas linhas: S19… conforme o <a href="/pesquisa/survey/protocolo">protocolo</a> (GraphRAG clínico, IE→KG; infra PT em <a href="/pesquisa/bibliografia">bibliografia</a> §5 / <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>). Próxima semente a fichar em profundidade: <strong>S12 NestedClinBr / BioNestedNER</strong> (gap estrutural face ao NER flat).</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -225,6 +225,17 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> SemClinBr fecha o recurso de entidades/relações em pt-BR clínico, mas não entrega grafo de conhecimento operacional, raciocínio longitudinal/temporal, nem avaliação GraphRAG/LLM sobre a estrutura — fica como base de IE, não como método de consulta/raciocínio.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01 fichada).</p>
+  <h2 id="s11">Ficha S11 — BioBERTpt</h2>
+  <p className="cite"><strong>Schneider et al.</strong> — <a href="https://aclanthology.org/2020.clinicalnlp-1.7/">ClinicalNLP@EMNLP 2020</a> · <a href="https://doi.org/10.18653/v1/2020.clinicalnlp-1.7">doi</a> · <a href="https://github.com/HAILab-PUCPR/BioBERTpt">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
+  <ul>
+    <li><strong>Problema.</strong> Poucos modelos contextuais (BERT) para PLN clínico em línguas de baixo recurso — em particular português; NER clínico pt-BR ainda dependia de CRF/embeddings clássicos, sem encoder BERT de domínio clínico/biomédico.</li>
+    <li><strong>Método.</strong> LM de domínio + NER: fine-tune de <a href="https://github.com/google-research/bert">BERT multilingual</a> em notas clínicas BR (clin), abstracts biomédicos PT SciELO/PubMed (bio), ou ambos (all) → BioBERTpt; depois token classification (NER) em SemClinBr e CLINpt. Não é KG/RAG — é encoder clínico PT de referência para IE.</li>
+    <li><strong>Dataset / idioma.</strong> Pré-treino: ~2,1M notas clínicas BR (3,8M frases / 27,7M palavras) + abstracts SciELO/PubMed PT (~16,4M palavras). Eval NER: <a href="https://doi.org/10.1186/s13326-022-00269-1">SemClinBr</a> (1000 notas; 13 grupos UMLS) e CLINpt (281 casos neurologia PT-EU, <a href="https://aclanthology.org/W19-5024/">Lopes et al.</a>). Idioma: pt-BR (treino clínico) + PT clínico europeu no CLINpt.</li>
+    <li><strong>Métrica + resultado.</strong> Micro P/R/F1. SemClinBr: BioBERTpt(all) F1 0,604 vs melhor out-of-domain ~0,588; melhor em 11/13 entidades; vs CRF: Disorder 0,79 / Procedure 0,70 / Drug 0,91. CLINpt: BioBERTpt(clin) F1 0,926 (SOTA no paper) vs BiLSTM-CRF 0,749. Ganhos clin/bio vs <a href="https://github.com/neuralmind-ai/portuguese-bert">BERTimbau</a> e BERT multi com significância Wilcoxon em vários pares.</li>
+    <li><strong>Limitações (autores).</strong> Entidades raras/desbalanceadas ficam fracas (ex.: Laboratory F1 máx. 0,453); granularidade e vocabulário inter-institucional atritam; BERTimbau genérico sofre catastrophic forgetting no fine-tune clínico; CLINpt não representa bem notas de EHR. Futuro declarado: transformers maiores e outras tarefas (negação, sumarização, desidentificação) — não relações→KG, nested NER nem longitudinal.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> BioBERTpt fixa o encoder NER clínico pt-BR de referência sobre SemClinBr, mas para no span flat — não cobre nested/discontinuous, extracção de relações→KG, nem consulta/raciocínio GraphRAG sobre a estrutura.</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01 e S11 fichadas).</p>
 
 </div>
