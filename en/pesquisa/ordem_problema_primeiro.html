@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ordem — problema primeiro, tecnologia depois</title>
+  <style>
+    :root {
+      --fg: #1a1a1a; --muted: #555; --border: #d0d0d0; --bg: #fafafa;
+      --card: #fff; --link: #0b57d0; --accent: #1a5f4a; --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--fg); background:var(--bg); font:16px/1.55 "Libertinus Serif","Source Serif 4","Georgia",serif; }
+    main { max-width:none; margin:0 auto; padding:2.5rem 3.5rem 4rem; }
+    h1 { font-size:1.65rem; line-height:1.25; margin:0 0 0.4rem; }
+    .meta { color:var(--muted); font-size:0.95rem; margin-bottom:0.75rem; }
+    a { color:var(--link); }
+    h2 { font-size:1.2rem; margin:2rem 0 0.75rem; padding-bottom:0.35rem; border-bottom:1px solid var(--border); }
+    p { margin:0.85rem 0; text-align:justify; }
+    ul, ol { margin:0.5rem 0 0.85rem 1.25rem; padding:0; }
+    li { margin:0.4rem 0; }
+    .box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); padding:1rem 1.15rem; margin:1rem 0 1.5rem; }
+    .box.warn { border-left-color:var(--warn); }
+    .box p { margin:0.45rem 0; }
+    .box p:first-child { margin-top:0; } .box p:last-child { margin-bottom:0; }
+    table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:0.85rem 0 1.25rem; background:var(--card); }
+    th, td { border:1px solid var(--border); padding:0.4rem 0.5rem; text-align:left; vertical-align:top; }
+    th { background:#f0f0f0; }
+    code { font-family:"JetBrains Mono","Consolas","Liberation Mono",monospace; font-size:0.88em; background:#eee; padding:0.05em 0.3em; border-radius:3px; }
+    .foot { margin-top:2.75rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.88rem; }
+  </style>
+  <link rel="stylesheet" href="assets/diario.css">
+</head>
+<body class="diario">
+<main>
+  <h1>Ordem — problema primeiro, tecnologia depois</h1>
+  <p class="meta">Como conduzir o recorte · alinhado a <a href="metodologia_wazlawick.html">Wazlawick</a> · 7/11/2026</p>
+
+  <div class="box">
+    <p>Não se começa escolhendo uma tecnologia e procurando onde aplicá-la. Parte-se de um <strong>problema científico real</strong>, identifica-se uma <strong>lacuna na literatura</strong> e só então se investiga se LLMs, modelos especializados, RAG, agentes ou arquitecturas híbridas oferecem uma <strong>contribuição original</strong>.</p>
+    <p>Observação em software clínico em produção (e nos seus problemas em aberto) serve para <em>encontrar candidatos a problema</em>. Não substitui a lacuna bibliográfica. Um bug de produto ou uma feature em falta não é, por si, tese.</p>
+  </div>
+
+  <h2>0. Três coisas que não se misturam</h2>
+  <table>
+    <thead>
+      <tr><th></th><th>Definição</th><th>Papel no doutorado</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Problema empresarial</strong></td>
+        <td>O que o software / a clínica precisa resolver.</td>
+        <td>Motiva e contextualiza. Não é o objectivo da tese. Se for a única camada, o doutorado vira desenvolvimento de funcionalidade.</td>
+      </tr>
+      <tr>
+        <td><strong>Problema científico</strong></td>
+        <td>O que a comunidade ainda não resolveu de forma adequada.</td>
+        <td>É o núcleo. Exige lacuna na literatura e métrica.</td>
+      </tr>
+      <tr>
+        <td><strong>Contribuição da tese</strong></td>
+        <td>O conhecimento novo que a pesquisa pretende produzir e demonstrar.</td>
+        <td>É o que a banca avalia. O artefacto em produção é transferência, não a contribuição.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Foco: construir pesquisa de doutorado de verdade que <em>também</em> possa gerar resultados tecnológicos aproveitáveis — nessa ordem. Nesta fase o tema <strong>não</strong> está escolhido: explorar na <a href="matriz_oportunidades.html">matriz</a>, no <a href="slp_mapa_conceitual.html">mapa SLP</a> e no inventário de <a href="estrategia_benchmarks_desafios.html">desafios em benchmarks</a>; só depois condensar propostas com evidência.</p>
+
+  <h2>1. Sequência de trabalho</h2>
+  <ol>
+    <li><strong>Sintoma industrial ou clínico.</strong> Onde o texto / a pergunta / a nota falha no uso real (inventar facto, generalizar mal, misturar encontros, responder sem recuperar).</li>
+    <li><strong>Formulação científica.</strong> Reescrever o sintoma como limitação de um método de computação (métrica, entrada, saída, restrição).</li>
+    <li><strong>Lacuna na literatura.</strong> O que já tentou o problema mais próximo; o que ainda falha; em que condição (língua, domínio, fidelidade, hardware).</li>
+    <li><strong>Hipótese.</strong> «Demonstrar que a abordagem X, sob Y, supera Z em M» — ainda sem fixar que X seja um LLM.</li>
+    <li><strong>Escolha tecnológica.</strong> Só aqui: LLM genérico, modelo especializado, RAG, agente, híbrido regras+modelo — o que a hipótese pedir, com baseline recente.</li>
+    <li><strong>Implantação.</strong> O mesmo artefacto tem de poder entrar no registo clínico sem segundo projecto paralelo — transferência, não enunciado (ver coluna de aplicabilidade na <a href="matriz_oportunidades.html">matriz</a>).</li>
+  </ol>
+  <p>Via complementar (não substitui a sequência acima): partir de tarefas já formalizadas em benchmarks onde o SOTA ainda falha — ver <a href="estrategia_benchmarks_desafios.html">estratégia por benchmarks</a>. O sintoma pode nascer do leaderboard e da análise de erros, desde que a lacuna bibliográfica e a hipótese venham a seguir.</p>
+  <div class="box warn">
+    <p>Inverter a ordem (passo 5 antes do 1–4) é o erro da ferramenta <em>a priori</em> — o mesmo que <a href="metodologia_wazlawick.html">Wazlawick</a> marca na história da catapulta e nas propostas rejeitadas do capítulo 7.</p>
+  </div>
+
+  <h2>2. Onde caçar sintomas (sem virar roadmap)</h2>
+  <p>Observação em software clínico em produção — falhas medidas, fluxos de documentação e busca grounded — concentra dores já enunciadas. A tabela abaixo trata esses enunciados como <strong>candidatos</strong>. Cada um só sobe a problema de pesquisa se a revisão da intersecção mostrar lacuna.</p>
+  <table>
+    <thead>
+      <tr><th>Sintoma observado (indústria)</th><th>Fonte</th><th>Reformulação científica candidata</th><th>Tecnologia <em>só depois</em></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Acurácia alta num exame interno de qualidade e queda noutro conjunto da mesma língua (ex.: HealthQA-BR / Revalida)</td>
+        <td>Medição em produção / avaliação multi-conjunto</td>
+        <td>Generalização de sistemas de pergunta-resposta clínica em português: o modelo / o corpus / o prompt sobreajustam a um conjunto e falham noutro da mesma língua e domínio.</td>
+        <td>Avaliação + corpus + eventual especialização; não «trocar o LLM» como primeiro passo.</td>
+      </tr>
+      <tr>
+        <td>Resposta gerada sem recuperar; pergunta administrativa a gastar GPU clínica</td>
+        <td>Fluxos retrieve-first em busca clínica grounded</td>
+        <td>Portão e política de geração: quando é lícito gerar, quando é obrigatório recuperar, e como medir resposta sem suporte.</td>
+        <td>Classificador / NLI leve, RAG, ou híbrido — escolhido pela hipótese de fidelidade.</td>
+      </tr>
+      <tr>
+        <td>Resposta no atendimento sem contexto do paciente; campo ausente não pode ser inventado; citações conferíveis</td>
+        <td>Requisitos de fidelidade em assistência clínica</td>
+        <td>Geração condicionada a contexto estruturado + proibição de inventar atributos em falta — fidelidade ao prontuário daquele encontro.</td>
+        <td>LLM com citação, extractor + geração, ou RAG sobre o próprio prontuário.</td>
+      </tr>
+      <tr>
+        <td>Áudio → texto → nota SOAP / anamnese para colar no PEP; risco de inventar o que a consulta não disse</td>
+        <td>Pipelines de transcrição → nota estruturada</td>
+        <td>Fidelidade da nota gerada à transcrição (e à diarização Médico/Paciente): métrica de suporte span-a-span, não só fluência do SOAP.</td>
+        <td>Mesma família da <a href="temas_clinico_llm.html">Proposta A</a> (extracção / estrutura com span).</td>
+      </tr>
+      <tr>
+        <td>Corpus fraco fora do exame; PCDT e protocolo da clínica fora do prompt da prova</td>
+        <td>Desvio exame × conduta institucional</td>
+        <td>Recuperação e grounding em documentos clínicos reais vs. corpora de prova — o que muda a conduta e a citação.</td>
+        <td>RAG / GraphRAG só se a lacuna for de recuperação, não de «falta de PDF no produto».</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Filtro: sintoma → problema → lacuna</h2>
+  <p>Para cada linha da tabela:</p>
+  <ul>
+    <li>Se a literatura já resolve o enunciado científico com métrica aceite, o sintoma industrial é débito de engenharia — implementa-se; não é tese.</li>
+    <li>Se a literatura falha exactamente na condição do sintoma (português clínico, fidelidade com span, generalização entre exames, grounding no prontuário do paciente), abre-se hipótese.</li>
+    <li>Se o único defeito é «ainda não está no ecrã», cai fora (Wazlawick: problema local / apresentação de produto).</li>
+  </ul>
+  <p>Os sintomas da tabela alimentam linhas da <a href="matriz_oportunidades.html">matriz</a> (ex.: generalização inter-benchmark → O13; nota←transcrição → O03; retrieve-first → O08). Não encolher cedo a três propostas: maximizar oportunidades, eliminar com literatura, só então condensar.</p>
+
+  <h2>4. Próximo passo concreto</h2>
+  <ol>
+    <li>Percorrer o <a href="slp_mapa_conceitual.html">mapa SLP</a> com os cinco elementos de lacuna.</li>
+    <li>Preencher evidência 2023–2026 nas linhas da matriz (e acrescentar O21… se a leitura revelar mais).</li>
+    <li>Eliminar o que já está resolvido; manter o que a literatura ainda deixa em aberto.</li>
+    <li>Condensar 2–3 propostas só com evidência na matriz — nunca tecnologia como premissa.</li>
+  </ol>
+
+  <p class="foot">Ligações: <a href="temas_clinico_llm.html">propostas</a> · <a href="estrategia_benchmarks_desafios.html">benchmarks</a> · <a href="metodologia_wazlawick.html">metodologia</a> · <a href="bibliografia.html">bibliografia</a>. Nota de 7/11/2026.</p>
+</main>
+<script src="assets/nav.js" defer></script>
+</body>
+</html>

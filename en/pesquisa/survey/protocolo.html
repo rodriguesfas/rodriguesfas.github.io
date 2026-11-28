@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Survey — protocolo de revisão</title>
+  <style>
+    :root {
+      --fg: #1a1a1a; --muted: #555; --border: #d0d0d0; --bg: #fafafa;
+      --card: #fff; --link: #0b57d0; --accent: #1a5f4a; --warn: #8a5a00;
+    }
+    * { box-sizing: border-box; }
+    body { margin:0; color:var(--fg); background:var(--bg); font:16px/1.55 "Libertinus Serif","Source Serif 4","Georgia",serif; }
+    main { max-width:none; margin:0 auto; padding:2.5rem 3.5rem 4rem; }
+    h1 { font-size:1.65rem; line-height:1.25; margin:0 0 0.4rem; }
+    .meta { color:var(--muted); font-size:0.95rem; margin-bottom:0.75rem; }
+    a { color:var(--link); }
+    h2 { font-size:1.2rem; margin:2rem 0 0.75rem; padding-bottom:0.35rem; border-bottom:1px solid var(--border); }
+    p { margin:0.85rem 0; text-align:justify; }
+    ul, ol { margin:0.5rem 0 0.85rem 1.25rem; padding:0; }
+    li { margin:0.35rem 0; }
+    .box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); padding:1rem 1.15rem; margin:1rem 0 1.5rem; }
+    .box.warn { border-left-color:var(--warn); }
+    .box p { margin:0.45rem 0; }
+    .box p:first-child { margin-top:0; } .box p:last-child { margin-bottom:0; }
+    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin:0.85rem 0 1.25rem; background:var(--card); }
+    th, td { border:1px solid var(--border); padding:0.4rem 0.5rem; text-align:left; vertical-align:top; }
+    th { background:#f0f0f0; }
+    code { font-family:"JetBrains Mono","Consolas","Liberation Mono",monospace; font-size:0.85em; background:#eee; padding:0.05em 0.3em; border-radius:3px; }
+    .foot { margin-top:2.75rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.88rem; }
+  </style>
+  <link rel="stylesheet" href="../assets/diario.css">
+</head>
+<body class="diario">
+<main>
+  <h1>Survey — protocolo de revisão</h1>
+  <p class="meta">Rascunho · ajustável até fechar a string de busca · 20/11/2026</p>
+
+  <div class="box warn">
+    <p>Protocolo vivo. Qualquer mudança de inclusão/anos/perguntas regista-se aqui <em>antes</em> de alterar a contagem na <a href="matriz_artigos.html">matriz</a>. Templates de survey que o coorientador enviar entram como anexo de método, não substituem este protocolo.</p>
+  </div>
+
+  <h2>1. Título de trabalho (provisório)</h2>
+  <p>Knowledge graphs and semantic representation for clinical NLP: a survey of methods, resources and evaluation (with attention to Portuguese).</p>
+  <p>Em português (nota interna): grafos de conhecimento e representação semântica para PLN clínico — métodos, recursos e avaliação (com atenção ao português).</p>
+
+  <h2>2. Perguntas de revisão</h2>
+  <ol>
+    <li>Que arquitecturas ligam texto clínico a representações semânticas / grafos (regras, IE+ontologia, LLM→KG, GraphRAG)?</li>
+    <li>Que tarefas e métricas se usam para avaliar essas representações (extracção, ligação, consulta, multi-hop, segurança)?</li>
+    <li>Em que regimes o grafo supera (ou não) RAG denso / LLM sem estrutura?</li>
+    <li>Que recursos existem em português (BR/PT) e que lacunas de dados/avaliação persistem?</li>
+    <li>Quais gaps residuais (2022–hoje) são candidatos a método novo com ≥3 datasets?</li>
+  </ol>
+
+  <h2>3. Inclusão e exclusão</h2>
+  <table>
+    <thead>
+      <tr><th></th><th>Critério</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Incluir</strong></td><td>Artigos/peer-reviewed ou preprints estáveis (arXiv com versão citada); domínio clínico/biomédico ou método claramente transferível; KG / ontologia / IE estruturada / GraphRAG / raciocínio sobre estrutura; surveys e benchmarks relevantes; corpora anotados (especialmente PT).</td></tr>
+      <tr><td><strong>Excluir</strong></td><td>Chatbots clínicos sem método/avaliação; posts de blog; patents; trabalhos só de imagem médica sem texto; «aplicámos GPT» sem baseline nem dados; fora do horizonte temporal salvo clássicos de ontologia/IE necessários ao contexto.</td></tr>
+      <tr><td><strong>Anos</strong></td><td>Núcleo: <strong>2022–2026</strong>. Antecedentes (ex.: OntoILPER, SemClinBr 2022, UMLS/SNOMED como recurso) entram na secção de fundo, não na contagem principal.</td></tr>
+      <tr><td><strong>Idiomas do paper</strong></td><td>Inglês e português. Corpora/sistemas noutros idiomas entram se o método for comparável.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Fontes e strings (primeira passagem)</h2>
+  <p>Fontes: <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://aclanthology.org/">ACL Anthology</a>, <a href="https://dl.acm.org/">ACM DL</a>, <a href="https://ieeexplore.ieee.org/">IEEE Xplore</a>, <a href="https://arxiv.org/">arXiv</a> (cs.CL / cs.AI), <a href="https://scholar.google.com/">Google Scholar</a> (snowball), <a href="https://paperswithcode.com/">Papers with Code</a>.</p>
+  <p>String-base (ajustar por base):</p>
+  <p><code>("knowledge graph" OR GraphRAG OR "semantic representation" OR ontology) AND (clinical OR EHR OR "electronic health" OR biomedical) AND (NLP OR "information extraction" OR LLM OR "language model")</code></p>
+  <p>String PT / recurso:</p>
+  <p><code>(português OR Portuguese OR "Brazilian Portuguese" OR PT-BR) AND (clinical OR clínico OR EHR OR prontuário) AND (corpus OR dataset OR annotated OR anotado)</code></p>
+
+  <h2>5. Eixos de extracção (campos da matriz)</h2>
+  <ul>
+    <li>Referência (DOI/ACL) · ano · venue</li>
+    <li>Problema · tarefa · idioma dos dados</li>
+    <li>Arquitectura (IE, KG, RAG, LLM, híbrido)</li>
+    <li>Dataset · acesso · tamanho</li>
+    <li>Métricas · baselines · resultado principal</li>
+    <li>Limitações declaradas · trabalhos futuros</li>
+    <li>Gap residual para esta tese · relação com O01–O20 / eixo D</li>
+  </ul>
+
+  <h2>6. Síntese (secções previstas do artigo)</h2>
+  <ol>
+    <li>Extracção de informação clínica → estrutura</li>
+    <li>Ontologias e KGs clínicos</li>
+    <li>LLMs, RAG e GraphRAG em saúde</li>
+    <li>Raciocínio temporal / longitudinal / multi-hop</li>
+    <li>Avaliação, segurança, abstenção</li>
+    <li>Recursos em português</li>
+    <li>Lacunas e agenda de investigação</li>
+  </ol>
+
+  <p class="foot"><a href="index.html">índice survey</a> · <a href="matriz_artigos.html">matriz</a> · <a href="../bibliografia.html">bibliografia</a>. 20/11/2026.</p>
+</main>
+<script src="../assets/nav.js" defer></script>
+</body>
+</html>

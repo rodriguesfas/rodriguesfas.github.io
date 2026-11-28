@@ -1,0 +1,265 @@
+/* Resumos de estudo — leitura + exportação (one-pager / carrossel / ficha) */
+
+:root {
+  --r-ink: #1a1a1a;
+  --r-muted: #555;
+  --r-border: #d0d0d0;
+  --r-paper: #fff;
+  --r-bg: #f7f5f1;
+  --r-accent: #1a5f4a;
+  --r-link: #0b57d0;
+  --r-warn: #8a5a00;
+  --r-soft: #e8f0ec;
+  --r-font: "Literata", "Libertinus Serif", "Source Serif 4", Georgia, serif;
+  --r-display: "Caveat", "Segoe Print", cursive;
+}
+
+.resumo-pack {
+  margin: 1.25rem 0 1.75rem;
+}
+
+.resumo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0.85rem 0 1.25rem;
+  list-style: none;
+  padding: 0;
+}
+
+.resumo-grid li {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  background: var(--r-paper);
+  border: 1px solid var(--r-border);
+  border-left: 3px solid var(--r-accent);
+}
+
+.resumo-grid strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 0.2rem;
+}
+
+.resumo-grid span {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--r-muted);
+  line-height: 1.4;
+}
+
+/* One-pager: uma folha A4 / ecrã único */
+.one-pager {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem 2rem;
+  background: var(--r-paper);
+  border: 1px solid var(--r-border);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.one-pager .op-kicker {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--r-accent);
+  margin: 0 0 0.35rem;
+}
+
+.one-pager h1 {
+  font-family: var(--r-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0 0 0.35rem;
+}
+
+.one-pager .op-meta {
+  color: var(--r-muted);
+  font-size: 0.95rem;
+  margin: 0 0 1rem;
+}
+
+.one-pager .op-columns {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.1rem 1.35rem;
+}
+
+@media (max-width: 720px) {
+  .one-pager .op-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.one-pager h2 {
+  font-size: 1.05rem;
+  margin: 0 0 0.45rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--r-border);
+  font-family: var(--r-font);
+  font-weight: 700;
+}
+
+.one-pager ul,
+.one-pager ol {
+  margin: 0.35rem 0 0.85rem 1.1rem;
+  padding: 0;
+}
+
+.one-pager li {
+  margin: 0.28rem 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.one-pager .op-callout {
+  background: var(--r-soft);
+  border: 1px solid #c5d9cf;
+  padding: 0.7rem 0.85rem;
+  margin: 0.5rem 0 0.85rem;
+  font-size: 0.92rem;
+}
+
+.one-pager .op-foot {
+  margin-top: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--r-border);
+  font-size: 0.82rem;
+  color: var(--r-muted);
+}
+
+/* Cheat sheet / fact sheet */
+.sheet-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  margin: 0.65rem 0 1rem;
+  background: var(--r-paper);
+}
+
+.sheet-table th,
+.sheet-table td {
+  border: 1px solid var(--r-border);
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.sheet-table th {
+  background: #f0f0f0;
+  width: 28%;
+}
+
+/* Carrossel — slides 1080×1080 (exportar captura / print) */
+.carrossel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 1rem 0 2rem;
+}
+
+.slide {
+  width: min(100%, 540px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 1.75rem 1.6rem 1.5rem;
+  background: linear-gradient(165deg, #f7f5f1 0%, #ffffff 42%, #eef4f1 100%);
+  border: 1px solid var(--r-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--r-accent);
+}
+
+.slide .slide-n {
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--r-accent);
+  margin: 0;
+}
+
+.slide h2 {
+  font-family: var(--r-display);
+  font-size: clamp(1.55rem, 4.2vw, 2.05rem);
+  line-height: 1.15;
+  margin: 0.55rem 0 0.75rem;
+  border: 0;
+  padding: 0;
+}
+
+.slide p,
+.slide li {
+  font-size: clamp(0.95rem, 2.4vw, 1.08rem);
+  line-height: 1.45;
+  margin: 0.35rem 0;
+}
+
+.slide ul {
+  margin: 0.2rem 0 0 1.1rem;
+  padding: 0;
+}
+
+.slide .slide-src {
+  font-size: 0.78rem;
+  color: var(--r-muted);
+  margin: 0;
+}
+
+.slide-captions {
+  margin: 1.5rem 0;
+  padding: 1rem 1.15rem;
+  background: var(--r-paper);
+  border: 1px solid var(--r-border);
+}
+
+.slide-captions h2 {
+  margin-top: 0;
+}
+
+.slide-captions pre {
+  white-space: pre-wrap;
+  font-family: var(--r-font);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  margin: 0.35rem 0 1rem;
+  padding: 0.65rem 0.75rem;
+  background: #f4f4f4;
+  border: 1px solid var(--r-border);
+}
+
+@media print {
+  body.diario main {
+    margin-left: 0 !important;
+    background-image: none !important;
+    padding: 0.5rem !important;
+  }
+
+  .diario-header,
+  .diario-sidebar,
+  .no-print {
+    display: none !important;
+  }
+
+  .slide {
+    width: 1080px;
+    height: 1080px;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .one-pager {
+    box-shadow: none;
+    border: 0;
+  }
+}

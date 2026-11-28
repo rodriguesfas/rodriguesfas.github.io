@@ -1,0 +1,69 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Wazlawick — ordem da pesquisa",
+    "animation": "trace",
+    "quality_profile": "showcase",
+    "output": "wazlawick-ordem-pesquisa.html"
+  },
+  "lanes": [
+    { "id": "definir", "label": "Definir" },
+    { "id": "formular", "label": "Formular" },
+    { "id": "medir", "label": "Medir" },
+    { "id": "falha", "label": "Falha de revisão", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "p1", "label": "Antes do objectivo", "fromCol": 0, "toCol": 1 },
+    { "id": "p2", "label": "Hipótese", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "p3", "label": "Depois", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["tema", "revisao", "problema", "objetivo", "tecnologia", "evidencia"],
+  "nodes": [
+    { "id": "tema", "lane": "definir", "col": 0, "width": 120, "type": "frontend", "label": "Tema", "sublabel": "área de trabalho" },
+    { "id": "revisao", "lane": "definir", "col": 1, "width": 120, "type": "backend", "label": "Revisão", "sublabel": "técnica · domínio · intersecção" },
+    { "id": "problema", "lane": "formular", "col": 2, "width": 120, "type": "security", "label": "Problema", "sublabel": "Chinneck: 3 partes", "tag": "núcleo" },
+    { "id": "objetivo", "lane": "formular", "col": 3, "width": 120, "type": "cloud", "label": "Objectivo", "sublabel": "demonstrar hipótese X" },
+    { "id": "tecnologia", "lane": "medir", "col": 4, "width": 120, "type": "messagebus", "label": "Tecnologia", "sublabel": "só depois" },
+    { "id": "evidencia", "lane": "medir", "col": 5, "width": 120, "type": "external", "label": "Evidência", "sublabel": "SoTA + métrica" },
+    { "id": "sindrome", "lane": "falha", "col": 1, "width": 132, "type": "security", "label": "Sem intersecção", "sublabel": "omite 3.ª camada", "tag": "falha" }
+  ],
+  "edges": [
+    { "from": "tema", "to": "revisao" },
+    { "from": "revisao", "to": "problema", "label": "abertos", "variant": "emphasis" },
+    { "from": "problema", "to": "objetivo" },
+    { "from": "objetivo", "to": "tecnologia", "label": "então", "variant": "emphasis" },
+    { "from": "tecnologia", "to": "evidencia" },
+    { "from": "revisao", "to": "sindrome", "label": "omite", "variant": "security", "role": "error" },
+    { "from": "sindrome", "to": "revisao", "label": "corrige", "variant": "dashed", "role": "return" }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Ordem",
+      "items": [
+        "Tema e revisão antes do objectivo",
+        "Objectivo: demonstrar hipótese",
+        "Tecnologia só depois da hipótese"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Parar aqui",
+      "items": [
+        "Revisão sem a intersecção",
+        "Ferramenta escolhida a priori",
+        "Problema local de ecrã como tese"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Fonte",
+      "items": [
+        "Wazlawick 2014, caps. 1 e 5–7",
+        "Chinneck 1988 — três partes",
+        "Paráfrase de estudo"
+      ]
+    }
+  ]
+}
