@@ -409,11 +409,51 @@ sidebar_position: 3
         <td>mmBERT F1 0,76 em SemClinBr; para no NER flat</td>
         <td><a href="https://arxiv.org/abs/2603.26510">arXiv</a> · <a href="#s38">ficha</a></td>
       </tr>
+      <tr>
+        <td>S39</td>
+        <td>Das et al. — Clinical KG via multi-LLM RAG</td>
+        <td>2026</td>
+        <td>IE→KG clínico</td>
+        <td>Cohortes PDAC/BRCA (oncologia)</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Pipeline IE→RDF/OWL com eval multi-LLM; EN; não PT</td>
+        <td><a href="https://arxiv.org/abs/2601.01844">arXiv</a> · <a href="#s39">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S40</td>
+        <td>ANCHOR-RE</td>
+        <td>2026</td>
+        <td>RE biomédica agentic</td>
+        <td>SemRepGS, DDI, ChemProt</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>RE fiável sem fine-tune; literatura, não prontuário PT</td>
+        <td><a href="https://arxiv.org/abs/2608.03154">arXiv</a> · <a href="#s40">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S41</td>
+        <td>RELATE — RE + ontologia</td>
+        <td>2025</td>
+        <td>RE→predicado ontológico</td>
+        <td>ChemProt; Biolink</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>Mapeia relações LLM a predicados standard; abstracts EN</td>
+        <td><a href="https://arxiv.org/abs/2509.19057">arXiv</a> · <a href="#s41">ficha</a></td>
+      </tr>
+      <tr>
+        <td>S42</td>
+        <td>Aidynkyzy et al. — RE clínico bilingue</td>
+        <td>2026</td>
+        <td>RE clínico cross-lingual</td>
+        <td>i2b2/VA paralelo EN–TR</td>
+        <td><span className="tag cit">ficha completa</span></td>
+        <td>RE fora do EN; não PT; não sobe a KG operacional</td>
+        <td><a href="https://arxiv.org/abs/2601.09367">arXiv</a> · <a href="#s42">ficha</a></td>
+      </tr>
 
     </tbody>
   </table>
 
-  <p>S01–S38 (28/11/2026): sementes + triagem A (S26–S34) + 1.ª triagem C PT (S35–S38). Próximo: string B, ACM/IEEE, filtrar 3–5 gaps vs O01–O20.</p>
+  <p>S01–S42 (28/11/2026): A+C+1.ª B (S39–S42). Próximo: ACM/IEEE; síntese 3–5 gaps vs O01–O20.</p>
 
   <h2 id="s01">Ficha S01 — SemClinBr</h2>
   <p className="cite"><strong>Oliveira et al.</strong> — <a href="https://doi.org/10.1186/s13326-022-00269-1">Journal of Biomedical Semantics, 2022</a> · <a href="https://github.com/HAILab-PUCPR/SemClinBr">GitHub</a> · já em <a href="/pesquisa/bibliografia">bibliografia</a> §4.</p>
@@ -836,6 +876,50 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Actualiza o teto NER sobre SemClinBr pós-BioBERTpt — confirma que o gargalo para a tese já não é «falta encoder PT», e sim subir a RE→KG / GraphRAG.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S38).</p>
+  <h2 id="s39">Ficha S39 — Clinical KG construction (multi-LLM RAG)</h2>
+  <p className="cite"><strong>Das, Atmakuri, Ho, Lee &amp; Lee</strong> — <a href="https://arxiv.org/abs/2601.01844">arXiv:2601.01844</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Construir KG a partir de narrativa clínica livre falha em validação factual/semântica; pipelines existentes dependem de inputs já estruturados.</li>
+    <li><strong>Método.</strong> Multi-agent prompting + KG-RAG schema-constrained: extracção entidade/atributo/relação → scoring de incerteza → schema RDF/OWL alinhado a ontologia → validação por consenso multi-LLM (alucinação + refinamento); refinamento contínuo.</li>
+    <li><strong>Dataset / idioma.</strong> Duas cohortes de oncologia (PDAC, BRCA); inglês; sem gold-standard de anotação.</li>
+    <li><strong>Métrica + resultado.</strong> Ganhos em precision, relevância e ontology compliance vs baselines; grafos SPARQL-compatíveis e interpretáveis.</li>
+    <li><strong>Limitações.</strong> Oncologia EN; ausência de gold limita eval absoluta; preprint.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Referência directa IE narrativa → KG clínico com eval de qualidade do grafo — o análogo pt-BR (ex. a partir de SemClinBr/relações) não existe.</li>
+  </ul>
+
+  <h2 id="s40">Ficha S40 — ANCHOR-RE</h2>
+  <p className="cite"><strong>Ming et al.</strong> — <a href="https://arxiv.org/abs/2608.03154">arXiv:2608.03154</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> BioRE no mundo real tem maioria de pares sem relação; SemRep é preciso mas com recall baixo; LLMs geram falsos positivos.</li>
+    <li><strong>Método.</strong> ANCHOR-RE agentic: demos recuperados + constraints ontológicos + evidência externa + verificação error-driven; sem fine-tune de tarefa.</li>
+    <li><strong>Dataset / idioma.</strong> SemRepGS, DDI, ChemProt; eval temporal pós-cutoff em 100 artigos 2026; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> Micro-F1: SemRepGS 0,654→0,676; DDI 0,769→0,881; ChemProt 0,937→0,941; precisão manual 69% no set pós-cutoff (n=500 positivos).</li>
+    <li><strong>Limitações.</strong> Literatura biomédica ≠ prontuário; EN.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Harness de RE fiável é tijolo para IE→KG; falta aplicar a notas clínicas PT e medir impacto no grafo resultante.</li>
+  </ul>
+
+  <h2 id="s41">Ficha S41 — RELATE</h2>
+  <p className="cite"><strong>Olasunkanmi et al.</strong> — <a href="https://arxiv.org/abs/2509.19057">arXiv:2509.19057</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> LLMs extraem relações biomédicas em texto livre sem standardização — difícil integrar em KG.</li>
+    <li><strong>Método.</strong> Pipeline 3 estágios: preprocess ontologia (ChemProt + Biolink) → retrieval de predicados (SapBERT) → rerank LLM com negação.</li>
+    <li><strong>Dataset / idioma.</strong> ChemProt; 2 400 abstracts HEAL; inglês.</li>
+    <li><strong>Métrica + resultado.</strong> 52% exact match / 94% accuracy@10 no ChemProt; rejeita associações irrelevantes (0,4%) e identifica negações no corpus HEAL.</li>
+    <li><strong>Limitações.</strong> Abstracts, não EHR; predicados Biolink ≠ schema clínico de prontuário PT.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Elo crítico RE livre → predicado ontológico — necessário em qualquer IE→KG auditável; em PT o schema (UMLS STY SemClinBr / SNOMED) ainda não tem pipeline equivalente publicado.</li>
+  </ul>
+
+  <h2 id="s42">Ficha S42 — RE clínico bilingue (EN–TR)</h2>
+  <p className="cite"><strong>Aidynkyzy, Dikenelli, Alatlı &amp; Bora</strong> — <a href="https://arxiv.org/abs/2601.09367">arXiv:2601.09367</a>.</p>
+  <ul>
+    <li><strong>Problema.</strong> Métodos de RE clínico com LLM são avaliados sobretudo em EN; falta eval bilingue em língua com poucos dados anotados.</li>
+    <li><strong>Método.</strong> Dataset paralelo EN–TR a partir de i2b2/VA 2010; prompting ICL/CoT vs PURE fine-tuned; propõem Relation-Aware Retrieval (RAR) para selecção de exemplares.</li>
+    <li><strong>Dataset / idioma.</strong> Inglês e turco (paralelo clínico).</li>
+    <li><strong>Métrica + resultado.</strong> Avaliação sistemática bilingue (detalhe numérico no paper); RAR melhora selecção de contexto face a ICL ingénuo.</li>
+    <li><strong>Limitações.</strong> Não inclui português; para em RE, não constrói KG.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Mostra que RE clínico cross-lingual é viável fora do EN — reforça a urgência de um eixo PT-BR equivalente (SemClinBr relações → grafo).</li>
+  </ul>
+
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 20/11/2026 · revista 28/11/2026 (S01–S42).</p>
 
 </div>
