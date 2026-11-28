@@ -103,9 +103,8 @@ const config = {
         },
         items: [
           {
-            to: "/docs/bem-vindo",
-            type: "docSidebar",
-            sidebarId: "tutorialSidebar",
+            type: "doc",
+            docId: "bem-vindo",
             position: "left",
             label: "Explorador",
           },

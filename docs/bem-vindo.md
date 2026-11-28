@@ -2,6 +2,7 @@
 id: bem-vindo
 title: Bem-vindo!
 sidebar_label: Bem-vindo!
+sidebar_position: 1
 ---
 
 Aqui você encontra slides, código e anotações — um norte de tópicos para estudo, não um curso acabado.
