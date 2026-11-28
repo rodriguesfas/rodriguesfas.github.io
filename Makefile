@@ -14,7 +14,7 @@ DEPLOYMENT_BRANCH ?= gh-pages
 
 .PHONY: help install deps up down restart status logs \
 	build preview serve clear deploy \
-	up-en up-fr cv-pdf clean
+	up-en up-fr cv-pdf clean sync-pesquisa
 
 help: ## Lista os comandos disponíveis
 	@echo "Comandos:"
@@ -108,6 +108,9 @@ clear: ## Limpa cache do Docusaurus (.docusaurus)
 deploy: ## Publica no GitHub Pages (branch gh-pages via SSH)
 	@echo "Deploy → $(DEPLOYMENT_BRANCH) (USE_SSH=$(USE_SSH))"
 	USE_SSH=$(USE_SSH) DEPLOYMENT_BRANCH=$(DEPLOYMENT_BRANCH) $(NPM) run deploy
+
+sync-pesquisa: ## Copia Phd/diario → static/pesquisa/ (só partilhável; sem admin/)
+	@./scripts/sync-pesquisa-from-phd.sh
 
 clean: down clear ## Derruba o server e limpa cache + artefatos locais
 	rm -rf build $(PID_DIR)

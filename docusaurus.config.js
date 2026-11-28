@@ -113,6 +113,11 @@ const config = {
           { to: "/docs/Startups", label: "Startups", position: "left" },
           { to: "/docs/Projetos", label: "Projetos", position: "left" },
           { to: "/publications", label: "Publicações", position: "left" },
+          {
+            href: "/pesquisa/",
+            label: "Pesquisa",
+            position: "left",
+          },
           { to: "/cv", label: "CV", position: "left" },
           { to: "/trajetoria", label: "Trajetória", position: "left" },
           {
@@ -141,6 +146,7 @@ const config = {
           {
             title: "Acadêmico",
             items: [
+              { label: "Pesquisa (diário)", href: "/pesquisa/" },
               { label: "CV", to: "/cv" },
               { label: "Trajetória", to: "/trajetoria" },
               { label: "Publicações", to: "/publications" },
