@@ -14,7 +14,7 @@ DEPLOYMENT_BRANCH ?= gh-pages
 
 .PHONY: help install deps up down restart status logs \
 	build preview serve clear deploy \
-	up-en up-fr cv-pdf clean sync-pesquisa sync-disciplinas-slides
+	up-en up-fr cv-pdf clean sync-pesquisa sync-disciplinas-slides convert-disciplinas-slides
 
 help: ## Lista os comandos disponíveis
 	@echo "Comandos:"
@@ -114,6 +114,11 @@ sync-pesquisa: ## Valida layout phd/diario → static/pesquisa (fonte única loc
 
 sync-disciplinas-slides: ## Copia slides UniFAP (backup) → static/disciplinas-slides/ e actualiza índices
 	@./scripts/sync-disciplinas-slides.sh
+	@node scripts/gen-disciplinas-slide-lists.mjs
+
+convert-disciplinas-slides: ## Converte pptx→pdf e regenera índices (PDF + Web por aula)
+	@chmod +x scripts/convert-disciplinas-slides.sh
+	@./scripts/convert-disciplinas-slides.sh
 	@node scripts/gen-disciplinas-slide-lists.mjs
 
 clean: down clear ## Derruba o server e limpa cache + artefatos locais

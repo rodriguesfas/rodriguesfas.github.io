@@ -29,6 +29,7 @@ tips.md
 /phd/
 .secrets/
 
-# Slides UniFAP (binários ~500MB) — sync local: make sync-disciplinas-slides
-/static/disciplinas-slides/*
+# Slides UniFAP (binários ~500MB) — sync/convert local
+/static/disciplinas-slides/**
 !/static/disciplinas-slides/README.md
+!/static/disciplinas-slides/viewer.html
