@@ -1,9 +1,7 @@
-# Pesquisa — diário partilhável
+# Movido
 
-HTML de estudo do doutorado (UFPE/CIn): survey, bibliografia, matriz, metodologia.
+O diário partilhável passou a docs Docusaurus em **`/pesquisa/`** (pasta `pesquisa/` na raiz do repo).
 
-- **URL:** https://rodriguesfas.github.io/pesquisa/
-- **Fonte canónica:** esta pasta (`static/pesquisa/`), versionada no site.
-- **Workspace local:** `../../phd/` (symlink `phd/diario` → aqui). Admin, papers e dados pesados ficam só no disco, fora do Git.
-
-`admin/reunioes` e material privado **não** entram nesta pasta.
+- Notas: `pesquisa/*.mdx`
+- Figuras: `static/img/pesquisa/figuras/`
+- Resumos visuais / Archify: `static/diario-assets/`

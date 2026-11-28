@@ -1,43 +1,18 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SLP — mapa conceitual, não catálogo de lacunas</title>
-  <style>
-    :root {
-      --fg: #1a1a1a; --muted: #555; --border: #d0d0d0; --bg: #fafafa;
-      --card: #fff; --link: #0b57d0; --accent: #1a5f4a; --warn: #8a5a00;
-    }
-    * { box-sizing: border-box; }
-    body { margin:0; color:var(--fg); background:var(--bg); font:16px/1.55 "Libertinus Serif","Source Serif 4","Georgia",serif; }
-    main { max-width:none; margin:0 auto; padding:2.5rem 3.5rem 4rem; }
-    h1 { font-size:1.65rem; line-height:1.25; margin:0 0 0.4rem; }
-    .meta { color:var(--muted); font-size:0.95rem; margin-bottom:0.75rem; }
-    a { color:var(--link); }
-    h2 { font-size:1.2rem; margin:2rem 0 0.75rem; padding-bottom:0.35rem; border-bottom:1px solid var(--border); }
-    p { margin:0.85rem 0; text-align:justify; }
-    ul, ol { margin:0.5rem 0 0.85rem 1.25rem; padding:0; }
-    li { margin:0.35rem 0; }
-    .box { background:var(--card); border:1px solid var(--border); border-left:4px solid var(--accent); padding:1rem 1.15rem; margin:1rem 0 1.5rem; }
-    .box.warn { border-left-color:var(--warn); }
-    .box p { margin:0.45rem 0; }
-    .box p:first-child { margin-top:0; } .box p:last-child { margin-bottom:0; }
-    table { width:100%; border-collapse:collapse; font-size:0.88rem; margin:0.85rem 0 1.25rem; background:var(--card); }
-    th, td { border:1px solid var(--border); padding:0.4rem 0.5rem; text-align:left; vertical-align:top; }
-    th { background:#f0f0f0; }
-    .foot { margin-top:2.75rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--muted); font-size:0.88rem; }
-  </style>
-  <link rel="stylesheet" href="assets/diario.css">
-</head>
-<body class="diario">
-<main>
-  <h1>SLP — mapa conceitual, não catálogo de lacunas</h1>
-  <p class="meta"><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing</a> · rascunho de 19/08/2026 · 7/11/2026</p>
+---
+title: "SLP — mapa conceitual, não catálogo de lacunas"
+sidebar_label: "SLP — mapa conceitual, não catálogo d…"
+sidebar_position: 3
+---
 
-  <div class="box">
+{/* Gerado a partir do diário HTML — layout Docusaurus (plugin pesquisa). */}
+
+<div className="diario-doc">
+
+<p className="meta"><a href="https://web.stanford.edu/~jurafsky/slp3/">Speech and Language Processing</a> · rascunho de 19/08/2026 · 7/11/2026</p>
+
+  <div className="box">
     <p>O livro apresenta problemas conhecidos, limitações das técnicas e desafios da área. <strong>Não</strong> está organizado como catálogo de <em>research gaps</em> prontos a virar tese. Serve como <strong>mapa conceitual</strong> para localizar oportunidades — sobretudo nos capítulos indicados — e depois confrontá-las com a literatura recente (2023–2026).</p>
-    <p>O tema do doutorado <strong>ainda não se escolhe</strong>. O entregável desta fase é a <a href="matriz_oportunidades.html">matriz de oportunidades</a>, com evidência bibliográfica linha a linha.</p>
+    <p>O tema do doutorado <strong>ainda não se escolhe</strong>. O entregável desta fase é a <a href="/pesquisa/matriz_oportunidades">matriz de oportunidades</a>, com evidência bibliográfica linha a linha.</p>
   </div>
 
   <h2>1. Versão consultada</h2>
@@ -118,7 +93,7 @@
       </tr>
     </tbody>
   </table>
-  <p>Cada linha sobe à <a href="matriz_oportunidades.html">matriz</a> e só se torna candidata a proposta quando a coluna «evidência da lacuna» tiver papers recentes — não só a página do SLP.</p>
+  <p>Cada linha sobe à <a href="/pesquisa/matriz_oportunidades">matriz</a> e só se torna candidata a proposta quando a coluna «evidência da lacuna» tiver papers recentes — não só a página do SLP.</p>
 
   <h2>4. Cinco elementos na leitura (verdadeira lacuna)</h2>
   <ol>
@@ -128,7 +103,7 @@
     <li><strong>Generalização</strong> — os resultados valem noutros idiomas, domínios e conjuntos?</li>
     <li><strong>Trabalhos futuros</strong> — o que os artigos citados recomendam investigar?</li>
   </ol>
-  <div class="box warn">
+  <div className="box warn">
     <p>Uma limitação técnica no livro <strong>não</strong> é automaticamente uma lacuna científica. É preciso verificar se permanece relevante perante trabalhos de 2023–2026 (<a href="https://ieeexplore.ieee.org/">IEEE Xplore</a>, <a href="https://dl.acm.org/">ACM Digital Library</a>, <a href="https://aclanthology.org/">ACL Anthology</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://arxiv.org/">arXiv</a>).</p>
   </div>
 
@@ -156,10 +131,8 @@
       </tr>
     </tbody>
   </table>
-  <p>Em paralelo: SLP como mapa + busca de artigos recentes. Resultado: preencher a <a href="matriz_oportunidades.html">matriz</a>. Só depois se condensam duas ou três propostas sustentadas por evidência — não ideias de funcionalidade com IA.</p>
+  <p>Em paralelo: SLP como mapa + busca de artigos recentes. Resultado: preencher a <a href="/pesquisa/matriz_oportunidades">matriz</a>. Só depois se condensam duas ou três propostas sustentadas por evidência — não ideias de funcionalidade com IA.</p>
 
-  <p class="foot">Ligações: <a href="matriz_oportunidades.html">matriz</a> · <a href="ordem_problema_primeiro.html">ordem</a> · <a href="metodologia_wazlawick.html">Wazlawick</a> · <a href="bibliografia.html">bibliografia</a>.</p>
-</main>
-<script src="assets/nav.js" defer></script>
-</body>
-</html>
+  <p className="foot">Ligações: <a href="/pesquisa/matriz_oportunidades">matriz</a> · <a href="/pesquisa/ordem_problema_primeiro">ordem</a> · <a href="/pesquisa/metodologia_wazlawick">Wazlawick</a> · <a href="/pesquisa/bibliografia">bibliografia</a>.</p>
+
+</div>

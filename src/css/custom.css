@@ -126,3 +126,80 @@ article img {
   /* legado do template — homepage nova não usa */
   display: none;
 }
+
+/* Diário de pesquisa (plugin docs /pesquisa/) */
+.diario-doc .meta {
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.diario-doc .box {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 4px solid var(--ifm-color-primary);
+  border-radius: 0.35rem;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.diario-doc .box.warn {
+  border-left-color: #c98500;
+}
+
+.diario-doc .box p {
+  margin: 0.45rem 0;
+}
+
+.diario-doc .box p:first-child {
+  margin-top: 0;
+}
+
+.diario-doc .box p:last-child {
+  margin-bottom: 0;
+}
+
+.diario-doc table {
+  display: table;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+.diario-doc .foot {
+  margin-top: 2.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ifm-color-emphasis-300);
+  color: var(--ifm-color-emphasis-600);
+  font-size: 0.88rem;
+}
+
+.diario-doc .resumo-grid {
+  list-style: none;
+  margin-left: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.diario-doc .resumo-grid li {
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 0.35rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.diario-doc .resumo-grid li strong {
+  display: block;
+}
+
+.diario-doc img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tabelas largas do diário (bibliografia, matriz) */
+[class*="pesquisa"] .theme-doc-markdown,
+[class*="pesquisa"] .markdown,
+.diario-doc {
+  max-width: min(72rem, 100%);
+}

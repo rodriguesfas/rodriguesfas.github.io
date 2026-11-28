@@ -87,6 +87,23 @@ const config = {
       }),
     ],
   ],
+
+  // Diário de pesquisa — mesmo template do Explorador (docs), rota /pesquisa/
+  plugins: [
+    [
+      "@docusaurus/plugin-content-docs",
+      {
+        id: "pesquisa",
+        path: "pesquisa",
+        routeBasePath: "pesquisa",
+        sidebarPath: require.resolve("./sidebarsPesquisa.js"),
+        editUrl:
+          "https://github.com/rodriguesfas/rodriguesfas.github.io/tree/main/",
+        exclude: docsExcludePatterns,
+      },
+    ],
+  ],
+
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
@@ -113,11 +130,11 @@ const config = {
           { to: "/docs/Projetos", label: "Projetos", position: "left" },
           { to: "/publications", label: "Publicações", position: "left" },
           {
-            // pathname:// = carga HTML completa (static/pesquisa/), sem React Router
-            href: "pathname:///pesquisa/",
-            label: "Pesquisa",
+            type: "docSidebar",
+            sidebarId: "pesquisaSidebar",
+            docsPluginId: "pesquisa",
             position: "left",
-            target: "_self",
+            label: "Pesquisa",
           },
           { to: "/cv", label: "CV", position: "left" },
           { to: "/trajetoria", label: "Trajetória", position: "left" },
@@ -147,11 +164,7 @@ const config = {
           {
             title: "Acadêmico",
             items: [
-              {
-                label: "Pesquisa (diário)",
-                href: "pathname:///pesquisa/",
-                target: "_self",
-              },
+              { label: "Pesquisa (diário)", to: "/pesquisa/" },
               { label: "CV", to: "/cv" },
               { label: "Trajetória", to: "/trajetoria" },
               { label: "Publicações", to: "/publications" },
