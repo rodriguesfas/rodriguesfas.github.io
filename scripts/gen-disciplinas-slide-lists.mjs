@@ -38,7 +38,7 @@ for (const item of MAP) {
   const files = listSlides(item.dir);
   const bullets =
     files.length === 0
-      ? "- _(pasta de slides ainda não sincronizada — `make sync-disciplinas-slides`)_"
+      ? "- _(Slides ainda não disponíveis.)_"
       : files
           .map(
             (f) =>
@@ -63,8 +63,6 @@ tags: ${item.tags}
 ${item.intro}
 
 ## Aulas (slides)
-
-Ficheiros em \`/disciplinas-slides/${item.dir}/\` (sincronizar localmente com \`make sync-disciplinas-slides\` se a pasta estiver vazia).
 
 ${bullets}
 ${extra}`;
