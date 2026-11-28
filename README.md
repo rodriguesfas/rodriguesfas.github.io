@@ -6,9 +6,9 @@ This website is built using [Docusaurus 3](https://docusaurus.io/), a modern sta
 
 HTML partilhável em **`static/pesquisa/`** → https://rodriguesfas.github.io/pesquisa/
 
-- Contém survey, bibliografia, matriz, metodologia (o antigo `Phd/diario/`).
-- **Não** contém `admin/reunioes` nem atas — isso fica privado fora do site.
-- Sincronizar a partir do workspace Phd (se ainda existir): `make sync-pesquisa`
+- Contém survey, bibliografia, matriz, metodologia.
+- Workspace local completo em **`phd/`** (admin, papers, caa, …) — **não** vai para o GitHub (`.gitignore`).
+- `phd/diario` é symlink para `static/pesquisa/` (fonte única). Validar: `make sync-pesquisa`.
 
 ### Requisitos
 

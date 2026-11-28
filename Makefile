@@ -109,7 +109,7 @@ deploy: ## Publica no GitHub Pages (branch gh-pages via SSH)
 	@echo "Deploy → $(DEPLOYMENT_BRANCH) (USE_SSH=$(USE_SSH))"
 	USE_SSH=$(USE_SSH) DEPLOYMENT_BRANCH=$(DEPLOYMENT_BRANCH) $(NPM) run deploy
 
-sync-pesquisa: ## Copia Phd/diario → static/pesquisa/ (só partilhável; sem admin/)
+sync-pesquisa: ## Valida layout phd/diario → static/pesquisa (fonte única local)
 	@./scripts/sync-pesquisa-from-phd.sh
 
 clean: down clear ## Derruba o server e limpa cache + artefatos locais
