@@ -1,0 +1,82 @@
+---
+title: "Survey — prosa do artigo (rascunho)"
+sidebar_label: "Survey — prosa"
+sidebar_position: 7
+---
+
+{/* Prosa contínua · contribuição 1 · não manuscript de submissão. */}
+
+<div className="diario-doc">
+
+<p className="meta">Rascunho de prosa · 28/11/2026 · base: <a href="/pesquisa/survey/sintese">síntese</a>, <a href="/pesquisa/survey/matriz_artigos">S01–S52</a>, <a href="/pesquisa/survey/gaps_residuais">G1–G4</a>, <a href="/pesquisa/survey/protocolo">protocolo</a></p>
+
+  <div className="box warn">
+    <p>Texto de trabalho para o corpo do artigo de revisão. Citações apontam para fichas da matriz (com DOI/ACL na ficha e na <a href="/pesquisa/bibliografia">bibliografia</a>). Ainda não é a versão de submissão: faltam full texts selectivos adicionais, snowball r2 e normalização de estilo da venue.</p>
+  </div>
+
+  <h2 id="intro">1. Introdução</h2>
+  <p>
+    Texto clínico livre — evoluções, altas, mensagens de portal — concentra factos que os sistemas de informação raramente tornam consultáveis como estrutura. A extracção de informação (IE) clínica e as ontologias clássicas tratam parte do problema; a geração aumentada por recuperação (<a href="https://arxiv.org/abs/2404.16130">RAG</a>) e, mais recentemente, o <a href="https://arxiv.org/abs/2404.16130">GraphRAG</a> e variantes KG-RAG prometem raciocínio sobre relações e percursos do doente. Entre 2022 e 2026 a literatura em inglês acelerou nessa direcção. Em português brasileiro, a prateleira de recursos e modelos para NER, corpora e avaliação de LLM cresceu de forma notável, mas o salto de <em>menções e relações anotadas</em> para um <em>grafo de paciente consultável</em>, com avaliação da construção do artefacto e mapa de regimes face a RAG denso, permanece em aberto.
+  </p>
+  <p>
+    Esta revisão delimita o que já existe e o que falta nesse recorte — PLN clínico ligado a representação semântica / grafos de conhecimento, com atenção ao português quando houver evidência. O protocolo, as strings de busca e o log da 1.ª passagem estão em <a href="/pesquisa/survey/protocolo">protocolo</a> e <a href="/pesquisa/survey/busca_1a_passagem">log</a>; as fichas artigo a artigo em <a href="/pesquisa/survey/matriz_artigos">matriz S01–S52</a>. O filtro de gaps residuais (<a href="/pesquisa/survey/gaps_residuais">G1–G4</a>) ancora-se na linha <a href="/pesquisa/matriz_oportunidades">O11</a> da matriz de oportunidades e na estrutura de <a href="/pesquisa/estrutura_tese_tres_contribuicoes">três contribuições</a> da tese.
+  </p>
+
+  <h2 id="ie">2. Extracção de informação clínica → estrutura</h2>
+  <p>
+    Em pt-BR, <a href="/pesquisa/survey/matriz_artigos#s01">SemClinBr</a> continua a âncora: mil notas multi-instituição com dezenas de milhares de entidades e relações simplificadas sob tipos <a href="https://www.nlm.nih.gov/research/umls/">UMLS</a>. <a href="/pesquisa/survey/matriz_artigos#s13">NestedClinBr</a> e BioNestedNER tratam menções nested e discontinuous que o NER flat não cobre. O encoder de referência <a href="/pesquisa/survey/matriz_artigos#s11">BioBERTpt</a> foi actualizado, no eixo de comparação, pelo benchmark de <a href="/pesquisa/survey/matriz_artigos#s38">Almeida et al.</a>, em que mmBERT atinge micro F1 0,76 em SemClinBr sob protocolo comum com LLMs. Em paralelo, extracção com LLM em notas hospitalares (Jesus et al., CSP) e injecção de protocolos do SUS em modelos menores (<a href="/pesquisa/survey/matriz_artigos#s37">HealthBench-BR / PCDT</a>) mostram que o texto clínico brasileiro já é objecto de avaliação generativa — ainda sem schema de grafo como entregável.
+  </p>
+  <p>
+    Fora do português, a linha sobe mais depressa para predicados e grafos. <a href="/pesquisa/survey/matriz_artigos#s40">ANCHOR-RE</a> estabiliza RE biomédica agentic; <a href="/pesquisa/survey/matriz_artigos#s41">RELATE</a> mapeia saídas livres de LLM a predicados Biolink/ChemProt; <a href="/pesquisa/survey/matriz_artigos#s39">Das et al.</a> constroem KG RDF/OWL directamente a partir de narrativas oncológicas com validação multi-LLM; <a href="/pesquisa/survey/matriz_artigos#s42">Aidynkyzy et al.</a> mostram RE clínico bilingue EN–TR. O antepassado OntoILPER lembra que IE→ontologia não é ideia nova — o teste actual é o consultório, o LLM e o português.
+  </p>
+  <p>
+    A leitura operacional é directa: o gargalo em PT já não é «falta de encoder». É subir de span e relação flat para estrutura operacional — o gap <a href="/pesquisa/survey/gaps_residuais#g1">G1</a>. Normalização para <a href="https://www.snomed.org/">SNOMED CT</a> (<a href="/pesquisa/survey/matriz_artigos#s46">NormaTex-MapSNOMED</a>) e ontologias leves derivadas de anotações (<a href="/pesquisa/survey/matriz_artigos#s44">S44</a>) são elos necessários, não o pipeline completo.
+  </p>
+
+  <h2 id="kg">3. Ontologias e grafos de conhecimento clínicos</h2>
+  <p>
+    Em escala e em inglês, <a href="/pesquisa/survey/matriz_artigos#s28">MedKGent</a> ilustra construção temporal de KG médico a partir de milhões de abstracts (~3M triplos, validade reportada ~90%). O survey <a href="/pesquisa/survey/matriz_artigos#s25">BioMedKLM</a> organiza o espaço LLM↔KG. O ponto crítico para esta pesquisa não é só o tamanho do grafo: é a fiabilidade do que nele entra. <a href="/pesquisa/survey/matriz_artigos#s32">Trust the Edge</a> (full text) mostra, em 328 839 altas MIMIC-IV, que lift de co-ocorrência filtra suporte EHR mas não prova causalidade; a ordem temporal de códigos acerta direcção em apenas 54,2% dos casos em que se compromete (contra 69,4% do extractor face a SemMedDB); a literatura cobre só 30,4% das relações candidatas. Em QA causal controlado, a demotion conservadora quase não sobe accuracy (35,7%→37,2%), mas reduz respostas sem evidência de 17,3% para 6,1% a recall de retrieve fixo. O lema dos autores — <em>EHR-supported, direction-uncertain</em> — é uma advertência metodológica para qualquer IE→KG.
+  </p>
+  <p>
+    Em português, o quadro é outro. O KG do <a href="/pesquisa/survey/matriz_artigos#s47">DATASUS RTS</a> (~1,4M triplos) formaliza terminologia; a ontologia de <a href="/pesquisa/survey/matriz_artigos#s44">S44</a> estrutura anotações de corpus. Nenhum instancia, a partir de evoluções anotadas tipo SemClinBr, um grafo de <em>paciente</em> consultável. Convém distinguir KG de terminologia/administração de KG de narrativa clínica. O gap <a href="/pesquisa/survey/gaps_residuais#g3">G3</a> pede métricas sobre o artefacto — arestas, paths, proveniência — e não só sobre a resposta a jusante.
+  </p>
+
+  <h2 id="graphrag">4. LLMs, RAG e GraphRAG em saúde</h2>
+  <p>
+    <a href="/pesquisa/survey/matriz_artigos#s19">Edge et al.</a> fixam o método-base (comunidades, sumários, map-reduce). No domínio clínico, <a href="/pesquisa/survey/matriz_artigos#s20">MedGraphRAG</a> (ACL 2025, full text) acrescenta Triple Graph Construction e U-Retrieval: face a baselines sem retrieve, reporta ganhos médios da ordem de +10% em fact-checking e +8% em Q&amp;A médico; face a GraphRAG genérico, cerca de +8% e +5%, com ganhos relativos maiores em Llama-2 pequenos. Outras linhas especializam o padrão: <a href="/pesquisa/survey/matriz_artigos#s21">MedRAG</a> (KG diagnóstico hierárquico), <a href="/pesquisa/survey/matriz_artigos#s23">MediGRAF</a> (híbrido Cypher+vector), <a href="/pesquisa/survey/matriz_artigos#s24">Liu et al.</a> (KG-RAG de triage), <a href="/pesquisa/survey/matriz_artigos#s29">AMG-RAG</a>, <a href="/pesquisa/survey/matriz_artigos#s30">MED-COPILOT</a>, <a href="/pesquisa/survey/matriz_artigos#s33">BEACON-SP</a>, <a href="/pesquisa/survey/matriz_artigos#s26">GraphRAG-ADR</a>, <a href="/pesquisa/survey/matriz_artigos#s34">CUICurate</a>, <a href="/pesquisa/survey/matriz_artigos#s49">KARE</a> (communities para predição) e <a href="/pesquisa/survey/matriz_artigos#s50">CausalRAG</a>.
+  </p>
+  <p>
+    Esse inventário não autoriza tratar GraphRAG como default. <a href="/pesquisa/survey/matriz_artigos#s27">Sesen et al.</a>, em CDS de doença renal crónica, encontram correctness clínica superior no RAG vectorial; o GraphRAG aumenta especificidade ao paciente sem ganho correspondente de correctness. A scoping <a href="/pesquisa/survey/matriz_artigos#s22">S22</a> (157 estudos; 27 GraphRAG) documenta eval sobretudo offline e, nos GraphRAG, medição da construção do grafo em apenas cerca de um quinto dos casos. No Brasil, <a href="/pesquisa/survey/matriz_artigos#s48">Baptista &amp; Garcia</a> (BRACIS) mostram GraphRAG 1-hop sobre FHIR sintético com ganhos de comprehensiveness — ainda sem notas livres pt-BR. O gap <a href="/pesquisa/survey/gaps_residuais#g2">G2</a> — mapa de regimes (tipo de pergunta × densidade do grafo × custo) — é, portanto, parte do problema científico, não um detalhe de engenharia.
+  </p>
+
+  <h2 id="temporal">5. Temporalidade, longitudinalidade e multi-hop</h2>
+  <p>
+    TIMER evidenciou viés de recência em raciocínio temporal sobre EHR em inglês. MedKGent modela evolução do conhecimento na literatura; <a href="/pesquisa/survey/matriz_artigos#s52">KAT-GNN</a> funde arestas <a href="https://www.snomed.org/">SNOMED CT</a> com dinâmica temporal para predição de risco; BEACON-SP e MediGRAF exploram evidência multi-hop no percurso do doente. Benchmarks como MedHopQA (estratégia de benchmarks desta pesquisa) medem multi-hop em texto científico, não em prontuário pt-BR.
+  </p>
+  <p>
+    Em português, TempClinBr / CardioBERTpt na linha de sementes e <a href="/pesquisa/survey/matriz_artigos#s35">ClinicalBr</a> (casos SciELO) não fecham uma timeline multidocumento de evoluções com grafo consultável. O gap <a href="/pesquisa/survey/gaps_residuais#g4">G4</a> é extensão natural de G1 quando existir recurso longitudinal — não substitui o núcleo G1–G3.
+  </p>
+
+  <h2 id="eval">6. Avaliação, segurança e abstenção</h2>
+  <p>
+    A heterogeneidade de métricas em RAG/GraphRAG clínico (S22) obriga a uma agenda mínima antes de qualquer claim de readiness: (i) qualidade do grafo construído; (ii) desempenho de QA estratificado por regime de pergunta; (iii) proveniência (path ou span); (iv) falha calibrada / abstenção quando o grafo é incompleto. Trust the Edge e <a href="/pesquisa/survey/matriz_artigos#s51">Causal-Audit</a> (full text) oferecem dois pólos complementares: o primeiro audita candidatos text-mined em EHR; o segundo força chains causais explícitas e probing contrafactual, ganhando +12 a +20 pontos percentuais em WIQA face a um baseline com fine-tune de DAG, sem treinar a tarefa — enquanto CoT/GoT/ToT livres se mostram instáveis em domínio médico. Das et al. (S39) medem o artefacto em oncologia (~18k triplos por coorte; atributos correctos ~73%; rates de alucinação &lt;1% nos melhores LLMs; SPARQL-executable ~98%). Garcia et al. (PROPOR, bulas pt-BR) alertam que retrieve ingénuo pode induzir anchoring: cautela transferível a qualquer GraphRAG em português.
+  </p>
+
+  <h2 id="pt">7. Recursos em português</h2>
+  <p>
+    O inventário operacional está em <a href="/pesquisa/survey/corpora_pt">corpora PT</a>. Em camadas: IE anotada (SemClinBr, NestedClinBr) alimenta G1; escala sem gold (<a href="/pesquisa/survey/matriz_artigos#s43">BRATECA</a>, &gt;2,5M notas) serve pré-treino e IR; sintético europeu (<a href="/pesquisa/survey/matriz_artigos#s36">LusoClin</a>) é contraste, não substituto; benchmarks de LLM/guideline (ClinicalBr, MedPT, HealthBench-BR, corpus de anafilaxia) avaliam a jusante com pouco schema; terminologia e ontologia (S44, NormaTex, DATASUS KG) são elos. Para a contribuição de método, três conjuntos viáveis em hipótese são SemClinBr (relações), NestedClinBr (estrutura de menção) e um terceiro a fechar no desenho experimental — fatia BRATECA anotada, benchmark relacional sobre gold, ou sintético com grafo-ground-truth.
+  </p>
+
+  <h2 id="agenda">8. Lacunas e agenda de investigação</h2>
+  <p>
+    O survey sustenta um problema científico centrado na intersecção <strong>G1∩G3</strong>: construir e medir o grafo a partir de IE clínica pt-BR — com <strong>G2</strong> (regimes grafo vs denso) no mesmo protocolo e <strong>G4</strong> (timeline) como extensão quando os dados existirem. Em inglês, GraphRAG médico já reporta SOTA em Q&amp;A (MedGraphRAG), mas Sesen et al. impedem a generalização ingénua; quem mina texto para KG precisa do rigor de Trust the Edge e das métricas de artefacto de Das et al.; paths explícitos batem rationale livre (Causal-Audit). Nenhum desses quatro eixos full-text opera sobre SemClinBr ou notas pt-BR. Essa assimetria — EN na consulta/estrutura, PT na IE/terminologia — é o buraco que a contribuição&nbsp;1 delimita e que a contribuição&nbsp;3 deve atacar com método e avaliação em ≥3 datasets, alinhado a O11.
+  </p>
+
+  <h2 id="limites">9. Limites deste rascunho</h2>
+  <p>
+    A 1.ª passagem cobriu PubMed e arXiv em N bruto; ACM/IEEE ficaram amostrais. Snowball r1 acrescentou S49–S52. Full text foi lido nas âncoras S20, S32, S39 e S51; a maioria das fichas S26+ permanece abstract-first. Este texto é prosa de trabalho, não a versão de submissão.
+  </p>
+
+  <p className="foot"><a href="/pesquisa/survey/">índice</a> · <a href="/pesquisa/survey/sintese">síntese</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 28/11/2026.</p>
+
+</div>
