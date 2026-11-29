@@ -1,0 +1,112 @@
+% Rascunho local do survey — venue de trabalho: Journal of Biomedical Semantics (BMC).
+% Estilo numérico aproximado (vancouver). Submissão: migrar para template BMC + inglês.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[portuguese]{babel}
+\usepackage{times}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\title{From clinical IE to patient graphs:\\
+a survey of GraphRAG and semantic representation\\
+with attention to Brazilian Portuguese%
+\thanks{Rascunho de trabalho (29/11/2026). Texto em PT; submissão JBS em inglês.}}
+\author{Francisco A. S. Rodrigues\\
+Centro de Informática, Universidade Federal de Pernambuco}
+\date{29 November 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Texto clínico livre concentra factos que os sistemas de informação raramente tornam consultáveis como estrutura.
+Entre 2022 e 2026, a literatura em inglês acelerou em GraphRAG e IE$\rightarrow$KG clínico;
+em português brasileiro cresceram NER, corpora e eval de LLM, mas falta o salto de menções/relações anotadas
+para um grafo de paciente consultável, com avaliação do artefacto e mapa de regimes face a RAG denso.
+Esta revisão delimita o que existe e o que falta nesse recorte (gaps G1--G4).
+\end{abstract}
+
+\noindent\textbf{Keywords:} clinical NLP; knowledge graphs; GraphRAG; Brazilian Portuguese; SemClinBr
+
+\section{Introduction}
+Texto clínico livre --- evoluções, altas, mensagens de portal --- concentra factos que raramente são consultáveis como estrutura.
+A extracção de informação (IE) clínica e as ontologias clássicas tratam parte do problema.
+O GraphRAG~\cite{arxiv_2404_16130} e variantes KG-RAG deslocam a pergunta: quando é que um grafo --- e não só chunks densos ---
+melhora raciocínio, proveniência e consistência sobre o historial do doente?
+
+Em português brasileiro, a prateleira de recursos para NER e corpora cresceu de forma notável.
+O salto que ainda falta é o de \emph{menções e relações anotadas} para um \emph{grafo de paciente consultável},
+com avaliação da construção do artefacto e mapa de regimes face a RAG denso.
+
+\section{Review method}
+Horizonte nuclear 2022--2026 (PubMed, arXiv, ACL Anthology; amostragem ACM/IEEE; snowball).
+Três strings: \textbf{A} KG/GraphRAG clínico; \textbf{B} IE clínica $\rightarrow$ estrutura; \textbf{C} recursos em português.
+N bruto (28/11/2026): PubMed A/B/C = 679 / 233 / 172; arXiv A/B/C = 475 / 84 / 15.
+Matriz de extracção S01--S52; full text nas âncoras MedGraphRAG, Trust the Edge, Clinical KG multi-LLM,
+Causal-Audit, SemClinBr, scoping JMIR e Sesen et al.
+
+\section{Clinical IE $\rightarrow$ structure}
+Em pt-BR, SemClinBr~\cite{Oliveira_2022} permanece a âncora: 1000 notas (148\,033 tokens; gold 613 / silver 387),
+65\,117--65\,129 entidades e 11\,263 relações sob $\sim$100 STY UMLS (IAA strict 0{,}71 $\rightarrow$ relaxed 0{,}92).
+NestedClinBr / BioNestedNER cobrem nested e discontinuous; BioBERTpt~\cite{Schneider_2020} fixou o encoder de referência;
+o benchmark de Almeida et al.~\cite{arxiv_2603_26510} actualiza o teto (mmBERT micro F1 0{,}76 em SemClinBr).
+
+Fora do português, ANCHOR-RE~\cite{arxiv_2608_03154}, RELATE~\cite{arxiv_2509_19057} e Das et al.~\cite{arxiv_2601_01844}
+sobem para predicados e grafos. Normalização SNOMED~\cite{araujo-etal-2026-normatex} e ontologias leves~\cite{oliveira-rodrigues-2026-annotated}
+são elos necessários, não o pipeline completo (gap G1).
+
+\section{Clinical ontologies and knowledge graphs}
+MedKGent~\cite{Zhang_2026} ilustra construção temporal a partir de literatura ($\sim$3M triplos; validade $\sim$90\%).
+Lan et al.~\cite{arxiv_2610_24390} (Trust the Edge) auditam candidatos text-mined em MIMIC-IV:
+direcção temporal acorda com SemMedDB em 54{,}2\% dos casos comprometidos; demotion causal reduz respostas sem evidência de 17{,}3\% para 6{,}1\%.
+Em português, o KG DATASUS RTS~\cite{pires-etal-2026-formalizing} ($\sim$1{,}4M triplos) formaliza terminologia ---
+não instancia grafo de \emph{paciente} a partir de evoluções tipo SemClinBr (gap G3).
+
+\section{LLMs, RAG and GraphRAG in health}
+Edge et al.~\cite{arxiv_2404_16130} fixam o método-base.
+MedGraphRAG~\cite{wu-etal-2025-medical} reporta ganhos médios $\sim$+10\% em fact-checking e $\sim$+8\% em Q\&A médico face a baselines sem retrieve.
+Outras linhas: MedRAG~\cite{arxiv_2502_04413}, MediGRAF~\cite{arxiv_2602_00009}, Liu et al.~\cite{Liu_2025},
+AMG-RAG~\cite{arxiv_2502_13010}, MED-COPILOT~\cite{arxiv_2603_00460}, GraphRAG-ADR~\cite{Elbiach_2026},
+KARE~\cite{arxiv_2410_04585}, CausalRAG~\cite{arxiv_2503_19878}.
+
+Sesen, Yeung \& Asgari~\cite{Sesen_2026}, em CDS de CKD (70 vignettes $\times$ 9 perguntas; NICE),
+reportam correctness clínica RAG 76{,}6\% $>$ GraphRAG 75{,}6\% $>$ GPT-4o 70{,}8\%;
+GraphRAG sobe especificidade ao paciente sem ganho de correctness.
+A scoping Zhao et al.~\cite{Zhao_2026} (157 estudos; 27 GraphRAG) documenta eval offline em 89{,}2\%
+e construção do grafo em apenas 6/27 (22{,}2\%) dos GraphRAG (gap G2).
+Baptista \& Garcia~\cite{baptista-garcia-2025-graphrag} mostram GraphRAG 1-hop sobre FHIR sintético --- ainda sem notas livres pt-BR.
+
+\section{Temporality and multi-hop}
+TIMER~\cite{Cui_2025}, MedKGent~\cite{Zhang_2026}, KAT-GNN~\cite{arxiv_2511_01249} e MedHopQA~\cite{Islamaj_2026}
+cobrem temporalidade ou multi-hop em EN/literatura --- não em evoluções clínicas pt-BR (gap G4 como extensão de G1--G3).
+
+\section{Evaluation, safety and abstention}
+Agenda mínima: (i) qualidade do grafo; (ii) QA estratificado por regime; (iii) proveniência; (iv) abstenção calibrada.
+Causal-Audit~\cite{Lan_2026} sobe WIQA direction em +12--20\,pp face a baseline com DAG fine-tune.
+Das et al.~\cite{arxiv_2601_01844} medem o artefacto ($\sim$18k triplos; hallucinação $<$1\% nos melhores LLMs).
+Garcia et al.~\cite{garcia-etal-2026-retrieval} alertam para anchoring em RAG de bulas pt-BR.
+
+\section{Portuguese resources}
+Camadas: SemClinBr / NestedClinBr; BRATECA~\cite{dias-ulbrich-2022-brateca}; LusoClin~\cite{arxiv_2611_23454};
+ClinicalBr~\cite{arxiv_2606_07853}; MedPT~\cite{farber-etal-2026-medpt}; HealthBench-BR~\cite{arxiv_2605_01077};
+PROPOR 2026 (ontologia, NormaTex, DATASUS KG, anafilaxia~\cite{machado-etal-2026-dataset}).
+Para método: SemClinBr + NestedClinBr + terceiro conjunto (fatia BRATECA anotada, benchmark relacional, ou sintético com grafo-GT).
+
+\section{Gaps and research agenda}
+Problema científico centrado em G1$\cap$G3 (construir e medir o grafo a partir de IE clínica pt-BR),
+com G2 (regimes) no mesmo protocolo e G4 (timeline) como extensão.
+Assimetria: EN na consulta e na estrutura operacional; PT na IE, nos corpora e na terminologia.
+
+\section*{Venue note}
+Primária: \emph{Journal of Biomedical Semantics}. Alternativa: \emph{Journal of Biomedical Informatics}.
+Comprimento alvo: 8--12k palavras + tabelas (ajustar ao guia BMC).
+
+\bibliographystyle{vancouver}
+\bibliography{refs}
+
+\end{document}
