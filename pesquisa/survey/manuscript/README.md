@@ -10,7 +10,9 @@ Venue de trabalho: *Journal of Biomedical Semantics* (Springer/BMC). Alternativa
 | `survey_jbs.tex` | Espelho curto em português |
 | `refs.bib` | Symlink → `../refs.bib` (ASCII); em `bmc/` aponta para o mesmo |
 | `OVERLEAF_BMC.md` | Como abrir o pacote BMC no Overleaf |
+| `pack-overleaf.sh` | Gera `dist/survey_jbs_bmc_overleaf.zip` (refs.bib materializado) |
+| `dist/survey_jbs_bmc_overleaf.zip` | Zip pronto para Upload Project no Overleaf |
 | Compilar BMC | `cd bmc && latexmk -pdf survey_jbs_bmc.tex` |
 | Compilar espelho | `latexmk -pdf survey_jbs_en.tex` |
 
-Estado 29/11/2026: pacote BMC local (~10.6k palavras / 24p com biblio Vancouver); espelho `article` alinhado ao título do protocolo.
+Estado 29/11/2026: pacote BMC (~11.1k palavras / 24p Vancouver) + densificação da prateleira PT; zip Overleaf versionado.
