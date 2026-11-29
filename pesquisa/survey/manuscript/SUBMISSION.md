@@ -1,5 +1,7 @@
 # Checklist de submissão — Journal of Biomedical Semantics
 
+**Estado 29/11/2026: submissão diferida.** O pacote está pronto para quando houver decisão explícita de envio; não abrir o portal nem preencher funding/e-mail por inércia.
+
 Venue primária: [Journal of Biomedical Semantics](https://jbiomedsem.biomedcentral.com/) (BMC). Alternativa: *Journal of Biomedical Informatics*.
 
 Guidelines oficiais: [Submission guidelines](https://jbiomedsem.biomedcentral.com/submission-guidelines) · sistema Editorial Manager / Springer.
