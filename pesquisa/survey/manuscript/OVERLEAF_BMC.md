@@ -13,10 +13,10 @@ latexmk -pdf survey_jbs_bmc.tex
 
 ## Abrir no Overleaf
 
-1. Zipar o conteúdo de `bmc/` (`.tex`, `.cls`, `.sty`, `.bst`, `refs.bib` resolvido como ficheiro real — não o symlink).
-2. New Project → Upload Project.
+1. Preferir o zip já materializado: `./pack-overleaf.sh` → `dist/survey_jbs_bmc_overleaf.zip` (ou usar o zip versionado).
+2. New Project → Upload Project → escolher esse zip.
 3. Definir `survey_jbs_bmc.tex` como main document.
-4. Antes do upload BMC: descomentar os stubs `\def\includegraphic{}` / `\def\includegraphics{}` se a revista exigir (figuras anexadas à parte).
+4. Antes do upload BMC: descomentar os stubs `\def\includegraphic{}` / `\defincludegraphics{}` se a revista exigir (figuras anexadas à parte).
 
 ## Espelho editável
 

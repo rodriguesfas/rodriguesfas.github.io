@@ -226,11 +226,14 @@ BEACON-SP~\cite{arxiv_2610_09026} and MediGRAF~\cite{arxiv_2602_00009} explore m
 MedHopQA~\cite{Islamaj_2026} stresses multi-hop reasoning over scientific articles, not over sequences of Portuguese progress notes.
 
 In Portuguese, TempClinBr / CardioBERTpt~\cite{Schneider_2023} and ClinicalBr~\cite{arxiv_2606_07853} (2\,892 SciELO clinical cases; English--Portuguese gaps that are task-dependent) do not deliver a multi-document timeline wired to a queryable graph.
+BRATECA~\cite{dias-ulbrich-2022-brateca} contains repeated encounters at tertiary-care scale, but without relation gold or a released timeline schema it cannot host path-level evaluation of before/after medication changes.
+Baptista and Garcia~\cite{baptista-garcia-2025-graphrag} evaluate one-hop expansion over synthetic FHIR graphs rather than over sequences of free-text progress notes, so the Brazilian GraphRAG literature still skips the longitudinal narrative layer.
 Gap G4 is therefore an extension of G1 when longitudinal annotated resources exist; it should not displace G1--G3 as the core scientific claim of a first method paper.
 
 The practical consequence for Portuguese research planning is sequencing.
 Without a patient graph seed (G1) and construction metrics (G3), investing primarily in longitudinal modelling risks building timelines that cannot be queried as structure.
 Conversely, a SemClinBr-first graph that ignores time will fail questions about before/after medication changes and evolving problem lists.
+Temporal strata also interact with regime mapping (G2): lexical look-ups about a single laboratory threshold rarely need a timeline, whereas ``which drug was stopped after the creatinine rise?'' is simultaneously relational and temporal.
 The recommended order is therefore: freeze a schema and construction eval on single-note or short bundles (G1/G3), add regime stratification including temporal questions as a stratum (G2), then expand to multi-document timelines when a third dataset provides dates and repeated encounters (G4).
 KAT-GNN~\cite{arxiv_2511_01249} and TIMER~\cite{Cui_2025} remain the English reference points for that later expansion, not substitutes for the Portuguese IE$\rightarrow$graph seed.
 
@@ -248,19 +251,36 @@ Trust the Edge~\cite{arxiv_2610_24390} and Causal-Audit~\cite{Lan_2026} illustra
 On WIQA (direction subset), Causal-Audit improves from 55.66\% to 67.92\% (Llama-3.1-8B) and from 44.81\% to 65.09\% (Mistral-7B) against a DAG fine-tune baseline without task-specific training; unconstrained chain-/graph-/tree-of-thought prompting is unstable in the medical domain.
 Das et al.~\cite{arxiv_2601_01844} measure construction on 40 CORAL oncology reports ($\sim$18k RDF triples per cohort; attribute correctness $\sim$73\%; best LLMs reach entity/attribute correctness up to 99.4\%/97.5\%, SPARQL executability $\sim$98\%, hallucination 0.04--0.18\%).
 Garcia et al.~\cite{garcia-etal-2026-retrieval} show that naive retrieval on Portuguese drug leaflets can induce anchoring bias---a caution that transfers to GraphRAG over Portuguese clinical text whenever retrieval is treated as authoritative.
+The same paper is a reminder that Portuguese evaluation already exists for RAG failure modes; what remains scarce is graph-construction evaluation under those failure modes.
 
 Broader LLM evaluation reviews reinforce the same discipline: real clinical data remain rare, calibration is seldom measured, and accuracy alone is an insufficient safety signal~\cite{Bedi_2025,Asgari_2025}.
+For a Portuguese patient-graph claim, that discipline translates into refusing leaderboard-only narratives: a system that answers MedPT-style exam items well but cannot report edge validity, missing-path abstention or regime-stratified errors has not yet entered the evaluation space this survey treats as scientific.
 
 \section{Portuguese resources as a layered shelf}
-We summarise Portuguese resources in layers that matter for G1--G4.
-Annotated IE (SemClinBr, NestedClinBr) seeds entities and relations.
-Scale without gold (BRATECA~\cite{dias-ulbrich-2022-brateca}, $>$2.5M tertiary-care notes) supports pretraining and information retrieval but not graph evaluation by itself.
-European synthetic clinical notes (LusoClin~\cite{arxiv_2611_23454}) offer contrast, not a replacement for Brazilian gold.
-LLM and guideline benchmarks---ClinicalBr~\cite{arxiv_2606_07853}, MedPT~\cite{farber-etal-2026-medpt}, HealthBench-BR~\cite{arxiv_2605_01077}, anaphylaxis notes~\cite{machado-etal-2026-dataset}---mostly score downstream generation or classification with little graph schema.
-Terminology and ontology layers (PROPOR 2026 light ontology, NormaTex-MapSNOMED, DATASUS KG) connect mentions to codes but do not instantiate patients.
+We summarise Portuguese resources in layers that matter for G1--G4, because stacking them without hierarchy is how English GraphRAG papers get mis-cited as if they filled Brazilian holes.
+
+\textbf{Layer 1 --- annotated IE.}
+SemClinBr and NestedClinBr seed entities and relations on real Brazilian notes~\cite{Oliveira_2022,Schneider_2026}.
+They are the only widely cited pt-BR resources with relation structure at clinical-note scale; everything else in the shelf either lacks gold relations or leaves the patient uninstantiated.
+
+\textbf{Layer 2 --- scale without gold.}
+BRATECA~\cite{dias-ulbrich-2022-brateca} ($>$2.5M tertiary-care notes) supports pretraining and information retrieval but not graph evaluation by itself.
+Access is credentialed; annotation cost, not model size, is the bottleneck for turning scale into G3 metrics.
+
+\textbf{Layer 3 --- European / synthetic contrast.}
+LusoClin~\cite{arxiv_2611_23454} offers synthetic European Portuguese clinical notes for contrastive experiments, not a replacement for Brazilian gold or for multi-institution Brazilian abbreviation practice.
+
+\textbf{Layer 4 --- LLM and guideline benchmarks.}
+ClinicalBr~\cite{arxiv_2606_07853}, MedPT~\cite{farber-etal-2026-medpt}, HealthBench-BR~\cite{arxiv_2605_01077} and anaphylaxis notes~\cite{machado-etal-2026-dataset} mostly score downstream generation or classification with little graph schema.
+They are useful transfer tests \emph{after} a patient graph exists; they are poor substitutes for relation gold.
+
+\textbf{Layer 5 --- terminology and ontology.}
+PROPOR 2026 light ontology, NormaTex-MapSNOMED and the DATASUS RTS KG connect mentions to codes but do not instantiate patients~\cite{oliveira-rodrigues-2026-annotated,araujo-etal-2026-normatex,pires-etal-2026-formalizing}.
+A terminology triple that says ``enalapril is an ACE inhibitor'' is not the same scientific object as ``this patient stopped enalapril after hyperkalaemia on 12/03''.
 
 For a method contribution hypothesising G1, three datasets are viable in outline: SemClinBr (relations), NestedClinBr (mention structure), and a third to be fixed experimentally---an annotated BRATECA slice, a relational question benchmark built on gold, or a synthetic set with graph ground-truth.
 Without the third set, regime mapping (G2) stays incomplete; without artefact metrics (G3), Portuguese GraphRAG would inherit the English bias of optimising only the final answer.
+The shelf metaphor is also a negative result: no single PROPOR or SciELO benchmark collapses G1--G4 by itself, and citing Layer 4/5 resources as if they closed patient-graph construction is a category error this survey explicitly rejects.
 
 \section{Coverage summary}
 \begin{table}[ht]
@@ -511,12 +531,18 @@ It is the wrong substrate for patient-note GraphRAG (literature versus EHR narra
 
 \section{PROPOR 2026 and the Portuguese terminology layer}
 The 2026 PROPOR volume concentrates several Portuguese clinical language resources that sit beside SemClinBr without replacing it.
+Reading them as a cluster clarifies what ``Portuguese clinical NLP progress'' currently means---and what it does not.
+
 NormaTex-MapSNOMED~\cite{araujo-etal-2026-normatex} targets mapping of Brazilian clinical narrative terms to SNOMED CT with LLM assistance---a normalisation link any patient graph will need if edges are to be comparable across institutions.
-Oliveira and Rodrigues~\cite{oliveira-rodrigues-2026-annotated} derive a light ontology from annotated clinical narratives, structuring corpus labels into an explicit schema.
-Pires et al.~\cite{pires-etal-2026-formalizing} publish a DATASUS RTS RDF KG with roughly 1.4 million triples: large, public-sector and terminological.
+Without that link, SemClinBr-style UMLS STY labels remain hard to align with hospital coding practice and with English GraphRAG systems that assume SNOMED/UMLS grounding.
+Oliveira and Rodrigues~\cite{oliveira-rodrigues-2026-annotated} derive a light ontology from annotated clinical narratives, structuring corpus labels into an explicit schema; that schema is a candidate backbone for G1, not yet a populated patient store.
+Pires et al.~\cite{pires-etal-2026-formalizing} publish a DATASUS RTS RDF KG with roughly 1.4 million triples: large, public-sector and terminological---ideal for administrative interoperability experiments, misleading if cited as narrative patient GraphRAG.
 Machado et al.~\cite{machado-etal-2026-dataset} release 969 notes for anaphylaxis detection ($\sim$5\% positive), mixing synthetic and real cases including SemClinBr fragments---useful for classification, not for relation graphs.
-Garcia et al.~\cite{garcia-etal-2026-retrieval} show that RAG over Portuguese drug leaflets can improve F1 yet induce anchoring when retrieval is na\"ive.
-Collectively, PROPOR 2026 confirms that the Portuguese community is actively shipping resources; none of those papers claims a GraphRAG patient graph evaluated under G2/G3 protocols.
+Garcia et al.~\cite{garcia-etal-2026-retrieval} show that RAG over Portuguese drug leaflets can improve F1 yet induce anchoring when retrieval is na\"ive; the failure mode is retrieval authority, which GraphRAG can inherit if community summaries or Cypher hits are treated as ground truth.
+
+Collectively, PROPOR 2026 confirms that the Portuguese community is actively shipping resources at the terminology, ontology and RAG-evaluation layers.
+None of those papers claims a GraphRAG patient graph evaluated under G2/G3 protocols, and none supplies the missing third dataset for regime mapping by itself.
+The volume therefore strengthens the shelf without closing the scientific hole: it reduces the excuse that ``Portuguese has no semantic resources'' while leaving G1$\cap$G3 intact.
 
 \section{From opportunity matrix to gap filter}
 The companion opportunity matrix (O01--O20) was filtered after charting S01--S52 rather than used as a wish list.
@@ -620,11 +646,13 @@ These exclusions are why G1--G4 can be stated as four gaps instead of twenty.
 \section{Transfer risks from English GraphRAG to Portuguese notes}
 Transfer is not a footnote; it is where many optimistic claims die.
 English MIMIC-based graphs assume discharge-summary conventions, UMLS coverage density and annotation economies that Brazilian multi-specialty notes only partly share~\cite{Oliveira_2022,arxiv_2610_24390}.
-Guideline GraphRAG over NICE documents assumes a single authoritative PDF with modular recommendations~\cite{Sesen_2026}; Brazilian care mixes federal protocols, state flows and institutional order sets, so corpus-coverage failures like Sesen's Q8 may be more common, not less.
+Guideline GraphRAG over NICE documents assumes a single authoritative PDF with modular recommendations~\cite{Sesen_2026}; Brazilian care mixes federal protocols (including PCDT-style documents used in HealthBench-BR~\cite{arxiv_2605_01077}), state flows and institutional order sets, so corpus-coverage failures like Sesen's Q8 may be more common, not less.
 Encoder transfer looks safer than graph-transfer: BioBERTpt and later NER benchmarks show that Portuguese clinical span tagging is workable~\cite{Schneider_2020,arxiv_2603_26510}.
 Relation transfer is harder: SemClinBr's two relation types are deliberately simplified, while English IE$\rightarrow$KG papers often assume richer predicate inventories~\cite{arxiv_2509_19057,arxiv_2601_01844}.
-Evaluation transfer is hardest: English papers that only report EM or LLM-as-judge correctness will not detect Portuguese anchoring failure modes already observed on drug leaflets~\cite{garcia-etal-2026-retrieval}.
+Copying a MediGRAF-style Cypher+vector stack~\cite{arxiv_2602_00009} without first inducing those predicates from notes simply moves the unsolved IE problem into a query language.
+Evaluation transfer is hardest: English papers that only report EM or LLM-as-judge correctness will not detect Portuguese anchoring failure modes already observed on drug leaflets~\cite{garcia-etal-2026-retrieval}, nor the Finding versus Disease-or-Syndrome span disagreements documented in SemClinBr IAA analyses~\cite{Oliveira_2022}.
 A responsible methods paper should therefore treat English GraphRAG numbers as existence proofs and threat models, not as expected effect sizes for pt-BR.
+The transfer checklist implicit in this survey is short: same generator family, language-declared notes, at least one construction metric, and at least one Portuguese relational stratum before any claim that ``GraphRAG gains transfer''.
 
 \section{Contribution list (survey-level)}
 At survey grain, the contributions are:
