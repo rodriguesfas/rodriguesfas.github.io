@@ -1,11 +1,25 @@
-# Migrar para o template BMC (Overleaf)
+# Pacote BMC local e Overleaf
 
-1. Em [Overleaf](https://www.overleaf.com/), New Project → Upload Project, ou Gallery → procurar **BMC Article**.
-2. Substituir o corpo do template pelo conteúdo de `survey_jbs_en.tex` (secções Background … Declarations).
-3. Carregar `refs.bib` (ASCII) e usar o estilo bibliográfico do template BMC (geralmente Vancouver/BMC).
-4. Mapear classes:
-   - local `article` → `bmcart` (ou classe do gallery BMC)
-   - `\section{Background}` permanece
-   - `\section*{Declarations}` → bloco Declarations do template
-5. Título de trabalho alinhado ao protocolo: *Knowledge graphs and semantic representation for clinical NLP: a survey of methods, resources and evaluation (with attention to Portuguese).*
-6. Densidade actual do rascunho local: ~8.2k palavras / ~26p; alvo venue 8–12k — polir no template BMC; expandir só se o editor pedir.
+O template oficial BioMed Central já está versionado em `manuscript/bmc/` (extraído de `bmc_article-tex.zip`, linha mágica `%% BioMed_Central_Tex_Template_v1.06`).
+
+## Compilar localmente
+
+```bash
+cd pesquisa/survey/manuscript/bmc
+latexmk -pdf survey_jbs_bmc.tex
+```
+
+`refs.bib` é symlink para `../refs.bib`. Estilo: `vancouver.bst` (numérico BMC).
+
+## Abrir no Overleaf
+
+1. Zipar o conteúdo de `bmc/` (`.tex`, `.cls`, `.sty`, `.bst`, `refs.bib` resolvido como ficheiro real — não o symlink).
+2. New Project → Upload Project.
+3. Definir `survey_jbs_bmc.tex` como main document.
+4. Antes do upload BMC: descomentar os stubs `\def\includegraphic{}` / `\def\includegraphics{}` se a revista exigir (figuras anexadas à parte).
+
+## Espelho editável
+
+`survey_jbs_en.tex` (`article` + `unsrt`) continua como rascunho de trabalho. Após edições substantivas no espelho, regenerar ou sincronizar o corpo para `bmc/survey_jbs_bmc.tex` (frontmatter `\parttitle{…}` + `\section*` + `backmatter`).
+
+Título alinhado ao protocolo: *Knowledge graphs and semantic representation for clinical NLP: a survey of methods, resources and evaluation (with attention to Portuguese).*

@@ -1,5 +1,5 @@
-% BMC-oriented working draft for Journal of Biomedical Semantics.
-% Local compile: article + unsrt (numeric). Overleaf: paste into BMC article template.
+% Working draft (article class) for Journal of Biomedical Semantics.
+% Submission/preview package: bmc/survey_jbs_bmc.tex (official bmcart + Vancouver).
 % Companion: Portuguese site prose under /pesquisa/survey/prosa
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -14,12 +14,12 @@
 \usepackage{enumitem}
 \usepackage{setspace}
 \onehalfspacing
-\setlist{nosep,leftmargin=*}
+\setlist{nosep,leftmargin=1.5em}
 
-\title{From clinical information extraction to patient knowledge graphs:\\
-a survey of GraphRAG and semantic representation\\
-with attention to Brazilian Portuguese%
-\thanks{Working draft for \emph{Journal of Biomedical Semantics} (BMC). 29 Nov 2026.}}
+\title{Knowledge graphs and semantic representation for clinical NLP:\\
+a survey of methods, resources and evaluation\\
+(with attention to Portuguese)%
+\thanks{Working draft for \emph{Journal of Biomedical Semantics} (BMC). BMC-class package in \texttt{bmc/}. 29 Nov 2026.}}
 \author{Francisco A. S. Rodrigues\\
 Centro de Inform\'atica, Universidade Federal de Pernambuco\\
 \texttt{corresponding author email on submission}}
@@ -698,13 +698,14 @@ The residual gaps G1--G4 organise that hole; the actionable scientific centre fo
 
 For Journal of Biomedical Semantics, this survey's contribution is a methods-and-resources map that keeps semantic artefacts---types, relations, ontology mappings, edges, paths---in the foreground rather than treating GraphRAG as an applications demo.
 Primary venue fit is JBS; a strong alternative is the Journal of Biomedical Informatics if the final manuscript emphasises pipeline and evaluation methodology (G1--G3) as biomedical informatics methods.
-After Overleaf migration to the BMC template, the manuscript should continue densifying toward the journal's typical survey length (on the order of 8--12k words plus tables) without diluting the Portuguese asymmetry claim.
+Further densification toward the upper end of the journal's typical survey length (on the order of 8--12k words plus tables) should preserve the Portuguese asymmetry claim rather than dilute it with English-only GraphRAG catalogue padding.
 
 \section*{Limitations}
 PubMed and arXiv were counted at raw $N$; ACM/IEEE were sampled without full RIS export.
 Snowball round 1 is complete; round 2 was not run pending a stopping rule tied to G1--G3 saturation.
 Full text is selective (anchors listed in Methods); remaining records are largely abstract-first.
-This draft is not yet a BMC-formatted submission file; the Overleaf BMC article template should replace the local \texttt{article} class before journal upload.
+The submission-ready BMC package lives in \texttt{bmc/survey\_jbs\_bmc.tex} (\texttt{bmcart} + Vancouver); this \texttt{article}-class file remains the editable working mirror.
+Author affiliation, funding statement and corresponding-author contact remain placeholders for journal upload.
 
 \section*{Declarations}
 \begin{description}
