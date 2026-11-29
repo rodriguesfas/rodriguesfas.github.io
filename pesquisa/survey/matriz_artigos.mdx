@@ -560,8 +560,8 @@ sidebar_position: 3
   <ul>
     <li><strong>Problema.</strong> Ausência de corpus clínico multipropósito anotado semanticamente em português brasileiro (pt-BR) para desenvolver e avaliar algoritmos de PLN sobre EHR — a maioria dos recursos está em inglês.</li>
     <li><strong>Método.</strong> Construção de corpus anotado (recurso) para IE clínica: esquema fino baseado em tipos semânticos <a href="https://www.nlm.nih.gov/research/umls/">UMLS</a>, anotação dupla + adjudicação, ferramenta web com sugestões UMLS; relações <code>associated_with</code> e <code>negation_of</code>. Não é KG/RAG/LLM — é infraestrutura para NER, negação e extracção de relações.</li>
-    <li><strong>Dataset / idioma.</strong> 1000 notas clínicas reais, multi-instituição e multi-especialidade; tipos: ambulatorial (506), enfermagem (232), admissão (148), alta (126). ~148k tokens; 65 117–65 129 entidades e 11 263 relações; divisão gold/silver por IAA ≥ 0,67. Idioma: pt-BR. Acesso sob pedido (licença não comercial).</li>
-    <li><strong>Métrica + resultado.</strong> IAA conceitos ~0,71 (strict) → ~0,92 (relaxed); relações ~0,86. Extrínseco: negação F1 92,6 (cue) / 83–85 (scope); NER CRF F1 até 0,84 (Pharmacologic Substance); <a href="https://aclanthology.org/2020.clinicalnlp-1.7/">BioBERTpt</a> +7,4 F1 vs CRF. Conclusão dos autores: primeiro corpus clínico partilhável em pt-BR.</li>
+    <li><strong>Dataset / idioma.</strong> 1000 notas clínicas reais, multi-instituição e multi-especialidade (cardio 260, nefro 157, orto 126, «not defined» 122, …); tipos: ambulatorial (506), enfermagem (232), admissão (148), alta (126). 148 033 tokens; abstract: 65 117 entidades / resultados: 65 129 entidades e 11 263 relações; 100 STY UMLS + Negation/Abbreviation; 2 RTY (<code>associated_with</code>, <code>negation_of</code>); gold 613 / silver 387 (IAA ≥ 0,67); anotação 100% dupla + adjudicação (14 meses; 13 pessoas). Idioma: pt-BR. Acesso sob pedido.</li>
+    <li><strong>Métrica + resultado.</strong> IAA conceitos: strict 0,708 / lenient 0,834 / flexible 0,774 / relaxed 0,921; relações ~0,86. Extrínseco: negação F1 92,63 (cue); NER CRF F1 até 0,84 (Pharmacologic Substance); <a href="https://aclanthology.org/2020.clinicalnlp-1.7/">BioBERTpt</a> +7,4 F1 vs CRF. Full text lido (PMC9080187, 29/11/2026).</li>
     <li><strong>Limitações (autores).</strong> Guidelines evoluíram ao longo da anotação → inconsistências sem homogenização sistemática; assistente de anotação propagou erros; spans e granularidade UMLS (Finding vs Sign/Symptom) são o maior atrito; relações deliberadamente simplificadas; falta expandir para temporalidade; falta medir correlação IAA×desempenho por STY noutros tarefas; efeito da homogenização no ML ainda por estudar.</li>
     <li><strong>Gap residual (esta pesquisa).</strong> SemClinBr fecha o recurso de entidades/relações em pt-BR clínico, mas não entrega grafo de conhecimento operacional, raciocínio longitudinal/temporal, nem avaliação GraphRAG/LLM sobre a estrutura — fica como base de IE, não como método de consulta/raciocínio.</li>
   </ul>
@@ -794,8 +794,8 @@ sidebar_position: 3
   <ul>
     <li><strong>Problema.</strong> Práticas de avaliação de RAG e GraphRAG em saúde são heterogéneas; dificulta comparar readiness clínica.</li>
     <li><strong>Método.</strong> Scoping review (PRISMA-ScR) até mai/2026; PubMed, WoS, IEEE, ACM, arXiv, medRxiv.</li>
-    <li><strong>Dataset / idioma.</strong> 157 estudos; 27 GraphRAG; literatura EN.</li>
-    <li><strong>Métrica + resultado.</strong> 89,2% só offline; retrieval-layer independente 29,9%; grounding/faithfulness 26,1%; verificação fina 14%; safety formal 28,7%; em GraphRAG: artefactos intermédios 40,7%, construção do grafo 22,2%.</li>
+    <li><strong>Dataset / idioma.</strong> 157 estudos (até 14/05/2026); 27 GraphRAG (17,2%); apps: QA clínico 89/157 (56,7%), CDS 70/157 (44,6%); literatura EN.</li>
+    <li><strong>Métrica + resultado.</strong> Offline-only 140/157 (89,2%); workflow/prospectivo/deploy 17/157 (10,8%); retrieval-layer independente 47/157 (29,9%); grounding/faithfulness 41/157 (26,1%); verificação fina 22/157 (14%); human eval 94/157 (59,9%) com IRR só em 26/94 (27,7%); LLM-as-judge 41/157 (26,1%); safety formal 45/157 (28,7%); em GraphRAG: artefactos intermédios 11/27 (40,7%), construção do grafo 6/27 (22,2%). Full text lido (PMC13432247, 29/11/2026).</li>
     <li><strong>Limitações (autores).</strong> Definições inconsistentes; pouca eval prospectiva/workflow; GraphRAG ainda exploratório em número.</li>
     <li><strong>Gap residual (esta pesquisa).</strong> Agenda de eval: medir construção do grafo, paths/provenance e segurança — obrigatório num contributo GraphRAG clínico PT.</li>
   </ul>
@@ -848,10 +848,10 @@ sidebar_position: 3
   <p className="cite"><strong>Sesen, Yeung &amp; Asgari</strong> — <a href="https://doi.org/10.1136/bmjdh-2026-000041">BMJ Digital Health &amp; AI, 2026</a> · PMID <a href="https://pubmed.ncbi.nlm.nih.gov/42990834/">42990834</a>.</p>
   <ul>
     <li><strong>Problema.</strong> LLMs sem grounding são pouco fiáveis para CDS; falta comparar RAG vector vs GraphRAG em guidelines clínicas reais.</li>
-    <li><strong>Método.</strong> Três setups: GPT-4o baseline, RAG com índice vectorial, GraphRAG (KG-enhanced) sobre guidelines de CKD; 9 perguntas clínicas × coorte sintética de 70 pacientes.</li>
-    <li><strong>Dataset / idioma.</strong> Guidelines CKD + casos sintéticos; inglês.</li>
-    <li><strong>Métrica + resultado.</strong> RAG com melhor correctness avaliada por clínicos; GraphRAG sobe especificidade ao paciente sem ganho correspondente de correctness; trade-off especificidade↔clareza ligado ao comprimento; κ clínico–LLM 0,13–0,97 conforme tipo de tarefa.</li>
-    <li><strong>Limitações (autores).</strong> Escopo do guideline indexado; eval aberta com baixa concordância; governança clínica necessária.</li>
+    <li><strong>Método.</strong> Três setups: GPT-4o baseline, RAG vectorial (llama_index; top-5 chunks; NICE CKD ~22k palavras), GraphRAG (Microsoft GraphRAG local search) sobre o mesmo guideline; 9 perguntas × 70 pacientes sintéticos (17 features); juiz clínico (correctness binária) + LLM-as-judge (correctness/especificidade/clareza).</li>
+    <li><strong>Dataset / idioma.</strong> Guidelines NICE CKD + 70 vignettes sintéticas; inglês. KG gerado: 208 nós / 280 arestas (grafo esparso).</li>
+    <li><strong>Métrica + resultado.</strong> Correctness clínica: RAG 76,6% &gt; GraphRAG 75,6% &gt; baseline 70,8% (McNemar RAG vs base p=0,045; GraphRAG vs base p=0,057; RAG vs GraphRAG p=0,897). GraphRAG mais patient-specific, outputs mais longos e menos claros (trade-off length-driven). Relevância do retrieve (n=27): GraphRAG 3,56 vs RAG 2,67 (p=0,011). κ clínico–LLM 0,13–0,97 por tipo de tarefa. Full text lido (PMC13735396, 29/11/2026).</li>
+    <li><strong>Limitações (autores).</strong> Escopo do guideline indexado (ex.: Q8 omite SGLT-2/finerenone); KFRE fraco (fórmula em imagem); dados sintéticos; divergência juiz LLM vs clínico; governança clínica necessária.</li>
     <li><strong>Gap residual (esta pesquisa).</strong> Evidência directa de que «GraphRAG ≠ automaticamente melhor» em CDS — reforça a necessidade de eval de artefacto (grafo + resposta) e não só de QA; ainda EN / guidelines, não IE de prontuário PT.</li>
   </ul>
 
