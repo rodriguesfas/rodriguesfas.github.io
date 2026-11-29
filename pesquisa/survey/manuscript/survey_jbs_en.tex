@@ -1,0 +1,114 @@
+% Working draft — target venue: Journal of Biomedical Semantics (BMC).
+% Numeric citations via vancouver.bst. Final submission: migrate to BMC/Springer Nature template.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{times}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+
+\title{From clinical information extraction to patient knowledge graphs:\\
+a survey of GraphRAG and semantic representation\\
+with attention to Brazilian Portuguese%
+\thanks{Working draft (29 Nov 2026). Site companion prose remains in Portuguese.}}
+\author{Francisco A. S. Rodrigues\\
+Centro de Inform\'atica, Universidade Federal de Pernambuco}
+\date{29 November 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Free-text clinical notes concentrate facts that information systems rarely expose as queryable structure.
+Between 2022 and 2026, English-language work accelerated on GraphRAG and clinical IE$\rightarrow$KG pipelines,
+while Brazilian Portuguese saw notable growth in NER, corpora and LLM evaluation.
+What is still missing is the jump from annotated mentions and relations to a \emph{queryable patient graph},
+with artefact-level evaluation and a regime map against dense RAG.
+This survey delimits what exists and what remains open in that slice (residual gaps G1--G4).
+\end{abstract}
+
+\noindent\textbf{Keywords:} clinical NLP; knowledge graphs; GraphRAG; Brazilian Portuguese; SemClinBr
+
+\section{Introduction}
+Free-text clinical notes---progress notes, discharge summaries, portal messages---concentrate facts that are rarely queryable as structure.
+Clinical information extraction (IE) and classical ontologies address part of the problem.
+GraphRAG~\cite{arxiv_2404_16130} and KG-RAG variants shift the question: when does a graph---rather than dense chunks alone---
+improve reasoning, provenance and consistency over a patient's history?
+
+In Brazilian Portuguese, the shelf of NER resources and corpora has grown substantially.
+The remaining jump is from \emph{annotated mentions and relations} to a \emph{queryable patient graph},
+with evaluation of graph construction and a map of regimes versus dense RAG.
+
+\section{Review method}
+Core window 2022--2026 (PubMed, arXiv, ACL Anthology; ACM/IEEE sampling; snowball).
+Three search strings: \textbf{A} clinical KG/GraphRAG; \textbf{B} clinical IE$\rightarrow$structure; \textbf{C} Portuguese resources.
+Raw counts (28 Nov 2026): PubMed A/B/C = 679 / 233 / 172; arXiv A/B/C = 475 / 84 / 15.
+Extraction matrix S01--S52; full text on MedGraphRAG, Trust the Edge, multi-LLM clinical KG,
+Causal-Audit, SemClinBr, the JMIR scoping review and Sesen et al.
+
+\section{Clinical IE $\rightarrow$ structure}
+In pt-BR, SemClinBr~\cite{Oliveira_2022} remains the resource anchor: 1000 notes (148\,033 tokens; gold 613 / silver 387),
+65\,117--65\,129 entities and 11\,263 relations under $\sim$100 UMLS STYs (IAA strict 0.71 $\rightarrow$ relaxed 0.92).
+NestedClinBr / BioNestedNER cover nested and discontinuous mentions; BioBERTpt~\cite{Schneider_2020} fixed the reference encoder;
+Almeida et al.~\cite{arxiv_2603_26510} update the NER ceiling (mmBERT micro F1 0.76 on SemClinBr).
+
+Outside Portuguese, ANCHOR-RE~\cite{arxiv_2608_03154}, RELATE~\cite{arxiv_2509_19057} and Das et al.~\cite{arxiv_2601_01844}
+climb faster toward predicates and graphs. SNOMED normalisation~\cite{araujo-etal-2026-normatex} and light ontologies~\cite{oliveira-rodrigues-2026-annotated}
+are necessary links, not the full pipeline (gap G1).
+
+\section{Clinical ontologies and knowledge graphs}
+MedKGent~\cite{Zhang_2026} illustrates temporal KG construction from literature ($\sim$3M triples; $\sim$90\% triple validity).
+Lan et al.~\cite{arxiv_2610_24390} (Trust the Edge) audit text-mined candidates on MIMIC-IV:
+temporal direction agrees with SemMedDB in 54.2\% of committed cases; conservative causal demotion reduces unsupported answers from 17.3\% to 6.1\%.
+In Portuguese, the DATASUS RTS KG~\cite{pires-etal-2026-formalizing} ($\sim$1.4M triples) formalises terminology---
+it does not instantiate a \emph{patient} graph from SemClinBr-like narratives (gap G3).
+
+\section{LLMs, RAG and GraphRAG in health}
+Edge et al.~\cite{arxiv_2404_16130} fix the base method.
+MedGraphRAG~\cite{wu-etal-2025-medical} reports average gains of $\sim$+10\% on fact-checking and $\sim$+8\% on medical Q\&A versus no-retrieval baselines.
+Related lines include MedRAG~\cite{arxiv_2502_04413}, MediGRAF~\cite{arxiv_2602_00009}, Liu et al.~\cite{Liu_2025},
+AMG-RAG~\cite{arxiv_2502_13010}, MED-COPILOT~\cite{arxiv_2603_00460}, GraphRAG-ADR~\cite{Elbiach_2026},
+KARE~\cite{arxiv_2410_04585} and CausalRAG~\cite{arxiv_2503_19878}.
+
+Sesen, Yeung \& Asgari~\cite{Sesen_2026}, on CKD CDS (70 vignettes $\times$ 9 questions; NICE),
+report clinician-rated correctness RAG 76.6\% $>$ GraphRAG 75.6\% $>$ GPT-4o 70.8\%;
+GraphRAG increases patient specificity without a matching correctness gain.
+Zhao et al.~\cite{Zhao_2026} (157 studies; 27 GraphRAG) document offline-only evaluation in 89.2\%
+and graph-construction measurement in only 6/27 (22.2\%) GraphRAG studies (gap G2).
+Baptista \& Garcia~\cite{baptista-garcia-2025-graphrag} show 1-hop GraphRAG over synthetic FHIR---still without free-text pt-BR notes.
+
+\section{Temporality and multi-hop}
+TIMER~\cite{Cui_2025}, MedKGent~\cite{Zhang_2026}, KAT-GNN~\cite{arxiv_2511_01249} and MedHopQA~\cite{Islamaj_2026}
+cover temporality or multi-hop in English/literature settings---not on clinical progress notes in pt-BR
+(gap G4 as an extension of G1--G3).
+
+\section{Evaluation, safety and abstention}
+A minimal agenda: (i) graph quality; (ii) QA stratified by question regime; (iii) provenance; (iv) calibrated abstention.
+Causal-Audit~\cite{Lan_2026} lifts WIQA direction by +12--20\,pp over a DAG fine-tune baseline.
+Das et al.~\cite{arxiv_2601_01844} measure the artefact ($\sim$18k triples; hallucination $<$1\% for the best LLMs).
+Garcia et al.~\cite{garcia-etal-2026-retrieval} warn that naive RAG on Portuguese drug leaflets can induce anchoring.
+
+\section{Portuguese resources}
+Layers: SemClinBr / NestedClinBr; BRATECA~\cite{dias-ulbrich-2022-brateca}; LusoClin~\cite{arxiv_2611_23454};
+ClinicalBr~\cite{arxiv_2606_07853}; MedPT~\cite{farber-etal-2026-medpt}; HealthBench-BR~\cite{arxiv_2605_01077};
+PROPOR 2026 (light ontology, NormaTex, DATASUS KG, anaphylaxis~\cite{machado-etal-2026-dataset}).
+For method work: SemClinBr + NestedClinBr + a third set (annotated BRATECA slice, relational benchmark, or synthetic graph ground-truth).
+
+\section{Gaps and research agenda}
+The scientific problem centres on G1$\cap$G3 (build and measure the graph from clinical IE in pt-BR),
+with G2 (regimes) in the same protocol and G4 (timeline) as an extension when longitudinal data exist.
+Asymmetry: English leads on query-time GraphRAG and operational structure; Portuguese leads on IE, corpora and terminology.
+
+\section*{Venue note}
+Primary: \emph{Journal of Biomedical Semantics}. Strong alternative: \emph{Journal of Biomedical Informatics}.
+Target length after venue cleanup: typically 8--12k words + tables (match the BMC/JBI guide).
+
+\bibliographystyle{vancouver}
+\bibliography{refs}
+
+\end{document}
