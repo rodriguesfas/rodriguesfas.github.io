@@ -99,6 +99,43 @@ ClinicalBr~\cite{arxiv_2606_07853}; MedPT~\cite{farber-etal-2026-medpt}; HealthB
 PROPOR 2026 (light ontology, NormaTex, DATASUS KG, anaphylaxis~\cite{machado-etal-2026-dataset}).
 For method work: SemClinBr + NestedClinBr + a third set (annotated BRATECA slice, relational benchmark, or synthetic graph ground-truth).
 
+
+\section{Coverage summary}
+\begin{table}[ht]
+\centering
+\caption{Residual gaps (G1--G4) versus evidence in the included set.}
+\label{tab:gaps}
+\begin{tabular}{@{}llp{7.2cm}@{}}
+\toprule
+Gap & Focus & Status in literature (this survey) \\
+\midrule
+G1 & pt-BR IE $\rightarrow$ patient KG & SemClinBr relations exist~\cite{Oliveira_2022}; no published pipeline to a queryable patient graph \\
+G2 & Regimes GraphRAG vs dense RAG & Sesen et al.~\cite{Sesen_2026}: RAG 76.6\% $>$ GraphRAG 75.6\% correctness (CKD CDS); regime map still thin \\
+G3 & Graph-construction evaluation & Zhao et al.~\cite{Zhao_2026}: construction measured in 6/27 GraphRAG studies (22.2\%) \\
+G4 & Temporal / longitudinal PT & TIMER / KAT-GNN in EN~\cite{Cui_2025,arxiv_2511_01249}; no SemClinBr-like timeline graph in pt-BR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Selected anchors by axis (claim $\rightarrow$ canonical source).}
+\label{tab:anchors}
+\begin{tabular}{@{}llp{5.8cm}@{}}
+\toprule
+Axis & Anchor & Key figure \\
+\midrule
+IE pt-BR & SemClinBr~\cite{Oliveira_2022} & 1000 notes; 65k entities; 11k relations \\
+GraphRAG clinical & MedGraphRAG~\cite{wu-etal-2025-medical} & $\sim$+10\% fact-check; $\sim$+8\% medical QA \\
+CDS contrast & Sesen et al.~\cite{Sesen_2026} & Correctness 76.6 / 75.6 / 70.8\% (RAG / GraphRAG / base) \\
+Eval map & Zhao et al.~\cite{Zhao_2026} & 157 studies; offline 89.2\%; construction 22.2\% of GraphRAG \\
+KG audit & Trust the Edge~\cite{arxiv_2610_24390} & Direction 54.2\%; demotion 17.3\%$\rightarrow$6.1\% \\
+Artefact metrics & Das et al.~\cite{arxiv_2601_01844} & $\sim$18k triples; hallucination $<$1\% (best LLMs) \\
+PT terminology KG & DATASUS RTS~\cite{pires-etal-2026-formalizing} & $\sim$1.4M triples (not patient narrative) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Gaps and research agenda}
 The scientific problem centres on G1$\cap$G3 (build and measure the graph from clinical IE in pt-BR),
 with G2 (regimes) in the same protocol and G4 (timeline) as an extension when longitudinal data exist.
