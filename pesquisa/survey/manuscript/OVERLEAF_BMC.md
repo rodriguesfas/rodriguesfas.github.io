@@ -8,4 +8,4 @@
    - `\section{Background}` permanece
    - `\section*{Declarations}` → bloco Declarations do template
 5. Título de trabalho alinhado ao protocolo: *Knowledge graphs and semantic representation for clinical NLP: a survey of methods, resources and evaluation (with attention to Portuguese).*
-6. Densidade actual do rascunho local: ~4–5k palavras; alvo venue 8–12k — expandir Related work / per-system paragraphs no Overleaf se o editor pedir comprimento.
+6. Densidade actual do rascunho local: ~8.2k palavras / ~26p; alvo venue 8–12k — polir no template BMC; expandir só se o editor pedir.

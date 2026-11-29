@@ -593,6 +593,56 @@ A concrete twelve-month progress bar for the research programme, derived from th
 Hitting those five items would already move Portuguese clinical NLP past ``we have corpora'' into ``we can evaluate structure''.
 G4 timelines and multi-hospital deployment can wait until (1)--(4) exist.
 
+
+\section{Related surveys in dialogue}
+This survey is designed to sit beside, not replace, four recent syntheses.
+Bedi et al.~\cite{Bedi_2025} answer ``how are health care LLMs evaluated?'' and show that real care data and calibration are rare.
+Amugongo et al.~\cite{Amugongo_2025} answer ``what does RAG look like in health care?'' and show English/Chinese dominance plus weak evaluation standards.
+BioMedKLM~\cite{biomedklm-2025} answers ``how do LLMs and KGs meet in biomedicine?'' as a design-space map.
+Zhao et al.~\cite{Zhao_2026} answer ``how are inference-time RAG and GraphRAG evaluated in health care?'' with layer-specific counts that make G3 quantitative.
+None of them jointly answers: given SemClinBr-class Portuguese resources and English GraphRAG counterexamples, what is the residual scientific hole for a patient-graph method with construction-aware evaluation?
+That joint question is the contribution of the present paper.
+
+Where we overlap with Zhao et al., we reuse their headline rates (offline 89.2\%; construction 22.2\% of GraphRAG) as external evidence rather than re-deriving a scoping corpus.
+Where we overlap with Amugongo et al., we accept that RAG health care is broader than GraphRAG and deliberately narrow to structure-consuming systems plus Portuguese IE resources.
+Where we overlap with BioMedKLM, we keep their LLM$\leftrightarrow$KG taxonomy in the background and foreground clinical notes, SemClinBr and CDS counterexamples.
+Where we overlap with Bedi et al., we treat their evaluation pathologies as constraints on any readiness claim for Portuguese GraphRAG.
+
+\section{Negative space: what this survey deliberately excludes}
+Clarity about exclusions prevents scope creep.
+We do not survey medical imaging GraphRAG, speech diarisation of clinical encounters, or billing-code prediction as primary tasks.
+We do not re-litigate general LLM pretraining recipes for Portuguese, except where they produce clinical benchmarks used as downstream evaluation shelves~\cite{farber-etal-2026-medpt,arxiv_2605_01077}.
+We do not attempt a living systematic review of every arXiv GraphRAG preprint outside health care.
+We do not claim that OntoILPER-era inductive logic approaches are obsolete; we claim they are antecedents whose consultorio-scale LLM test remains open~\cite{lima-2014-ontoilper}.
+We do not treat BRACIS FHIR GraphRAG~\cite{baptista-garcia-2025-graphrag} as closing Portuguese free-text GraphRAG; we treat it as national discourse evidence that the destination architecture is already discussed in Brazil.
+These exclusions are why G1--G4 can be stated as four gaps instead of twenty.
+
+\section{Transfer risks from English GraphRAG to Portuguese notes}
+Transfer is not a footnote; it is where many optimistic claims die.
+English MIMIC-based graphs assume discharge-summary conventions, UMLS coverage density and annotation economies that Brazilian multi-specialty notes only partly share~\cite{Oliveira_2022,arxiv_2610_24390}.
+Guideline GraphRAG over NICE documents assumes a single authoritative PDF with modular recommendations~\cite{Sesen_2026}; Brazilian care mixes federal protocols, state flows and institutional order sets, so corpus-coverage failures like Sesen's Q8 may be more common, not less.
+Encoder transfer looks safer than graph-transfer: BioBERTpt and later NER benchmarks show that Portuguese clinical span tagging is workable~\cite{Schneider_2020,arxiv_2603_26510}.
+Relation transfer is harder: SemClinBr's two relation types are deliberately simplified, while English IE$\rightarrow$KG papers often assume richer predicate inventories~\cite{arxiv_2509_19057,arxiv_2601_01844}.
+Evaluation transfer is hardest: English papers that only report EM or LLM-as-judge correctness will not detect Portuguese anchoring failure modes already observed on drug leaflets~\cite{garcia-etal-2026-retrieval}.
+A responsible methods paper should therefore treat English GraphRAG numbers as existence proofs and threat models, not as expected effect sizes for pt-BR.
+
+\section{Contribution list (survey-level)}
+At survey grain, the contributions are:
+\begin{enumerate}
+\item A locked three-string search and charting protocol for clinical KG/GraphRAG with a Portuguese resource string, including raw $N$ disclosure (Table~\ref{tab:rawn}).
+\item A synthesis that keeps semantic artefacts (types, relations, edges, paths) central while incorporating GraphRAG as one consumer family among IE-serving, hybrid EHR and CDS graphs.
+\item An evidence-backed residual gap set G1--G4, with G1$\cap$G3 as the thesis-facing centre and G2 as co-required regime reporting.
+\item Quantified anchors for claims that reviewers will pressure-test: SemClinBr scale/IAA~\cite{Oliveira_2022}; MedGraphRAG gains~\cite{wu-etal-2025-medical}; Sesen correctness ordering~\cite{Sesen_2026}; Zhao construction rate~\cite{Zhao_2026}; Trust-the-Edge direction/demotion~\cite{arxiv_2610_24390}; Das artefact metrics~\cite{arxiv_2601_01844}.
+\item A reporting checklist and twelve-month progress bar that convert the survey into an actionable methods agenda rather than a bibliography dump.
+\end{enumerate}
+
+\section{How to read the companion artefacts}
+Readers who want the extraction notebook should use the site matrix (S01--S52) rather than expecting every ficha to appear as a paragraph here.
+Readers who want Portuguese corpora inventory beyond Table~\ref{tab:corpora} should use the companion corpora note.
+Readers who want the opportunity-matrix genealogy (O01--O20) should use Table~\ref{tab:filter} as the filtered view and the companion matrix for the unfiltered brainstorm.
+This manuscript is the venue-facing argument; the site pages are the reproducible lab book.
+Keeping that split explicit avoids stuffing the journal PDF with operational logs while still making the survey auditable.
+
 \section{Discussion}
 \subsection{What English GraphRAG actually established}
 The strongest English results establish feasibility and upper bounds on medical Q\&A and fact-checking when graphs are induced from English biomedical text or when retrieval is layered over curated clinical knowledge~\cite{wu-etal-2025-medical,Liu_2025,arxiv_2410_04585}.
