@@ -4,12 +4,10 @@ Venue de trabalho: *Journal of Biomedical Semantics* (Springer/BMC). Alternativa
 
 | Ficheiro | Função |
 | --- | --- |
-| `survey_jbs_en.tex` | **Corpo em inglês** (submissão) com `\cite{}` numérico |
-| `survey_jbs.tex` | Espelho em português da prosa do site |
-| `refs.bib` | Symlink → `../refs.bib` |
+| `survey_jbs_en.tex` | **Corpo EN** (estrutura BMC: Background…Declarations) |
+| `survey_jbs.tex` | Espelho curto em português |
+| `refs.bib` | Symlink → `../refs.bib` (ASCII) |
+| `OVERLEAF_BMC.md` | Passos para migrar ao template BMC |
 | Compilar | `latexmk -pdf survey_jbs_en.tex` |
 
-Notas:
-
-- Compilação local usa `article` + `vancouver.bst` (~6 páginas). Submissão real: migrar ao template BMC no Overleaf.
-- Chaves e duplicados: ver [survey → BibTeX](../refs.mdx) no site.
+Estado 29/11/2026: ~4,4k palavras de corpo / ~17 páginas com biblio; 48 bibitems. Alvo venue 8–12k — continuar densificação no Overleaf se necessário.
