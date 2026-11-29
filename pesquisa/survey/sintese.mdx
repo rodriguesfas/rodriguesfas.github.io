@@ -80,13 +80,23 @@ sidebar_position: 6
   </ol>
   <p>Isto posiciona a contribuição&nbsp;1 (este survey) como delimitação defendável e a contribuição&nbsp;3 como método+eval sobre o buraco que a literatura EN não transferiu ao pt-BR — alinhado a <a href="/pesquisa/matriz_oportunidades">O11</a> e a <a href="/pesquisa/estrutura_tese_tres_contribuicoes">três contribuições</a>.</p>
 
-  <h2>8. Limites desta síntese</h2>
+  <h2 id="ft">8. Aprofundamento full text (âncoras G1–G3)</h2>
+  <p>Leitura PDF (arXiv/ACL) das fichas marcadas <span className="tag cit">full text</span> — números que entram na prosa do artigo:</p>
+  <ul>
+    <li><strong><a href="/pesquisa/survey/matriz_artigos#s20">S20 MedGraphRAG</a>.</strong> +~10%/+8% vs sem retrieve (fact-check/Q&amp;A); +~8%/+5% vs GraphRAG; ganhos maiores em Llama-2 pequenos; Triple Graph + U-Retrieval. Não mede qualidade do grafo como objecto.</li>
+    <li><strong><a href="/pesquisa/survey/matriz_artigos#s32">S32 Trust the Edge</a>.</strong> Coding-order 54,2% vs extractor 69,4% (direcção); literatura 30,4% cobertura; QA: demotion 37,2% accuracy e 17,3%→6,1% respostas sem evidência a recall 86,3%. Lema: EHR-supported, direction-uncertain.</li>
+    <li><strong><a href="/pesquisa/survey/matriz_artigos#s39">S39 Clinical KG</a>.</strong> 40 relatos CORAL → ~18k triplos/coorte; atributos correctos ~73%; Gemini entity/attr 99,4%/97,5%, SPARQL 98,1%, hallucination 0,18%. Eval de <em>construção</em> sem gold absoluto.</li>
+    <li><strong><a href="/pesquisa/survey/matriz_artigos#s51">S51 Causal-Audit</a>.</strong> WIQA: +12–20 pp vs CDCR-SFT sem fine-tune; CoT livre instável em domínio médico. Paths + contrafactual audit.</li>
+  </ul>
+  <p><strong>Implicação para a prosa.</strong> O parágrafo de agenda pode afirmar com citação: (i) GraphRAG médico EN já é SOTA em Q&amp;A (S20) mas o mapa de regimes exige S27; (ii) quem constrói KG a partir de texto precisa de audit de suporte/direcção (S32) e de métricas de artefacto (S39); (iii) paths explícitos batem rationale livre (S51). O buraco PT (G1) permanece: nenhum destes quatro opera sobre SemClinBr/notas pt-BR.</p>
+
+  <h2>9. Limites desta síntese</h2>
   <ul>
     <li>1.ª passagem: PubMed+arXiv em N bruto; ACM/IEEE amostral (sem RIS completo).</li>
-    <li>Fichas S26+ = triagem + abstract; full text selectivo (S20/S22/S27 aprofundados via Semantic Scholar TLDR/abstract) — números finos ainda podem mudar.</li>
-    <li>Snowball r1 (S49–S52) feito; r2 só se G1–G3 pedirem (fila incerto no <a href="/pesquisa/survey/busca_1a_passagem">log</a> §9).</li>
+    <li>Full text selectivo nas âncoras acima; restante S26+ ainda abstract-first.</li>
+    <li>Snowball r1 feito; r2 só se G1–G3 pedirem.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/survey/">índice</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 28/11/2026 (S01–S52).</p>
+  <p className="foot"><a href="/pesquisa/survey/">índice</a> · <a href="/pesquisa/survey/protocolo">protocolo</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/bibliografia">bibliografia</a>. 28/11/2026 (S01–S52; full text âncoras).</p>
 
 </div>

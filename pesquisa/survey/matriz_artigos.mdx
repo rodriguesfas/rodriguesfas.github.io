@@ -768,14 +768,14 @@ sidebar_position: 3
   </ul>
 
   <h2 id="s20">Ficha S20 — MedGraphRAG</h2>
-  <p className="cite"><strong>Wu et al.</strong> — <a href="https://aclanthology.org/2025.acl-long.1381/">ACL 2025</a> · <a href="https://doi.org/10.18653/v1/2025.acl-long.1381">doi</a>.</p>
+  <p className="cite"><strong>Wu et al.</strong> — <a href="https://aclanthology.org/2025.acl-long.1381/">ACL 2025</a> · <a href="https://doi.org/10.18653/v1/2025.acl-long.1381">doi</a> · código <a href="https://github.com/MedicineToken/Medical-Graph-RAG">MedicineToken/Medical-Graph-RAG</a>. <span className="tag cit">full text</span></p>
   <ul>
-    <li><strong>Problema.</strong> RAG médico carece de respostas evidenciáveis e de síntese holística; GraphRAG genérico liga entidades triviais e é custoso em communities.</li>
-    <li><strong>Método.</strong> Triple Graph Construction (docs utilizador ↔ papers ↔ UMLS/definições) + U-Retrieval (tags médicas, top-down + bottom-up refinement) sobre MIMIC-IV + repositório MedC-K/UMLS.</li>
-    <li><strong>Dataset / idioma.</strong> RAG data: MIMIC-IV; repo: MedC-K + UMLS + FakeHealth/PubHealth; testes MultiMedQA (9), fact-checking (2), DiverseHealth; inglês.</li>
-    <li><strong>Métrica + resultado.</strong> vs sem retrieval: ~+10% fact-check, ~+8% QA; vs GraphRAG: ~+8% fact-check, ~+5% QA; SOTA em 11 datasets com GPT/Llama grandes; ablação Triple+U-Retrieval sobe MedQA/PubMedQA/MedMCQA.</li>
-    <li><strong>Limitações (autores).</strong> Futuro: updates em tempo real e validação em dados clínicos reais de fluxo; custo de hops/camadas; ruído se retrieval demasiado largo.</li>
-    <li><strong>Gap residual (esta pesquisa).</strong> Melhor referência GraphRAG médico EN — PT-BR, IE a partir de notas clínicas e eval da qualidade do grafo construído continuam abertos.</li>
+    <li><strong>Problema.</strong> GraphRAG genérico é complexo, liga entidades triviais e não garante respostas evidenciáveis em dados médicos privados.</li>
+    <li><strong>Método.</strong> Triple Graph Construction (documentos do utilizador ↔ fontes médicas credíveis ↔ vocabulários controlados/UMLS) + U-Retrieval (Top-down Precise Retrieval + Bottom-up Response Refinement) para equilibrar contexto global e indexação precisa.</li>
+    <li><strong>Dataset / idioma.</strong> MultiMedQA (9 Q&amp;A: MedQA, MedMCQA, PubMedQA, …), 2 fact-checking (FakeHealth/PubHealth), DiverseHealth (long-form); inglês. Código público.</li>
+    <li><strong>Métrica + resultado (full text).</strong> vs sem retrieval: média ~+10% fact-check e ~+8% Q&amp;A; vs GraphRAG: ~+8% fact-check e ~+5% Q&amp;A (accuracy de opção correcta). Ganhos relativos maiores em LLMs pequenos (Llama-2 8B/13B). Ablação (Table 3) isola contributo Triple Graph + U-Retrieval em MedQA/PubMedQA/MedMCQA; human eval (Table 2) em pertinência, correctness, citation precision.</li>
+    <li><strong>Limitações.</strong> Eval dominante em benchmarks Q&amp;A/fact-check, não IE de prontuário pt-BR; construção do grafo não é o objecto principal de métrica (alinha ao buraco S22: 22% medem construção).</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Referência GraphRAG médico EN — PT-BR, IE→grafo e eval do artefacto continuam abertos (G1/G3).</li>
   </ul>
 
   <h2 id="s21">Ficha S21 — Zhao et al. (MedRAG, KG-elicited)</h2>
@@ -900,14 +900,14 @@ sidebar_position: 3
   </ul>
 
   <h2 id="s32">Ficha S32 — Trust the Edge (audit de KG causal clínico)</h2>
-  <p className="cite"><strong>Lan et al.</strong> — <a href="https://arxiv.org/abs/2610.24390">arXiv:2610.24390</a>.</p>
+  <p className="cite"><strong>Lan et al.</strong> — <a href="https://arxiv.org/abs/2610.24390">arXiv:2610.24390</a>. <span className="tag cit">full text</span></p>
   <ul>
-    <li><strong>Problema.</strong> Sistemas de RAG causal clínico usam KG minerados de notas, mas asserções extraídas são só <em>candidatas</em> — falta audit de suporte EHR e de direcção.</li>
-    <li><strong>Método.</strong> Grafo dirigido candidato a partir de 328 839 altas MIMIC-IV (LLM + normalização UMLS); três sinais vs SemMedDB: lift de co-ocorrência intra-admissão, precedência temporal por códigos entre admissões, corroboração literária.</li>
-    <li><strong>Dataset / idioma.</strong> MIMIC-IV; inglês; referência SemMedDB.</li>
-    <li><strong>Métrica + resultado.</strong> Lift filtra co-menções sem suporte mas não prova causalidade; ordem de códigos = sinal fraco de direcção (54,2% acordo SemMedDB vs 69,4% do extractor no mesmo subconjunto); literatura cobre só 30,4% das relações candidatas.</li>
-    <li><strong>Limitações.</strong> Preprint; foco causal / SemMedDB; não GraphRAG end-to-end.</li>
-    <li><strong>Gap residual (esta pesquisa).</strong> Âncora metodológica para <em>avaliar a construção do grafo</em> (não só a resposta final) — exactamente o buraco assinalado na scoping S22; aplicar o mesmo rigor a IE→KG em PT.</li>
+    <li><strong>Problema.</strong> RAG causal clínico usa KG minerados de notas; asserções são candidatas — falta audit separado de <em>suporte EHR</em> e de <em>direcção</em>.</li>
+    <li><strong>Método.</strong> Grafo dirigido a partir de 328 839 altas MIMIC-IV (LLM + UMLS); audit vs SemMedDB com três sinais; depois QA causal leakage-controlled (split 85/15 por paciente, n=145 872) com o mesmo gerador/prompt/orçamento de retrieve.</li>
+    <li><strong>Dataset / idioma.</strong> MIMIC-IV (+ réplica MIMIC-III); SemMedDB; inglês. Código/aggregates públicos; MIMIC/UMLS/SemMedDB não redistribuídos.</li>
+    <li><strong>Métrica + resultado (full text).</strong> Direcção (n=4 943 candidatos): ordem de códigos compromete-se em 686 casos → 54,2% acordo SemMedDB vs 69,4% do extractor; literatura cobre 30,4%. Réplica MIMIC-III: extractor 70,5%, coding-order 50,9% (quase chance). QA held-out (n=932 pares): lift-only 35,7% accuracy; demotion causal conservador 37,2% e reduz respostas sem suporte de evidência 17,3%→6,1% a recall de retrieve fixo 86,3%. Conclusão dos autores: KG candidato = EHR-supported mas direction-uncertain; ganho principal é menos respostas sem evidência, não salto grande de accuracy.</li>
+    <li><strong>Limitações.</strong> SemMedDB é referência imperfeita (relaxed F1≈0,5); foco causal; não GraphRAG de comunidades.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Protocolo exemplar para G3 — separar suporte vs direcção e medir impacto no QA; replicar o espírito em IE→KG pt-BR.</li>
   </ul>
 
   <h2 id="s33">Ficha S33 — BEACON-SP</h2>
@@ -977,14 +977,14 @@ sidebar_position: 3
   </ul>
 
   <h2 id="s39">Ficha S39 — Clinical KG construction (multi-LLM RAG)</h2>
-  <p className="cite"><strong>Das, Atmakuri, Ho, Lee &amp; Lee</strong> — <a href="https://arxiv.org/abs/2601.01844">arXiv:2601.01844</a>.</p>
+  <p className="cite"><strong>Das, Atmakuri, Ho, Lee &amp; Lee</strong> — <a href="https://arxiv.org/abs/2601.01844">arXiv:2601.01844</a>. <span className="tag cit">full text</span></p>
   <ul>
-    <li><strong>Problema.</strong> Construir KG a partir de narrativa clínica livre falha em validação factual/semântica; pipelines existentes dependem de inputs já estruturados.</li>
-    <li><strong>Método.</strong> Multi-agent prompting + KG-RAG schema-constrained: extracção entidade/atributo/relação → scoring de incerteza → schema RDF/OWL alinhado a ontologia → validação por consenso multi-LLM (alucinação + refinamento); refinamento contínuo.</li>
-    <li><strong>Dataset / idioma.</strong> Duas cohortes de oncologia (PDAC, BRCA); inglês; sem gold-standard de anotação.</li>
-    <li><strong>Métrica + resultado.</strong> Ganhos em precision, relevância e ontology compliance vs baselines; grafos SPARQL-compatíveis e interpretáveis.</li>
-    <li><strong>Limitações.</strong> Oncologia EN; ausência de gold limita eval absoluta; preprint.</li>
-    <li><strong>Gap residual (esta pesquisa).</strong> Referência directa IE narrativa → KG clínico com eval de qualidade do grafo — o análogo pt-BR (ex. a partir de SemClinBr/relações) não existe.</li>
+    <li><strong>Problema.</strong> LLMs constroem KG a partir de narrativa, mas falham validação factual/semântica — crítico em oncologia; muitos pipelines partem de inputs já estruturados.</li>
+    <li><strong>Método.</strong> Extracção EAV + relações por prompting → validação multi-estágio → schema RDF/OWL → consenso multi-LLM (Gemini / Grok / …) com incerteza; refinamento iterativo (KG-RAG schema-constrained).</li>
+    <li><strong>Dataset / idioma.</strong> CORAL: 40 relatórios (20 PDAC + 20 BRCA); inglês; sem gold de grafo.</li>
+    <li><strong>Métrica + resultado (full text).</strong> Grafos: ~18 097 (PDAC) / 18 732 (BRCA) triplos RDF; grau médio ~5,7; unmapped 0,69–0,85%. EAV: cobertura de atributos 99,83%; atributos correctos ~73% (PDAC) / ~73% (BRCA); erros de atributo ~25–27%. Por LLM (Table 5): Gemini — entity correct 99,4%, attribute correct 97,5%, SPARQL-executable 98,1%, hallucination 0,18%; Grok — hallucination 0,04% (mais conservador); gap-fill accuracy até 68%. OWL: inconsistências 25 (PDAC) / 41 (BRCA).</li>
+    <li><strong>Limitações.</strong> n=40 relatos oncológicos; sem gold absoluto; EN; não prontuário multipropósito pt-BR.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Melhor âncora G1/G3 em EN (IE narrativa→KG com métricas de artefacto) — falta o análogo sobre SemClinBr/relações em pt-BR.</li>
   </ul>
 
   <h2 id="s40">Ficha S40 — ANCHOR-RE</h2>
@@ -1111,14 +1111,14 @@ sidebar_position: 3
   </ul>
 
   <h2 id="s51">Ficha S51 — Causal-Audit</h2>
-  <p className="cite"><strong>Lan et al.</strong> — <a href="https://arxiv.org/abs/2607.15281">arXiv:2607.15281</a> · Findings ACL 2026 (<a href="https://doi.org/10.18653/v1/2026.findings-acl.607">doi</a>).</p>
+  <p className="cite"><strong>Lan et al.</strong> — <a href="https://arxiv.org/abs/2607.15281">arXiv:2607.15281</a> · Findings ACL 2026 (<a href="https://doi.org/10.18653/v1/2026.findings-acl.607">doi</a>). <span className="tag cit">full text</span></p>
   <ul>
-    <li><strong>Problema.</strong> QA causal/intervenção com LLMs fica opaco: assunções implícitas, paths não verificáveis, fragilidade sob intervenções.</li>
-    <li><strong>Método.</strong> Quatro estágios sobre grafo causal explícito; construção <em>target-aware</em> que trata a variável-alvo como constraint na expansão (suprime variáveis irrelevantes e arestas espúrias).</li>
-    <li><strong>Dataset / idioma.</strong> QA de intervenção context-free; inglês.</li>
-    <li><strong>Métrica + resultado.</strong> Raciocínio auditável com chains explícitas (detalhe no paper ACL).</li>
-    <li><strong>Limitações.</strong> Context-free ≠ prontuário multidocumento; preprint/ACL findings.</li>
-    <li><strong>Gap residual (esta pesquisa).</strong> Âncora forte para G3 (paths auditáveis) — complementar a S32; transferir o princípio a grafos clínicos construídos por IE.</li>
+    <li><strong>Problema.</strong> QA causal/intervenção com LLMs fica opaco: assunções implícitas, paths não verificáveis, fragilidade sob intervenções (sobretudo context-free).</li>
+    <li><strong>Método.</strong> Inferência estruturada em quatro módulos sobre grafo causal explícito; construção <em>target-aware</em>; agregação de evidência por paths (reforço e cancelamento); audit de arestas por probing contrafactual. Decoding determinístico (temp=0); resposta forçada more/less.</li>
+    <li><strong>Dataset / idioma.</strong> Três benchmarks unificados: DDXPlus-CausalEffect (médico), WIQA direction subset, CauseNet-derived; inglês.</li>
+    <li><strong>Métrica + resultado (full text).</strong> Accuracy best-of-multiple-attempts. Em WIQA vs CDCR-SFT (método com fine-tune de DAG): Llama-3.1-8B 55,66→67,92 (+12,3); Mistral-7B 44,81→65,09 (+20,3) — sem fine-tune de tarefa. CoT/GoT/ToT livres são instáveis e por vezes piores que predicção directa em domínio médico; o grafo explícito + audit estabiliza.</li>
+    <li><strong>Limitações (autores).</strong> Herda ruído de open IE; relações negativas/inibitórias podem estar sub-representadas quando arestas inibitórias são raras. Setting context-free ≠ prontuário multidocumento.</li>
+    <li><strong>Gap residual (esta pesquisa).</strong> Par com S32: um audita candidatos text-mined em EHR; o outro força paths contrafactuais auditáveis. Juntos definem o standard de G3 a importar para IE→KG clínico PT.</li>
   </ul>
 
   <h2 id="s52">Ficha S52 — KAT-GNN</h2>
@@ -1132,6 +1132,6 @@ sidebar_position: 3
     <li><strong>Gap residual (esta pesquisa).</strong> Junta G4 (temporal EHR) com ontologia — padrão a contrastar se a contribuição incluir timeline; ainda falta o elo IE de narrativa pt-BR.</li>
   </ul>
 
-  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a> · <a href="/pesquisa/survey/gaps_residuais">gaps</a> · <a href="/pesquisa/survey/sintese">síntese</a>. 20/11/2026 · revista 28/11/2026 (S01–S52; snowball r1).</p>
+  <p className="foot"><a href="/pesquisa/">índice</a> · <a href="/pesquisa/bibliografia">bibliografia</a> · <a href="/pesquisa/survey/gaps_residuais">gaps</a> · <a href="/pesquisa/survey/sintese">síntese</a>. 20/11/2026 · revista 28/11/2026 (S01–S52; full text S20/S32/S39/S51).</p>
 
 </div>
