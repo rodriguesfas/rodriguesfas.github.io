@@ -116,10 +116,11 @@ for (const item of MAP) {
           : null;
         const parts = [`**${a.stem}**`];
         if (pdfPath) {
+          // pathname:// evita o React Router do Docusaurus (404 SPA em .html/.pdf)
           const rawPath = `/disciplinas-slides/${item.dir}/${a.pdf}`;
-          parts.push(`[PDF](${pdfPath})`);
+          parts.push(`[PDF](pathname://${pdfPath})`);
           parts.push(
-            `[Web](/disciplinas-slides/viewer.html?file=${enc(rawPath)})`
+            `[Web](pathname:///disciplinas-slides/viewer.html?file=${enc(rawPath)})`
           );
         } else if (a.ppt) {
           parts.push("_(PDF em conversão…)_");

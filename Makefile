@@ -11,6 +11,11 @@ LOG_FILE    := $(PID_DIR)/dev.log
 NPM         ?= npm
 USE_SSH     ?= true
 DEPLOYMENT_BRANCH ?= gh-pages
+# Cursor/tsserver costumam esgotar fs.inotify.max_user_watches (ENOSPC).
+# Polling evita o crash do docusaurus start sem precisar subir sysctl.
+CHOKIDAR_USEPOLLING ?= 1
+WATCHPACK_POLLING   ?= true
+DEV_ENV             := CHOKIDAR_USEPOLLING=$(CHOKIDAR_USEPOLLING) WATCHPACK_POLLING=$(WATCHPACK_POLLING)
 
 .PHONY: help install deps up down restart status logs \
 	build preview serve clear deploy \
@@ -34,7 +39,7 @@ up: ## Sobe o site em desenvolvimento (http://localhost:3000)
 		echo "Já está rodando (PID $$(cat $(PID_FILE))) → http://localhost:$(PORT)"; \
 	else \
 		echo "Subindo site em http://localhost:$(PORT) …"; \
-		nohup $(NPM) start -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE); \
+		nohup env $(DEV_ENV) $(NPM) start -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE); \
 		sleep 1; \
 		if kill -0 $$(cat $(PID_FILE)) 2>/dev/null; then \
 			echo "OK (PID $$(cat $(PID_FILE))). Logs: make logs"; \
@@ -51,7 +56,7 @@ up-en: ## Sobe o site em inglês (locale en)
 		echo "Já há um servidor rodando. Rode make down antes."; exit 1; \
 	fi
 	@echo "Subindo locale en em http://localhost:$(PORT)/en/ …"
-	@nohup $(NPM) run start:en -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE)
+	@nohup env $(DEV_ENV) $(NPM) run start:en -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE)
 	@echo "OK (PID $$(cat $(PID_FILE))). Logs: make logs"
 
 up-fr: ## Sobe o site em francês (locale fr)
@@ -60,7 +65,7 @@ up-fr: ## Sobe o site em francês (locale fr)
 		echo "Já há um servidor rodando. Rode make down antes."; exit 1; \
 	fi
 	@echo "Subindo locale fr em http://localhost:$(PORT)/fr/ …"
-	@nohup $(NPM) run start:fr -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE)
+	@nohup env $(DEV_ENV) $(NPM) run start:fr -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE)
 	@echo "OK (PID $$(cat $(PID_FILE))). Logs: make logs"
 
 down: ## Derruba o servidor de desenvolvimento
