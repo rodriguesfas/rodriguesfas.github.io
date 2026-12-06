@@ -1,3 +1,21 @@
+.skipLink {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--ifm-color-primary);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 1000;
+  text-decoration: none;
+  border-radius: 0 0 0.55rem 0.55rem;
+  transition: top 0.2s ease;
+  font-weight: 600;
+  font-family: var(--fasr-font-display);
+}
+.skipLink:focus {
+  top: 0;
+}
+
 .hero {
   position: relative;
   overflow: hidden;
@@ -298,5 +316,167 @@
 
   .brand {
     font-size: clamp(2.2rem, 9vw, 3rem);
+  }
+}
+
+/* ============================================================
+   MINI-DEMO / CHAT — estilo integrado
+   ============================================================ */
+.chatForm {
+  display: flex;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  flex-wrap: wrap;
+}
+
+.chatInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.75rem;
+  font-family: var(--fasr-font-body);
+  font-size: 1rem;
+  background: var(--ifm-background-color);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatInput:focus {
+  outline: none;
+  border-color: var(--fasr-accent);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.chatInput:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chatButton {
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 0.75rem;
+  font-family: var(--fasr-font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #061018;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chatButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--fasr-shadow-accent);
+}
+
+.chatButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chatAnswer {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-left: 4px solid var(--fasr-accent);
+  border-radius: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chatFaqs {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chatFaq {
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: 0.6rem;
+  background: transparent;
+  font-family: var(--fasr-font-body);
+  font-size: 0.85rem;
+  color: var(--ifm-color-emphasis-700);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chatFaq:hover:not(:disabled) {
+  border-color: var(--fasr-accent);
+  color: var(--fasr-accent);
+  background: rgba(124, 58, 237, 0.05);
+}
+
+.chatFaq:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   ANIMAÇÕES DE SCROLL — utilitários da página inicial
+   ============================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .chatAnswer {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .chatForm {
+    flex-direction: column;
+  }
+  .chatButton {
+    width: 100%;
   }
 }

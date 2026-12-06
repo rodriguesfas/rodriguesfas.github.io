@@ -18,11 +18,13 @@ const docsExcludePatterns = [
 const config = {
   title: "Francisco Rodrigues",
   tagline:
-    "Cientista da Computação, analista de sistemas e engenheiro de software — IA, LLMs, PLN e backend. Doutorando UFPE/CIn; produtos para saúde e pesquisa em tecnologia assistiva.",
+    "Cientista da Computação, analista de sistemas e engenheiro de software — IA, LLMs, PLN e backend. Doutorando UFPE/CIn; IA e PLN aplicados à saúde clínica e pesquisa.",
   favicon: "img/favicon.ico",
 
   // URL canônica (use https para hreflang e troca de idioma em produção)
   url: "https://rodriguesfas.github.io",
+  // Usado para gerar tags Open Graph e Twitter Cards
+  titleDelimiter: " · ",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: "/",
@@ -119,6 +121,40 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       image: "img/profile-pic3.jpg",
+      meta: [
+        {
+          name: "description",
+          content: "Site pessoal de Francisco Rodrigues — Cientista da Computação, analista de sistemas e engenheiro de software. IA, LLMs, PLN e backend. Doutorando UFPE/CIn.",
+        },
+        {
+          property: "og:type",
+          content: "website",
+        },
+        {
+          property: "og:site_name",
+          content: "Francisco Rodrigues",
+        },
+        {
+          property: "og:image",
+          content: "https://rodriguesfas.github.io/img/profile-pic3.jpg",
+        },
+        {
+          property: "og:image:width",
+          content: "1200",
+        },
+        {
+          property: "og:image:height",
+          content: "630",
+        },
+        {
+          name: "twitter:card",
+          content: "summary_large_image",
+        },
+        {
+          name: "twitter:creator",
+          content: "@rodriguesfas",
+        },
+      ],
       colorMode: {
         defaultMode: "light",
         respectPrefersColorScheme: true,
