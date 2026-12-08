@@ -3,6 +3,12 @@
 
 # Production
 /build
+/dist
+/.astro
+
+# Tests
+/test-results
+/playwright-report
 
 # Generated files
 .docusaurus

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /pesquisa/
+Disallow: /diario-assets/
+
+Sitemap: https://rodriguesfas.github.io/sitemap-index.xml
