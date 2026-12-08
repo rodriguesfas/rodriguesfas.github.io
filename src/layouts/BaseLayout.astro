@@ -1,0 +1,148 @@
+---
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+
+import SeoHead from "../components/SeoHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import CommandPalette from "../components/CommandPalette.astro";
+import { UI, type Lang } from "../data/i18n";
+
+export interface Props {
+  title: string;
+  description?: string;
+  lang?: Lang;
+  alternatePath?: string;
+  ogType?: "website" | "article" | "profile";
+  ogImage?: string;
+  noindex?: boolean;
+  readingProgress?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  lang = "pt",
+  alternatePath,
+  ogType = "website",
+  ogImage,
+  noindex = false,
+  readingProgress = false,
+  jsonLd,
+} = Astro.props;
+
+const t = UI[lang];
+const resolvedDesc = description || t.siteDescription;
+const htmlLang = lang === "pt" ? "pt-BR" : "en";
+---
+
+<!DOCTYPE html>
+<html lang={htmlLang}>
+  <head>
+    <SeoHead
+      title={title}
+      description={resolvedDesc}
+      lang={lang}
+      alternatePath={alternatePath}
+      ogType={ogType}
+      ogImage={ogImage}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <!-- Anti-flash theme initialization -->
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem("fasr-theme");
+          const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = saved === "dark" || saved === "light" ? saved : prefersDark ? "dark" : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">{t.skipToContent}</a>
+    {readingProgress && <div class="reading-progress" id="reading-progress" aria-hidden="true" />}
+
+    <Header lang={lang} currentPath={Astro.url.pathname} alternatePath={alternatePath} />
+
+    <main
+      id="main-content"
+      tabindex="-1"
+      data-pagefind-body={!noindex ? "" : undefined}
+      data-pagefind-ignore={noindex ? "" : undefined}
+    >
+      <slot />
+    </main>
+
+    <Footer lang={lang} />
+    <CommandPalette lang={lang} />
+
+    <!-- Progressive enhancement: theme toggle, mobile nav, copy-code, reading progress, mermaid -->
+    <script is:inline>
+      (() => {
+        // Theme toggle
+        document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            const next = current === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            try {
+              localStorage.setItem("fasr-theme", next);
+            } catch {}
+          });
+        });
+
+        // Mobile navigation drawer
+        const mobileBtn = document.querySelector("[data-mobile-toggle]");
+        const mobileDrawer = document.getElementById("mobile-nav-drawer");
+        if (mobileBtn && mobileDrawer) {
+          mobileBtn.addEventListener("click", () => {
+            const open = mobileDrawer.hidden;
+            mobileDrawer.hidden = !open;
+            mobileBtn.setAttribute("aria-expanded", String(open));
+          });
+        }
+
+        // Copy button on all code blocks
+        document.querySelectorAll(".editorial-prose pre").forEach((pre) => {
+          if (pre.querySelector(".copy-code-btn")) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-code-btn";
+          btn.textContent = "Copy";
+          btn.addEventListener("click", async () => {
+            const code = pre.querySelector("code")?.textContent || pre.textContent || "";
+            try {
+              await navigator.clipboard.writeText(code);
+              btn.textContent = "Copied";
+              setTimeout(() => (btn.textContent = "Copy"), 1600);
+            } catch {
+              btn.textContent = "Error";
+            }
+          });
+          pre.appendChild(btn);
+        });
+
+        // Reading progress bar
+        const bar = document.getElementById("reading-progress");
+        if (bar) {
+          const update = () => {
+            const h = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+            bar.style.width = pct + "%";
+          };
+          window.addEventListener("scroll", update, { passive: true });
+          update();
+        }
+      })();
+    </script>
+  </body>
+</html>

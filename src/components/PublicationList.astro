@@ -1,0 +1,428 @@
+---
+import { PUBLICATIONS, type Publication } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+  items?: Publication[];
+  compact?: boolean;
+}
+
+const { lang, items = PUBLICATIONS, compact = false } = Astro.props;
+const areas = Array.from(new Set(items.flatMap((p) => p.areas))).sort();
+const types = Array.from(new Set(items.map((p) => p.type)));
+
+const typeLabel: Record<Publication["type"], { pt: string; en: string }> = {
+  conference: { pt: "Conferência", en: "Conference" },
+  preprint: { pt: "Preprint", en: "Preprint" },
+  thesis: { pt: "Dissertação", en: "Thesis" },
+  workshop: { pt: "Congresso / IC", en: "Workshop / Conf." },
+  book: { pt: "Livro / E-book", en: "Book / E-book" },
+};
+---
+
+<div class="pub-browser" data-pub-browser>
+  {!compact && (
+    <div class="pub-controls" data-pagefind-ignore>
+      <div class="pub-search-wrap">
+        <label for="pub-search" class="sr-only">
+          {lang === "pt" ? "Filtrar publicações" : "Filter publications"}
+        </label>
+        <input
+          id="pub-search"
+          type="search"
+          class="pub-search"
+          placeholder={
+            lang === "pt"
+              ? "Buscar por título, autor, conferência ou palavra-chave…"
+              : "Search by title, author, venue, or keyword…"
+          }
+          data-pub-search
+        />
+      </div>
+
+      <div class="pub-filters" role="group" aria-label={lang === "pt" ? "Filtrar por área" : "Filter by area"}>
+        <button type="button" class="filter-chip filter-chip--active" data-area="all">
+          {lang === "pt" ? "Todas" : "All"} ({items.length})
+        </button>
+        {areas.map((area) => (
+          <button type="button" class="filter-chip" data-area={area.toLowerCase()}>
+            {area}
+          </button>
+        ))}
+      </div>
+
+      <div class="pub-filters" role="group" aria-label={lang === "pt" ? "Filtrar por tipo" : "Filter by type"}>
+        <button type="button" class="filter-chip filter-chip--active" data-type="all">
+          {lang === "pt" ? "Todos os tipos" : "All types"}
+        </button>
+        {types.map((t) => (
+          <button type="button" class="filter-chip" data-type={t}>
+            {typeLabel[t][lang]}
+          </button>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <div class="pub-list" data-pub-list>
+    {items.map((pub) => (
+      <article
+        class="pub-row"
+        data-pub-item
+        data-areas={pub.areas.map((a) => a.toLowerCase()).join(",")}
+        data-type={pub.type}
+        data-search={`${pub.title} ${pub.authors.join(" ")} ${pub.venue} ${pub.year} ${pub.areas.join(" ")}`.toLowerCase()}
+      >
+        <div class="pub-meta-col">
+          <div class="pub-year">{pub.year}</div>
+          <div class="pub-venue-short">{pub.venueShort}</div>
+          <span class:list={["tag-pill", pub.status === "preprint" ? "tag-pill--amber" : "tag-pill--accent"]}>
+            {typeLabel[pub.type][lang]}
+          </span>
+        </div>
+
+        <div class="pub-body-col">
+          <h3 class="pub-title">
+            {pub.url ? (
+              <a href={pub.url} target={pub.url.startsWith("http") ? "_blank" : undefined} rel={pub.url.startsWith("http") ? "noopener noreferrer" : undefined}>
+                {pub.title}
+              </a>
+            ) : (
+              pub.title
+            )}
+          </h3>
+          <p class="pub-authors">
+            {pub.authors.map((author, idx) => (
+              <>
+                {author.includes("Rodrigues") ? <strong>{author}</strong> : author}
+                {idx < pub.authors.length - 1 ? ", " : ""}
+              </>
+            ))}
+          </p>
+          <p class="pub-venue">{pub.venue}</p>
+
+          <div class="pub-tags">
+            {pub.areas.map((a) => <span class="tag-pill">{a}</span>)}
+            {pub.doi && <span class="tag-pill">DOI: {pub.doi}</span>}
+          </div>
+
+          <div class="pub-actions" data-pagefind-ignore>
+            {pub.url && (
+              <a
+                class="pub-action-btn"
+                href={pub.url}
+                target={pub.url.startsWith("http") ? "_blank" : undefined}
+                rel={pub.url.startsWith("http") ? "noopener noreferrer" : undefined}
+              >
+                {lang === "pt" ? "Acessar trabalho ↗" : "View paper ↗"}
+              </a>
+            )}
+            {pub.codeUrl && (
+              <a class="pub-action-btn" href={pub.codeUrl} target="_blank" rel="noopener noreferrer">
+                {lang === "pt" ? "Código / Site ↗" : "Code / Project ↗"}
+              </a>
+            )}
+            <button type="button" class="pub-action-btn" data-toggle-panel={`abs-${pub.id}`}>
+              Abstract
+            </button>
+            <button type="button" class="pub-action-btn" data-toggle-panel={`bib-${pub.id}`}>
+              BibTeX
+            </button>
+          </div>
+
+          <div id={`abs-${pub.id}`} class="pub-panel" hidden>
+            <p>{pub.abstract[lang]}</p>
+          </div>
+
+          <div id={`bib-${pub.id}`} class="pub-panel" hidden>
+            <div class="bib-header">
+              <span>BibTeX</span>
+              <button type="button" class="bib-copy" data-copy-bib={pub.bibtex}>
+                {lang === "pt" ? "Copiar BibTeX" : "Copy BibTeX"}
+              </button>
+            </div>
+            <pre class="bib-pre"><code>{pub.bibtex}</code></pre>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <p class="pub-empty" data-pub-empty hidden>
+    {lang === "pt"
+      ? "Nenhuma publicação corresponde aos filtros selecionados."
+      : "No publications match the current filters."}
+  </p>
+</div>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll("[data-pub-browser]").forEach((root) => {
+      const searchInput = root.querySelector("[data-pub-search]");
+      const areaBtns = root.querySelectorAll("[data-area]");
+      const typeBtns = root.querySelectorAll("[data-type]");
+      const items = root.querySelectorAll("[data-pub-item]");
+      const emptyEl = root.querySelector("[data-pub-empty]");
+
+      let activeArea = "all";
+      let activeType = "all";
+
+      function applyFilters() {
+        const q = (searchInput?.value || "").trim().toLowerCase();
+        let visible = 0;
+        items.forEach((item) => {
+          const areas = (item.dataset.areas || "").split(",");
+          const type = item.dataset.type || "";
+          const text = item.dataset.search || "";
+          const matchArea = activeArea === "all" || areas.includes(activeArea);
+          const matchType = activeType === "all" || type === activeType;
+          const matchQuery = !q || text.includes(q);
+          const show = matchArea && matchType && matchQuery;
+          item.style.display = show ? "" : "none";
+          if (show) visible++;
+        });
+        if (emptyEl) emptyEl.hidden = visible > 0;
+      }
+
+      searchInput?.addEventListener("input", applyFilters);
+
+      areaBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeArea = btn.dataset.area || "all";
+          areaBtns.forEach((b) => b.classList.toggle("filter-chip--active", b === btn));
+          applyFilters();
+        });
+      });
+
+      typeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeType = btn.dataset.type || "all";
+          typeBtns.forEach((b) => b.classList.toggle("filter-chip--active", b === btn));
+          applyFilters();
+        });
+      });
+
+      root.querySelectorAll("[data-toggle-panel]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const panel = document.getElementById(btn.dataset.togglePanel);
+          if (panel) panel.hidden = !panel.hidden;
+        });
+      });
+
+      root.querySelectorAll("[data-copy-bib]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(btn.dataset.copyBib || "");
+            const prev = btn.textContent;
+            btn.textContent = "OK ✓";
+            setTimeout(() => (btn.textContent = prev), 1500);
+          } catch {}
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .pub-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+
+  .pub-search {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font-sans);
+  }
+
+  .pub-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .filter-chip {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+    transition: all var(--duration-fast);
+  }
+
+  .filter-chip:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .filter-chip--active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .pub-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .pub-row {
+    display: grid;
+    grid-template-columns: 148px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pub-meta-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .pub-year {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--text);
+  }
+
+  .pub-venue-short {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .pub-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+
+  .pub-title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pub-authors {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 4px;
+  }
+
+  .pub-venue {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 0 0 12px;
+  }
+
+  .pub-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pub-action-btn {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+    transition: border-color var(--duration-fast), color var(--duration-fast), background-color var(--duration-fast);
+  }
+
+  .pub-action-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .pub-panel {
+    margin-top: 12px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .bib-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .bib-copy {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    border-radius: var(--radius-xs);
+  }
+
+  .bib-pre {
+    margin: 0;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .pub-empty {
+    padding: 32px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  @media (max-width: 720px) {
+    .pub-row {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .pub-meta-col {
+      flex-direction: row;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  }
+</style>

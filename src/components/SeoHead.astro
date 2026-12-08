@@ -1,0 +1,129 @@
+---
+import { PROFILE } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+export interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+  canonicalPath?: string;
+  alternatePath?: string;
+  ogType?: "website" | "article" | "profile";
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  lang = "pt",
+  canonicalPath = Astro.url.pathname,
+  alternatePath,
+  ogType = "website",
+  ogImage = "/img/og-default.png",
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const site = PROFILE.siteUrl;
+const fullTitle = title.includes(PROFILE.shortName) ? title : `${title} — ${PROFILE.shortName}`;
+const canonicalUrl = new URL(canonicalPath, site).toString();
+const fullOgImage = new URL(ogImage, site).toString();
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  alternateName: PROFILE.shortName,
+  url: site,
+  image: new URL(PROFILE.portrait, site).toString(),
+  jobTitle:
+    lang === "pt"
+      ? "Pesquisador em Inteligência Artificial, Engenheiro de Software e Professor Universitário"
+      : "AI Researcher, Software Engineer, and University Lecturer",
+  affiliation: [
+    { "@type": "Organization", name: "Centro de Informática (CIn) — UFPE", url: "https://cin.ufpe.br/" },
+    { "@type": "Organization", name: "Octor", url: "https://octor.com.br/" },
+  ],
+  sameAs: [
+    PROFILE.links.github,
+    PROFILE.links.linkedin,
+    PROFILE.links.orcid,
+    PROFILE.links.scholar,
+    PROFILE.links.lattes,
+    PROFILE.links.researchgate,
+  ],
+  knowsAbout: [
+    "Artificial Intelligence",
+    "Large Language Models",
+    "Natural Language Processing",
+    "Software Engineering",
+    "Healthcare Technology",
+    "Assistive Technology",
+  ],
+};
+
+const schemas = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [personSchema, ...jsonLd]
+    : [personSchema, jsonLd]
+  : [personSchema];
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<meta name="author" content={PROFILE.name} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" type="application/rss+xml" title="Francisco Rodrigues — RSS" href="/rss.xml" />
+
+{noindex ? (
+  <meta name="robots" content="noindex, nofollow" />
+) : (
+  <meta name="robots" content="index, follow" />
+)}
+
+{alternatePath && (
+  <>
+    <link
+      rel="alternate"
+      hreflang={lang === "pt" ? "pt-BR" : "en"}
+      href={canonicalUrl}
+    />
+    <link
+      rel="alternate"
+      hreflang={lang === "pt" ? "en" : "pt-BR"}
+      href={new URL(alternatePath, site).toString()}
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={new URL(lang === "pt" ? canonicalPath : alternatePath, site).toString()}
+    />
+  </>
+)}
+
+<!-- Open Graph -->
+<meta property="og:type" content={ogType} />
+<meta property="og:site_name" content={PROFILE.shortName} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content={lang === "pt" ? "pt_BR" : "en_US"} />
+<meta property="og:image" content={fullOgImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={fullOgImage} />
+
+<!-- Schema.org JSON-LD -->
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

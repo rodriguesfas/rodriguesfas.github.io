@@ -1,0 +1,150 @@
+---
+/**
+ * Preserva o gate de acesso por chave SHA-256 para /pesquisa/* (noindex, nofollow).
+ * Mesmo hash da implementação original em src/pesquisaAccess.js.
+ */
+---
+
+<div id="pesquisa-gate" class="gate-shell" role="dialog" aria-modal="true" aria-labelledby="pesquisa-gate-title" data-pagefind-ignore>
+  <form id="pesquisa-gate-form" class="gate-card">
+    <p class="gate-eyebrow">Diário de pesquisa · Acesso restrito</p>
+    <h1 id="pesquisa-gate-title" class="gate-title">Acesso com chave</h1>
+    <p class="gate-lead">
+      Material de trabalho do doutorado partilhado apenas com quem possui a chave de acesso.
+    </p>
+    <label class="gate-label" for="pesquisa-key-input">Chave de acesso</label>
+    <input
+      id="pesquisa-key-input"
+      type="password"
+      class="gate-input"
+      autocomplete="current-password"
+      required
+    />
+    <p id="pesquisa-gate-error" class="gate-error" role="alert" hidden></p>
+    <button type="submit" class="btn-primary gate-submit">Entrar</button>
+    <p class="gate-hint">Sessão mantida neste navegador até fechar a aba.</p>
+  </form>
+</div>
+
+<div id="pesquisa-protected-content" hidden data-pagefind-ignore>
+  <slot />
+</div>
+
+<script is:inline>
+  (() => {
+    const HASH = "27c7b7681901dc0162a3d9738a7bc990d6cfab7ba2e9bc41c6653a405c2c81f7";
+    const KEY = "pesquisa-access-ok";
+    const gate = document.getElementById("pesquisa-gate");
+    const content = document.getElementById("pesquisa-protected-content");
+    const form = document.getElementById("pesquisa-gate-form");
+    const input = document.getElementById("pesquisa-key-input");
+    const err = document.getElementById("pesquisa-gate-error");
+
+    function unlock() {
+      if (gate) gate.hidden = true;
+      if (content) content.hidden = false;
+    }
+
+    try {
+      if (sessionStorage.getItem(KEY) === "1") {
+        unlock();
+        return;
+      }
+    } catch {}
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (err) err.hidden = true;
+      try {
+        const data = new TextEncoder().encode(String(input.value || "").trim());
+        const buf = await crypto.subtle.digest("SHA-256", data);
+        const hex = Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+        if (hex === HASH) {
+          try { sessionStorage.setItem(KEY, "1"); } catch {}
+          const ret = new URLSearchParams(window.location.search).get("return");
+          if (ret && ret.startsWith("/diario-assets/")) {
+            window.location.replace(ret);
+            return;
+          }
+          unlock();
+        } else if (err) {
+          err.textContent = "Chave incorreta.";
+          err.hidden = false;
+        }
+      } catch {
+        if (err) {
+          err.textContent = "Não foi possível validar a chave neste navegador.";
+          err.hidden = false;
+        }
+      }
+    });
+  })();
+</script>
+
+<style>
+  .gate-shell {
+    min-height: 70vh;
+    display: grid;
+    place-items: center;
+    padding: 40px 20px;
+  }
+  .gate-shell[hidden] {
+    display: none;
+  }
+  .gate-card {
+    width: min(440px, 100%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 32px;
+  }
+  .gate-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+  .gate-title {
+    font-family: var(--font-serif);
+    font-size: 32px;
+    font-weight: 400;
+    margin: 0 0 10px;
+  }
+  .gate-lead {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0 0 20px;
+  }
+  .gate-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .gate-input {
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  .gate-error {
+    color: #c53030;
+    font-size: 13px;
+    margin: 0 0 12px;
+  }
+  .gate-submit {
+    width: 100%;
+  }
+  .gate-hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 12px 0 0;
+  }
+</style>

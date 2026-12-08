@@ -1,0 +1,95 @@
+/* ==========================================================================
+   DESIGN SYSTEM TOKENS — Editorial Monograph × Precision Systems
+   Francisco Rodrigues (rodriguesfas.github.io)
+   WCAG 2.2 AA verified contrast ratios in both Light and Dark themes.
+   ========================================================================== */
+
+:root {
+  /* Palette — Editorial Light (Mineral Paper & Forest Ink) */
+  --bg: #f9f8f5;
+  --surface: #f1efea;
+  --surface-elevated: #ffffff;
+  --surface-subtle: #eae7e0;
+
+  --text: #141517;
+  --text-secondary: #34373c;
+  --text-muted: #53565c;
+
+  --border: #ddd9cf;
+  --border-strong: #bfb9ac;
+
+  /* Semantic Accents */
+  --accent: #135e4b;
+  --accent-hover: #0e4a3b;
+  --accent-contrast: #ffffff;
+  --accent-soft: rgba(19, 94, 75, 0.08);
+  --accent-border: rgba(19, 94, 75, 0.28);
+
+  --status-amber: #9a5b25;
+  --status-amber-soft: rgba(154, 91, 37, 0.1);
+  --status-blue: #1b4d7e;
+  --status-blue-soft: rgba(27, 77, 126, 0.1);
+
+  /* Typography */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.75rem, 3vw, 2.35rem);
+  --text-3xl: clamp(2.4rem, 5vw, 3.8rem);
+  --text-hero: clamp(2.85rem, 6.2vw, 4.8rem);
+
+  /* Layout & Spacing */
+  --container-max: 1200px;
+  --prose-max: 72ch;
+  --header-height: 64px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  /* Elevation (restraint — borders carry hierarchy, shadows only on overlays) */
+  --shadow-overlay: 0 24px 64px rgba(15, 17, 19, 0.18);
+  --shadow-subtle: 0 2px 10px rgba(15, 17, 19, 0.04);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 420ms;
+}
+
+[data-theme="dark"] {
+  /* Palette — Editorial Dark (Slate Obsidian — crafted, not inverted) */
+  --bg: #0e1012;
+  --surface: #15181c;
+  --surface-elevated: #1a1e24;
+  --surface-subtle: #1f242c;
+
+  --text: #ecebe6;
+  --text-secondary: #c9c8c2;
+  --text-muted: #989ca5;
+
+  --border: #252a32;
+  --border-strong: #3a414e;
+
+  --accent: #4ac2a1;
+  --accent-hover: #63d1b3;
+  --accent-contrast: #071511;
+  --accent-soft: rgba(74, 194, 161, 0.11);
+  --accent-border: rgba(74, 194, 161, 0.32);
+
+  --status-amber: #e5a94c;
+  --status-amber-soft: rgba(229, 169, 76, 0.12);
+  --status-blue: #7ab3ef;
+  --status-blue-soft: rgba(122, 179, 239, 0.12);
+
+  --shadow-overlay: 0 28px 72px rgba(0, 0, 0, 0.55);
+  --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
