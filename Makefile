@@ -1,24 +1,79 @@
 # Site pessoal — Astro 5 (rodriguesfas.github.io)
+# Uso: make help | make up | make down | make status | make build …
+
 .DEFAULT_GOAL := help
 
-PORT ?= 4321
-HOST ?= 0.0.0.0
-NPM  ?= npm
+PORT     ?= 4321
+HOST     ?= 0.0.0.0
+PID_DIR  := .make
+PID_FILE := $(PID_DIR)/dev.pid
+LOG_FILE := $(PID_DIR)/dev.log
+NPM      ?= npm
 
-.PHONY: help install dev build preview check test test-e2e cv-pdf migrate clean
+.PHONY: help install deps up dev down restart status logs \
+	build preview serve clear check test test-e2e cv-pdf migrate \
+	sync-pesquisa sync-disciplinas-slides convert-disciplinas-slides clean
 
 help: ## Lista os comandos disponíveis
 	@echo "Comandos:"
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
-		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-12s\033[0m %s\n", $$1, $$2}'
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-26s\033[0m %s\n", $$1, $$2}'
+	@echo ""
+	@echo "Variáveis: PORT=$(PORT)  HOST=$(HOST)"
 
 install: ## Instala dependências (npm install)
 	$(NPM) install
 
-dev: ## Sobe o servidor de desenvolvimento Astro (http://localhost:4321)
+deps: install ## Alias de make install
+
+up: ## Sobe o site em desenvolvimento em background (http://localhost:4321)
+	@mkdir -p $(PID_DIR)
+	@if [ -f $(PID_FILE) ] && kill -0 $$(cat $(PID_FILE)) 2>/dev/null; then \
+		echo "Já está rodando (PID $$(cat $(PID_FILE))) → http://localhost:$(PORT)"; \
+	else \
+		echo "Subindo site em http://localhost:$(PORT) …"; \
+		nohup $(NPM) run dev -- --host $(HOST) --port $(PORT) > $(LOG_FILE) 2>&1 & echo $$! > $(PID_FILE); \
+		sleep 1; \
+		if kill -0 $$(cat $(PID_FILE)) 2>/dev/null; then \
+			echo "OK (PID $$(cat $(PID_FILE))). Logs: make logs"; \
+		else \
+			echo "Falha ao subir. Veja: make logs"; \
+			rm -f $(PID_FILE); \
+			exit 1; \
+		fi; \
+	fi
+
+dev: ## Sobe o servidor de desenvolvimento em primeiro plano (Ctrl+C para sair)
 	$(NPM) run dev -- --host $(HOST) --port $(PORT)
 
-check: ## Executa checagem TypeScript e Astro Content Collections
+down: ## Derruba o servidor de desenvolvimento
+	@if [ -f $(PID_FILE) ]; then \
+		PID=$$(cat $(PID_FILE)); \
+		echo "Encerrando PID $$PID …"; \
+		pkill -P $$PID 2>/dev/null || true; \
+		kill $$PID 2>/dev/null || true; \
+		rm -f $(PID_FILE); \
+	fi
+	@-fuser -k $(PORT)/tcp >/dev/null 2>&1 || true
+	@echo "Site derrubado (porta $(PORT))."
+
+restart: down up ## Reinicia o servidor de desenvolvimento
+
+status: ## Mostra se o servidor está rodando
+	@if [ -f $(PID_FILE) ] && kill -0 $$(cat $(PID_FILE)) 2>/dev/null; then \
+		echo "Rodando (PID $$(cat $(PID_FILE))) → http://localhost:$(PORT)"; \
+	elif fuser $(PORT)/tcp >/dev/null 2>&1; then \
+		echo "Porta $(PORT) em uso, mas sem PID file. Tente: make down"; \
+	else \
+		echo "Parado."; \
+	fi
+
+logs: ## Acompanha os logs do servidor (Ctrl+C para sair)
+	@mkdir -p $(PID_DIR)
+	@touch $(LOG_FILE)
+	@tail -f $(LOG_FILE)
+
+check: ## Checagem TypeScript e Astro Content Collections
 	$(NPM) run check
 
 test: ## Executa testes unitários (Vitest)
@@ -30,14 +85,34 @@ test-e2e: ## Executa testes E2E, responsividade e acessibilidade (Playwright)
 build: ## Gera o build estático em ./dist + índice Pagefind
 	$(NPM) run build
 
-preview: ## Serve o build estático localmente
+preview: build serve ## Build + serve local (como em produção, com busca ⌘K/Pagefind)
+
+serve: ## Serve o build já gerado em ./dist (rode make build antes)
 	$(NPM) run preview -- --host $(HOST) --port $(PORT)
 
-cv-pdf: ## Regera o PDF do CV Docente em static/cv/
+clear: ## Limpa cache do Astro (.astro)
+	rm -rf .astro
+
+cv-pdf: ## Gera PDF do CV Docente em static/cv/
 	$(NPM) run cv:pdf
 
-migrate: ## Reexecuta migração de conteúdos legados para Astro Content Collections
+migrate: ## Ressincroniza docs/, disciplinas/, blog/ e pesquisa/ → src/content/
 	$(NPM) run migrate:content
 
-clean: ## Limpa artefatos de build e cache local
-	rm -rf dist .astro test-results playwright-report
+sync-pesquisa: ## Valida layout phd/diario → static/pesquisa (fonte única local)
+	@./scripts/sync-pesquisa-from-phd.sh
+
+sync-disciplinas-slides: ## Copia slides UniFAP (backup) → static/disciplinas-slides/ e atualiza índices
+	@./scripts/sync-disciplinas-slides.sh
+	@node scripts/gen-disciplinas-slide-lists.mjs
+	@$(NPM) run migrate:content
+
+convert-disciplinas-slides: ## Converte pptx→pdf e regenera índices (PDF + Web por aula)
+	@chmod +x scripts/convert-disciplinas-slides.sh
+	@./scripts/convert-disciplinas-slides.sh
+	@node scripts/gen-disciplinas-slide-lists.mjs
+	@$(NPM) run migrate:content
+
+clean: down clear ## Derruba o server e limpa cache + artefatos locais
+	rm -rf dist $(PID_DIR) test-results playwright-report
+	@echo "Limpeza concluída."
