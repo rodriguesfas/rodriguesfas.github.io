@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { PROFILE } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const channels = [
+  { label: "E-mail", value: PROFILE.email, href: `mailto:${PROFILE.email}`, note: lang === "pt" ? "Contato acadêmico, pesquisa e convites" : "Academic, research, and inquiries" },
+  { label: "WhatsApp", value: PROFILE.phoneDisplay, href: PROFILE.whatsappUrl, note: lang === "pt" ? "Contato direto" : "Direct message" },
+  { label: "GitHub", value: "github.com/rodriguesfas", href: PROFILE.links.github, note: lang === "pt" ? "Código e projetos open source" : "Open-source code and repositories" },
+  { label: "LinkedIn", value: "linkedin.com/in/rodriguesfas", href: PROFILE.links.linkedin, note: lang === "pt" ? "Trajetória profissional" : "Professional profile" },
+  { label: "ORCID", value: PROFILE.links.orcidId, href: PROFILE.links.orcid, note: lang === "pt" ? "Identidade científica internacional" : "Persistent researcher ID" },
+  { label: "Google Scholar", value: "Scholar Profile", href: PROFILE.links.scholar, note: lang === "pt" ? "Publicações e citações" : "Publications and citations" },
+  { label: "Currículo Lattes", value: "CNPq Lattes", href: PROFILE.links.lattes, note: lang === "pt" ? "Currículo acadêmico brasileiro" : "Brazilian academic CV" },
+  { label: "ResearchGate", value: "Francisco_Rodrigues18", href: PROFILE.links.researchgate, note: lang === "pt" ? "Rede de pesquisa" : "Research network" },
+];
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Contato" : "Contact"}
+  description={lang === "pt" ? "Canais de contato acadêmico, profissional e perfis científicos de Francisco Rodrigues." : "Academic, professional contact channels, and scientific profiles of Francisco Rodrigues."}
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/contact" : "/contact"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">{lang === "pt" ? "Contato" : "Contact"}</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Pesquisa, engenharia, docência e colaborações" : "Research, engineering, teaching & collaborations"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? `Baseado em ${PROFILE.location.pt}. Aberto a colaborações científicas, convites acadêmicos, palestras e projetos de engenharia de IA.`
+          : `Based in ${PROFILE.location.en}. Open to scientific collaborations, academic invitations, speaking, and AI engineering partnerships.`}
+      </p>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container contact-grid">
+      {channels.map((ch) => (
+        <a
+          href={ch.href}
+          target={ch.href.startsWith("http") ? "_blank" : undefined}
+          rel={ch.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          class="contact-card"
+        >
+          <span class="c-label">{ch.label}</span>
+          <strong class="c-value">{ch.value}</strong>
+          <span class="c-note">{ch.note}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 14px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 62ch; margin: 0; }
+  .page-sec { padding: 40px 0 64px; }
+  .contact-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .contact-card {
+    border: 1px solid var(--border); background: var(--surface); padding: 20px 22px;
+    display: flex; flex-direction: column; gap: 4px;
+    transition: border-color var(--duration-fast), background-color var(--duration-fast);
+  }
+  .contact-card:hover { border-color: var(--accent); background: var(--surface-elevated); }
+  .c-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+  .c-value { font-size: 17px; font-weight: 600; color: var(--text); }
+  .c-note { font-size: 13.5px; color: var(--text-muted); }
+  @media (max-width: 640px) { .contact-grid { grid-template-columns: 1fr; } }
+</style>

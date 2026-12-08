@@ -1,0 +1,127 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const items = (await getCollection("lab")).sort((a, b) => a.data.order - b.data.order);
+
+const stageLabel = {
+  "in-progress": { pt: "Em desenvolvimento", en: "In Progress", cls: "tag-pill--amber" },
+  experiment: { pt: "Experimento", en: "Experiment", cls: "tag-pill--blue" },
+  completed: { pt: "Concluído", en: "Completed", cls: "tag-pill--accent" },
+  interest: { pt: "Interesse / Estudo", en: "Exploration", cls: "" },
+} as const;
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Laboratório Pessoal" : "Personal Laboratory"}
+  description={
+    lang === "pt"
+      ? "Laboratório digital de experimentos em IA, LLMs, robótica assistiva, neurofeedback, IoT, impressão 3D, aeroespacial e computação quântica."
+      : "Digital laboratory of experiments across AI, LLMs, assistive robotics, neurofeedback, IoT, 3D printing, aerospace, and quantum computing."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/lab" : "/lab"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">05 / {lang === "pt" ? "Laboratório Pessoal" : "Personal Laboratory"}</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Experimentos, protótipos e fronteiras técnicas" : "Experiments, prototypes, and technical frontiers"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? "Espaço de investigação prática diferenciando claramente frentes de interesse, experimentos em curso, protótipos e trabalhos concluídos."
+          : "A practical R&D notebook clearly distinguishing explorations, ongoing experiments, prototypes, and completed work."}
+      </p>
+
+      <div class="lab-filters" data-lab-filters role="group" aria-label={lang === "pt" ? "Filtrar por estágio" : "Filter by stage"}>
+        <button type="button" class="f-btn f-btn--active" data-stage="all">
+          {lang === "pt" ? "Todos" : "All"} ({items.length})
+        </button>
+        {Object.entries(stageLabel).map(([key, meta]) => (
+          <button type="button" class="f-btn" data-stage={key}>{meta[lang]}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec tech-grid-surface">
+    <div class="site-container lab-grid">
+      {items.map((item) => {
+        const st = stageLabel[item.data.stage];
+        return (
+          <a href={`/lab/${item.id}`} class="lab-card" data-lab-card data-stage={item.data.stage}>
+            <div>
+              <div class="lab-top">
+                <span class="lab-area">{item.data.area}</span>
+                <span class:list={["tag-pill", st.cls]}>{st[lang]}</span>
+              </div>
+              <h2 class="lab-title font-serif-editorial">{item.data.title}</h2>
+              <p class="lab-summary">{item.data.summary}</p>
+            </div>
+            <div class="lab-foot">
+              <div class="lab-stack">
+                {item.data.stack.slice(0, 4).map((s) => <span class="tag-pill">{s}</span>)}
+              </div>
+              <span class="lab-period">{item.data.period} →</span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll("[data-lab-filters] [data-stage]");
+    const cards = document.querySelectorAll("[data-lab-card]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stage = btn.dataset.stage || "all";
+        btns.forEach((b) => b.classList.toggle("f-btn--active", b === btn));
+        cards.forEach((c) => {
+          c.style.display = stage === "all" || c.dataset.stage === stage ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .page-hero { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0 0 22px; }
+  .lab-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-btn { font-family: var(--font-mono); font-size: 11.5px; padding: 5px 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); cursor: pointer; border-radius: var(--radius-xs); }
+  .f-btn--active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .page-sec { padding: 44px 0; }
+  .lab-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .lab-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: border-color var(--duration-fast), transform var(--duration-fast);
+  }
+  .lab-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .lab-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .lab-area { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+  .lab-title { font-size: 26px; line-height: 1.15; margin: 0 0 8px; }
+  .lab-summary { font-size: 14.5px; color: var(--text-muted); margin: 0; line-height: 1.55; }
+  .lab-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--border); }
+  .lab-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lab-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); }
+  @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { VENTURES } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const statusText = {
+  active: { pt: "Ativo", en: "Active" },
+  advisory: { pt: "Advisory", en: "Advisory" },
+  concluded: { pt: "Ciclo concluído", en: "Concluded" },
+};
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Empreendedorismo & Startups" : "Ventures & Startups"}
+  description={
+    lang === "pt"
+      ? "Startups e produtos de tecnologia fundados e apoiados por Francisco Rodrigues: Octor, NeuroEspectro, CoWatch, Realm, Zafie e CreateLab."
+      : "Technology startups and products founded or advised by Francisco Rodrigues: Octor, NeuroEspectro, CoWatch, Realm, Zafie, and CreateLab."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/ventures" : "/ventures"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">04 / Ventures</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Startups, produtos e empreendedorismo" : "Startups, products, and venture building"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? "Empresas e produtos reais construídos da concepção à operação em saúde digital, agrotecnologia, mídia móvel, food tech e educação tecnológica."
+          : "Real companies and software products built from concept to operations across digital health, agrotech, mobile media, food tech, and EdTech."}
+      </p>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container venture-list">
+      {VENTURES.map((v) => (
+        <article class="venture-row">
+          <div class="venture-left">
+            <span class="v-period">{v.period}</span>
+            <h2 class="v-name font-serif-editorial">{v.name}</h2>
+            <p class="v-role">{v.role[lang]}</p>
+            <div class="v-badges">
+              <span class:list={["tag-pill", v.status === "active" ? "tag-pill--accent" : v.status === "advisory" ? "tag-pill--blue" : ""]}>
+                {statusText[v.status][lang]}
+              </span>
+              <span class="tag-pill">{v.domain[lang]}</span>
+            </div>
+            <div class="v-links">
+              {v.url && (
+                <a href={v.url} target="_blank" rel="noopener noreferrer" class="v-link">Website ↗</a>
+              )}
+              {v.caseStudySlug && (
+                <a href={`/engineering/${v.caseStudySlug}`} class="v-link">
+                  {lang === "pt" ? "Estudo de caso →" : "Case study →"}
+                </a>
+              )}
+            </div>
+          </div>
+
+          <div class="venture-right">
+            <p class="v-summary">{v.summary[lang]}</p>
+            <div class="v-pair">
+              <div>
+                <span class="v-label">{lang === "pt" ? "Problema" : "Problem"}</span>
+                <p>{v.problem[lang]}</p>
+              </div>
+              <div>
+                <span class="v-label">{lang === "pt" ? "Abordagem" : "Solution"}</span>
+                <p>{v.solution[lang]}</p>
+              </div>
+            </div>
+            <div class="v-stack">
+              {v.stack.map((s) => <span class="tag-pill">{s}</span>)}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0; }
+  .page-sec { padding: 24px 0 48px; }
+  .venture-row { display: grid; grid-template-columns: 0.85fr 1.55fr; gap: 36px; padding: 32px 0; border-bottom: 1px solid var(--border); }
+  .v-period { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .v-name { font-size: 32px; line-height: 1.1; margin: 4px 0 6px; }
+  .v-role { font-size: 13.5px; color: var(--accent); margin: 0 0 12px; font-weight: 500; }
+  .v-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .v-links { display: flex; gap: 14px; font-family: var(--font-mono); font-size: 12px; }
+  .v-link { color: var(--text); border-bottom: 1px solid var(--border-strong); padding-bottom: 2px; }
+  .v-link:hover { color: var(--accent); border-color: var(--accent); }
+  .v-summary { font-size: 15.5px; color: var(--text); margin: 0 0 16px; line-height: 1.6; }
+  .v-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 14px; }
+  .v-label { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 4px; }
+  .v-pair p { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.52; }
+  .v-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  @media (max-width: 860px) {
+    .venture-row, .v-pair { grid-template-columns: 1fr; gap: 18px; }
+  }
+</style>

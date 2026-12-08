@@ -1,0 +1,103 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { EDUCATION, PROFILE } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const p = lang === "pt" ? "" : "/en";
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Sobre" : "About"}
+  description={
+    lang === "pt"
+      ? "Sobre Francisco Rodrigues — pesquisador em IA (CIn/UFPE), engenheiro de software, fundador na Octor e docente."
+      : "About Francisco Rodrigues — AI researcher (CIn/UFPE), software engineer, co-founder at Octor, and university lecturer."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/about" : "/about"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container about-hero-grid">
+      <div>
+        <p class="eyebrow">{lang === "pt" ? "Sobre" : "About"}</p>
+        <h1 class="page-title font-serif-editorial">{PROFILE.name}</h1>
+        <p class="page-lead">
+          {lang === "pt"
+            ? "Pesquisador em Inteligência Artificial, cientista da computação, engenheiro de software, empreendedor e educador."
+            : "AI researcher, computer scientist, software engineer, technology entrepreneur, and educator."}
+        </p>
+      </div>
+      <div class="about-photo">
+        <img src={PROFILE.portrait} alt={PROFILE.shortName} width="320" height="320" />
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container editorial-prose">
+      {lang === "pt" ? (
+        <>
+          <p>
+            Sou doutorando e mestre em Ciência da Computação pelo <strong>Centro de Informática (CIn)</strong> da Universidade Federal de Pernambuco (UFPE), com bolsas CAPES, e possuo <strong>MBA em Docência no Ensino Superior</strong> pelo Instituto Dom José (IDJ) e graduação em Análise e Desenvolvimento de Sistemas pela UniLeão.
+          </p>
+          <p>
+            Na pesquisa científica, investigo <strong>Inteligência Artificial e Processamento de Linguagem Natural aplicados à saúde clínica</strong> (modelos de linguagem, modelos compactos/SLMs e extração de informação em português), sob orientação do Prof. Dr. Frederico Freitas e coorientação do Prof. Dr. Rinaldo Lima. No mestrado, criei o framework open source <strong>DeepNLPF</strong>, publicado no <em>LREC 2020</em>.
+          </p>
+          <p>
+            Na engenharia e no empreendedorismo, sou co-fundador e engenheiro de software na <a href="https://octor.com.br/" target="_blank" rel="noopener noreferrer">Octor</a>, onde levo agentes clínicos (LLM + ferramentas), transcrição de áudio (Whisper), motores determinísticos NLI e microsserviços em Rust/Python para produção em clínicas médicas. Também atuo como advisor de tecnologia na <a href="https://neuroespectro.com.br/" target="_blank" rel="noopener noreferrer">Clínica NeuroEspectro</a> e fundei iniciativas em agrotecnologia (CoWatch), mídia móvel (Realm), food tech (Zafie) e educação tecnológica (CreateLab).
+          </p>
+          <p>
+            Na docência, lecionei no ensino superior na UniFAP (cursos de ADS e Sistemas de Informação, onde também coordenei o Núcleo de Extensão em TI — NExTI) e na UFCA/UAB, além de anos ensinando programação e robótica educacional na educação básica.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            I am a PhD Candidate and MSc in Computer Science at the <strong>Center of Informatics (CIn)</strong>, Federal University of Pernambuco (UFPE), supported by CAPES fellowships, holding an <strong>MBA in Higher Education Teaching</strong> (IDJ) and a degree in Systems Analysis and Development (UniLeão).
+          </p>
+          <p>
+            My doctoral research focuses on <strong>Artificial Intelligence and Natural Language Processing for clinical healthcare</strong> (LLMs, Small Language Models, and Portuguese clinical information extraction), advised by Prof. Dr. Frederico Freitas and co-advised by Prof. Dr. Rinaldo Lima. During my master's, I developed the open-source <strong>DeepNLPF</strong> framework, published at <em>LREC 2020</em>.
+          </p>
+          <p>
+            In engineering and venture building, I am co-founder and software engineer at <a href="https://octor.com.br/" target="_blank" rel="noopener noreferrer">Octor</a>, operating production clinical AI agents, Whisper speech transcription, deterministic NLI engines, and Rust/Python microservices for medical clinics. I also serve as technology advisor at <a href="https://neuroespectro.com.br/" target="_blank" rel="noopener noreferrer">NeuroEspectro Clinic</a> and founded ventures across agrotech (CoWatch), mobile DOOH (Realm), food tech (Zafie), and EdTech (CreateLab).
+          </p>
+          <p>
+            As an educator, I have lectured undergraduate computer science courses at UniFAP (where I also coordinated the NExTI extension hub) and UFCA/UAB, as well as K–12 programming and educational robotics.
+          </p>
+        </>
+      )}
+
+      <h2>{lang === "pt" ? "Formação em resumo" : "Education Summary"}</h2>
+      <ul>
+        {EDUCATION.map((e) => (
+          <li><strong>{e.degree[lang]}</strong> — {e.institution} ({e.period})</li>
+        ))}
+      </ul>
+
+      <p>
+        <a href={`${p}/timeline`}>{lang === "pt" ? "Ver linha do tempo completa →" : "View full timeline →"}</a>
+        {" · "}
+        <a href={`${p}/cv`}>{lang === "pt" ? "Acessar CV e PDFs →" : "View CV & PDFs →"}</a>
+        {" · "}
+        <a href={`${p}/contact`}>{lang === "pt" ? "Entrar em contato →" : "Get in touch →"}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .about-hero-grid { display: grid; grid-template-columns: 1fr 220px; gap: 36px; align-items: center; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 14px; }
+  .page-lead { font-size: 18px; color: var(--text-muted); max-width: 56ch; margin: 0; }
+  .about-photo { aspect-ratio: 1; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .page-sec { padding: 40px 0 64px; }
+  @media (max-width: 720px) { .about-hero-grid { grid-template-columns: 1fr; } .about-photo { max-width: 220px; } }
+</style>

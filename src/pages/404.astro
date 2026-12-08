@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="404 — Página não encontrada" description="Página não encontrada em rodriguesfas.github.io." lang="pt" noindex>
+  <section class="site-container not-found">
+    <p class="code">ERROR 404</p>
+    <h1 class="title font-serif-editorial">Página não encontrada</h1>
+    <p class="lead">
+      O endereço acessado pode ter sido movido durante a modernização do site. Use a busca global (<code>⌘K</code>) ou escolha uma das seções principais abaixo.
+    </p>
+    <div class="actions">
+      <a href="/" class="btn-primary">Voltar ao início</a>
+      <button type="button" class="btn-secondary" data-open-cmd>Abrir busca (⌘K)</button>
+      <a href="/knowledge" class="btn-secondary">Digital Garden</a>
+      <a href="/publications" class="btn-secondary">Publicações</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found { padding: 96px 0; max-width: 640px; }
+  .code { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: var(--accent); margin: 0 0 12px; }
+  .title { font-size: var(--text-3xl); margin: 0 0 16px; }
+  .lead { font-size: 16.5px; color: var(--text-muted); margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

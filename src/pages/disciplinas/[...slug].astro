@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const courses = await getCollection("teaching");
+  return courses.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allCourses: courses.sort((a, b) => a.data.order - b.data.order) },
+  }));
+}
+
+const { entry, allCourses } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<BaseLayout title={`${entry.data.title} — Disciplinas`} description={`Aulas e materiais da disciplina ${entry.data.title} (${entry.data.institution}).`} lang="pt">
+  <div class="site-container disc-layout">
+    <aside class="disc-sidebar" data-pagefind-ignore>
+      <p class="side-head">Disciplinas &amp; Extensão</p>
+      <ul class="side-list">
+        <li><a href="/disciplinas">Índice</a></li>
+        <li><a href="/disciplinas/cv-docente">CV Docente (PDF)</a></li>
+        {allCourses.map((c) => (
+          <li>
+            <a href={`/disciplinas/${c.id}`} class:list={{ active: c.id === entry.id }}>
+              {c.data.shortTitle || c.data.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+
+    <article class="disc-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Início</a><span>/</span>
+        <a href="/disciplinas">Disciplinas</a><span>/</span>
+        <span>{entry.data.title}</span>
+      </nav>
+
+      <div class="meta">
+        <span class="tag-pill tag-pill--accent">{entry.data.institution}</span>
+        <span class="tag-pill">{entry.data.program}</span>
+      </div>
+
+      <h1 class="disc-h1 font-serif-editorial">{entry.data.title}</h1>
+
+      <div class="editorial-prose">
+        <Content />
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .disc-layout { display: grid; grid-template-columns: 240px 1fr; gap: 44px; padding: 40px 0 64px; align-items: start; }
+  .disc-sidebar { position: sticky; top: calc(var(--header-height) + 24px); border: 1px solid var(--border); background: var(--surface); padding: 16px; }
+  .side-head { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 12px; }
+  .side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .side-list a { color: var(--text-secondary); display: block; padding: 4px 6px; border-radius: var(--radius-xs); }
+  .side-list a:hover, .side-list a.active { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .meta { display: flex; gap: 8px; margin-bottom: 14px; }
+  .disc-h1 { font-size: var(--text-3xl); line-height: 1.08; margin: 0 0 24px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  @media (max-width: 860px) { .disc-layout { grid-template-columns: 1fr; } .disc-sidebar { position: static; } }
+</style>

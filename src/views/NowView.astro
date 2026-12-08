@@ -1,0 +1,60 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { NOW_ITEMS, PROFILE } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  title="Now"
+  description={lang === "pt" ? "O que Francisco Rodrigues está pesquisando, construindo e estudando agora." : "What Francisco Rodrigues is researching, building, and studying right now."}
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/now" : "/now"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">Now · {NOW_ITEMS.updated[lang]}</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Em que estou focado agora" : "What I am focused on now"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? `Registro direto das prioridades atuais em ${PROFILE.location.pt}.`
+          : `A direct log of current priorities from ${PROFILE.location.en}.`}
+      </p>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container now-stack">
+      {NOW_ITEMS.items.map((item, idx) => (
+        <article class="now-row">
+          <div class="now-idx">0{idx + 1}</div>
+          <div>
+            <h2 class="now-h2 font-serif-editorial">{item.area[lang]}</h2>
+            <p class="now-p">{item.text[lang]}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 14px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); margin: 0; }
+  .page-sec { padding: 24px 0 64px; }
+  .now-stack { border-top: 1px solid var(--border); }
+  .now-row { display: grid; grid-template-columns: 80px 1fr; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--border); align-items: baseline; }
+  .now-idx { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+  .now-h2 { font-size: 28px; margin: 0 0 8px; }
+  .now-p { font-size: 16px; color: var(--text-secondary); max-width: 64ch; margin: 0; line-height: 1.65; }
+  @media (max-width: 600px) { .now-row { grid-template-columns: 1fr; gap: 6px; } }
+</style>

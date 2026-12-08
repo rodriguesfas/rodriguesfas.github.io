@@ -1,0 +1,69 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationList from "../components/PublicationList.astro";
+import { PROFILE, PUBLICATIONS } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const scholarlySchemas = PUBLICATIONS.map((pub) => ({
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  headline: pub.title,
+  author: pub.authors.map((name) => ({ "@type": "Person", name })),
+  datePublished: String(pub.year),
+  url: pub.url?.startsWith("http") ? pub.url : pub.url ? new URL(pub.url, PROFILE.siteUrl).toString() : undefined,
+  identifier: pub.doi ? `https://doi.org/${pub.doi}` : undefined,
+  abstract: pub.abstract[lang],
+}));
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Publicações Científicas" : "Scientific Publications"}
+  description={
+    lang === "pt"
+      ? "Artigos científicos, preprints, dissertação e material didático em Inteligência Artificial, PLN e tecnologia assistiva com BibTeX."
+      : "Peer-reviewed papers, preprints, thesis, and educational publications in AI, NLP, and assistive technology with BibTeX."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/publications" : "/publications"}
+  jsonLd={scholarlySchemas}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">02 / {lang === "pt" ? "Publicações" : "Publications"}</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Publicações e Produção Científica" : "Publications & Scientific Output"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? "Catálogo estruturado e pesquisável com resumo, DOI, links diretos e citação BibTeX copiável em um clique — sem dependência de iframes externos."
+          : "Structured, searchable catalog with abstracts, DOIs, direct links, and one-click copyable BibTeX — built natively without external iframes."}
+      </p>
+      <div class="profile-links">
+        <a href={PROFILE.links.orcid} target="_blank" rel="noopener noreferrer" class="tag-pill tag-pill--accent">ORCID ↗</a>
+        <a href={PROFILE.links.scholar} target="_blank" rel="noopener noreferrer" class="tag-pill">Google Scholar ↗</a>
+        <a href={PROFILE.links.lattes} target="_blank" rel="noopener noreferrer" class="tag-pill">Currículo Lattes ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container">
+      <PublicationList lang={lang} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 40px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0 0 20px; }
+  .profile-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .page-sec { padding: 40px 0 24px; }
+</style>

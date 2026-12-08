@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PublicationList from "../components/PublicationList.astro";
+import { PROFILE, PUBLICATIONS, RESEARCH_LINES } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Pesquisa Científica" : "Scientific Research"}
+  description={
+    lang === "pt"
+      ? "Linhas de pesquisa em Inteligência Artificial, LLMs clínicos, Processamento de Linguagem Natural e tecnologia assistiva no CIn/UFPE."
+      : "Research lines in Artificial Intelligence, clinical LLMs, Natural Language Processing, and assistive technology at CIn/UFPE."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/research" : "/research"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">01 / {lang === "pt" ? "Pesquisa Científica" : "Scientific Research"}</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Inteligência Artificial, PLN e Saúde Clínica" : "Artificial Intelligence, NLP & Clinical Healthcare"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? "Pesquisa conduzida no Centro de Informática (CIn) da Universidade Federal de Pernambuco (UFPE), com foco em modelos de linguagem, extração de informação em português e tecnologia assistiva."
+          : "Research conducted at the Center of Informatics (CIn), Federal University of Pernambuco (UFPE), focused on language models, Portuguese clinical information extraction, and assistive technology."}
+      </p>
+      <div class="profile-links">
+        <a href={PROFILE.links.orcid} target="_blank" rel="noopener noreferrer" class="tag-pill tag-pill--accent">ORCID {PROFILE.links.orcidId} ↗</a>
+        <a href={PROFILE.links.scholar} target="_blank" rel="noopener noreferrer" class="tag-pill">Google Scholar ↗</a>
+        <a href={PROFILE.links.lattes} target="_blank" rel="noopener noreferrer" class="tag-pill">Currículo Lattes ↗</a>
+        <a href={PROFILE.links.researchgate} target="_blank" rel="noopener noreferrer" class="tag-pill">ResearchGate ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec section-rule">
+    <div class="site-container">
+      <h2 class="sec-h2 font-serif-editorial">{lang === "pt" ? "Linhas de Pesquisa" : "Research Lines"}</h2>
+      <div class="lines-grid">
+        {RESEARCH_LINES.map((line) => (
+          <article class="line-card">
+            <div class="line-top">
+              <span class="line-period">{line.period}</span>
+              <span class:list={["tag-pill", line.status === "in-progress" ? "tag-pill--amber" : "tag-pill--accent"]}>
+                {line.status === "in-progress"
+                  ? lang === "pt" ? "Em andamento" : "In Progress"
+                  : lang === "pt" ? "Publicado" : "Published"}
+              </span>
+            </div>
+            <h3 class="line-title">{line[lang].title}</h3>
+            <p class="line-venue">{line[lang].venue}</p>
+            <p class="line-advisors">{line[lang].advisors}</p>
+            <p class="line-summary">{line[lang].summary}</p>
+            <div class="line-tags">
+              {line.tags.map((tag) => <span class="tag-pill">{tag}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container">
+      <div class="sec-bar">
+        <h2 class="sec-h2 font-serif-editorial">{lang === "pt" ? "Produção Científica" : "Scientific Output"}</h2>
+        <a href={lang === "pt" ? "/publications" : "/en/publications"} class="sec-all">
+          {lang === "pt" ? "Abrir catálogo completo com filtros →" : "Open full searchable catalog →"}
+        </a>
+      </div>
+      <PublicationList lang={lang} items={PUBLICATIONS.slice(0, 4)} compact />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 56px 0 44px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0 0 22px; }
+  .profile-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .page-sec { padding: 48px 0; }
+  .sec-h2 { font-size: var(--text-2xl); margin: 0 0 24px; }
+  .sec-bar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+  .sec-all { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  .lines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .line-card { border: 1px solid var(--border); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .line-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .line-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+  .line-title { font-family: var(--font-serif); font-size: 24px; font-weight: 400; line-height: 1.18; margin: 4px 0 0; }
+  .line-venue { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); margin: 0; }
+  .line-advisors { font-size: 13px; color: var(--text-muted); margin: 0; }
+  .line-summary { font-size: 14px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.55; flex: 1; }
+  .line-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  @media (max-width: 960px) { .lines-grid { grid-template-columns: 1fr; } }
+</style>

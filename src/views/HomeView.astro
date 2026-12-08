@@ -1,0 +1,844 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { UI, type Lang } from "../data/i18n";
+import {
+  FOCUS_AREAS,
+  NOW_ITEMS,
+  PROFILE,
+  PUBLICATIONS,
+  RESEARCH_LINES,
+  VENTURES,
+} from "../data/profile";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = UI[lang];
+const p = lang === "pt" ? "" : "/en";
+
+const allCases = (await getCollection("engineering")).sort((a, b) => a.data.order - b.data.order);
+const featuredCases = allCases.filter((c) => c.data.featured);
+const flagship = allCases.find((c) => c.id === "octor-sereia") ?? featuredCases[0];
+const deepnlpf = allCases.find((c) => c.id === "deepnlpf");
+const labItems = (await getCollection("lab")).sort((a, b) => a.data.order - b.data.order);
+const gardenItems = await getCollection("garden");
+const techGardenCount = gardenItems.filter((g) => g.data.section === "technical").length;
+const recentPubs = PUBLICATIONS.slice(0, 4);
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: PROFILE.name,
+    url: PROFILE.siteUrl,
+  },
+};
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Francisco Rodrigues — Pesquisador em IA, Engenheiro e Empreendedor" : "Francisco Rodrigues — AI Researcher, Engineer & Entrepreneur"}
+  description={t.siteDescription}
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/" : "/"}
+  ogType="profile"
+  jsonLd={profilePageSchema}
+>
+  <!-- HERO — Editorial Monograph -->
+  <section class="hero-section section-rule">
+    <div class="site-container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow-rule">{t.heroKicker}</p>
+        <h1 class="hero-title font-serif-editorial">
+          {t.heroTitleLine1}<br />
+          <em>{t.heroTitleAccent}</em>
+        </h1>
+        <p class="hero-lead">{t.heroLead}</p>
+
+        <div class="hero-actions">
+          <a href={`${p}/research`} class="btn-primary">{t.ctaResearch}</a>
+          <a href={`${p}/engineering`} class="btn-secondary">{t.ctaEngineering}</a>
+          <a href={`${p}/cv`} class="btn-secondary">{t.ctaCv}</a>
+        </div>
+
+        <dl class="meta-strip">
+          <div>
+            <dt>{t.metaResearch}</dt>
+            <dd>{t.metaResearchVal}</dd>
+          </div>
+          <div>
+            <dt>{t.metaVenture}</dt>
+            <dd>{t.metaVentureVal}</dd>
+          </div>
+          <div>
+            <dt>{t.metaFocus}</dt>
+            <dd>{t.metaFocusVal}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <aside class="portrait-col">
+        <figure class="portrait-figure">
+          <div class="portrait-frame">
+            <img
+              src={PROFILE.portrait}
+              alt={lang === "pt" ? "Retrato de Francisco Rodrigues" : "Portrait of Francisco Rodrigues"}
+              width="612"
+              height="612"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="portrait-caption">
+            <span class="live-dot" aria-hidden="true"></span>
+            <strong>{t.nowPrefix}</strong> {t.nowCaption}
+            <span class="portrait-loc">{PROFILE.location[lang]}</span>
+          </figcaption>
+        </figure>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 01 / FOCUS AREAS — Swiss Index Grid -->
+  <section class="home-section section-rule">
+    <div class="site-container">
+      <div class="sec-head">
+        <p class="sec-num">{t.sec01Num}</p>
+        <div>
+          <h2 class="sec-title font-serif-editorial">{t.sec01Title}</h2>
+          <p class="sec-sub">{t.sec01Sub}</p>
+        </div>
+      </div>
+
+      <div class="areas-grid">
+        {FOCUS_AREAS.map((area) => (
+          <div class="area-cell">
+            <span class="area-idx">{area.idx}</span>
+            <h3 class="area-name">{area[lang].name}</h3>
+            <p class="area-desc">{area[lang].desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / PRECISION SYSTEMS BENTO — Flagship Architecture + PhD + Open Source + Lab + Garden -->
+  <section class="home-section section-rule tech-grid-surface">
+    <div class="site-container">
+      <div class="sec-head">
+        <p class="sec-num">{t.sec02Num}</p>
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-title font-serif-editorial">{t.sec02Title}</h2>
+            <p class="sec-sub">{t.sec02Sub}</p>
+          </div>
+          <a href={`${p}/engineering`} class="sec-link">{t.viewAll}</a>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        {flagship && (
+          <a href={`/engineering/${flagship.id}`} class="bento-card span-7">
+            <div>
+              <div class="bento-meta">
+                <span>{lang === "pt" ? "Sistema em Produção" : "Flagship Production System"}</span>
+                <span class="tag-pill tag-pill--accent">{flagship.data.period}</span>
+              </div>
+              <h3 class="bento-title">{flagship.data.title}</h3>
+              <p class="bento-desc">{flagship.data.subtitle}</p>
+              {flagship.data.archNodes && (
+                <div class="arch-flow">
+                  {flagship.data.archNodes.map((n) => (
+                    <div class="arch-node">
+                      <strong>{n.title}</strong>
+                      <span>{n.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div class="bento-foot">
+              <span>Rust · Python · vLLM · Whisper · NLI</span>
+              <span class="bento-go">{t.readCase}</span>
+            </div>
+          </a>
+        )}
+
+        <a href={`${p}/research`} class="bento-card span-5">
+          <div>
+            <div class="bento-meta">
+              <span>{lang === "pt" ? "Doutorado · CIn / UFPE" : "PhD Research · CIn / UFPE"}</span>
+              <span class="tag-pill tag-pill--amber">{lang === "pt" ? "Em andamento" : "In Progress"}</span>
+            </div>
+            <h3 class="bento-title">{RESEARCH_LINES[0][lang].title}</h3>
+            <p class="bento-desc">{RESEARCH_LINES[0][lang].summary}</p>
+            <div class="chip-row">
+              {RESEARCH_LINES[0].tags.map((tag) => <span class="tag-pill">{tag}</span>)}
+            </div>
+          </div>
+          <div class="bento-foot">
+            <span>CAPES · CIn/UFPE</span>
+            <span class="bento-go">{lang === "pt" ? "Ver pesquisa →" : "Explore research →"}</span>
+          </div>
+        </a>
+
+        {deepnlpf && (
+          <a href={`/engineering/${deepnlpf.id}`} class="bento-card span-4">
+            <div>
+              <div class="bento-meta">
+                <span>Open Source · LREC 2020</span>
+                <span class="tag-pill tag-pill--accent">{lang === "pt" ? "Publicado" : "Published"}</span>
+              </div>
+              <h3 class="bento-title">DeepNLPF</h3>
+              <p class="bento-desc">{deepnlpf.data.subtitle}</p>
+            </div>
+            <div class="bento-foot">
+              <span>Python · ACL Anthology</span>
+              <span class="bento-go">{t.readCase}</span>
+            </div>
+          </a>
+        )}
+
+        <a href={`${p}/lab`} class="bento-card span-4">
+          <div>
+            <div class="bento-meta">
+              <span>{lang === "pt" ? "Laboratório Pessoal" : "Personal Laboratory"}</span>
+              <span class="tag-pill">{labItems.length} {lang === "pt" ? "frentes" : "tracks"}</span>
+            </div>
+            <h3 class="bento-title">{lang === "pt" ? "Lab & Hardware" : "Lab & Experiments"}</h3>
+            <p class="bento-desc">
+              {lang === "pt"
+                ? "Experimentos em SLMs clínicos, robótica assistiva, neurofeedback (BioTrace), IoT/Arduino, impressão 3D e jogos 2D."
+                : "Experiments across clinical SLMs, assistive robotics, neurofeedback (BioTrace), IoT/Arduino, 3D printing, and 2D games."}
+            </p>
+          </div>
+          <div class="bento-foot">
+            <span>AI · Robotics · IoT · BCI</span>
+            <span class="bento-go">{lang === "pt" ? "Entrar no Lab →" : "Enter Lab →"}</span>
+          </div>
+        </a>
+
+        <a href={`${p}/knowledge`} class="bento-card span-4">
+          <div>
+            <div class="bento-meta">
+              <span>Digital Garden &amp; Teaching</span>
+              <span class="tag-pill">{techGardenCount}+ {lang === "pt" ? "notas" : "notes"}</span>
+            </div>
+            <h3 class="bento-title">{lang === "pt" ? "Conhecimento & Aulas" : "Knowledge & Courses"}</h3>
+            <p class="bento-desc">
+              {lang === "pt"
+                ? "Biblioteca digital com backlinks, KaTeX e busca instantânea, além de disciplinas universitárias (UniFAP) e extensão (NExTI)."
+                : "Structured digital garden with backlinks, KaTeX, and instant search, plus university courses (UniFAP) and NExTI extension."}
+            </p>
+          </div>
+          <div class="bento-foot">
+            <span>Pagefind · MDX · Slides</span>
+            <span class="bento-go">{lang === "pt" ? "Explorar →" : "Browse →"}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / SELECTED PUBLICATIONS -->
+  <section class="home-section section-rule">
+    <div class="site-container">
+      <div class="sec-head">
+        <p class="sec-num">{t.sec03Num}</p>
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-title font-serif-editorial">{t.sec03Title}</h2>
+            <p class="sec-sub">{t.sec03Sub}</p>
+          </div>
+          <a href={`${p}/publications`} class="sec-link">{t.allPublications}</a>
+        </div>
+      </div>
+
+      <div class="pub-preview-list">
+        {recentPubs.map((pub) => (
+          <div class="pub-preview-row">
+            <div class="pub-preview-venue">{pub.venueShort}</div>
+            <div>
+              <h3 class="pub-preview-title">
+                {pub.url ? (
+                  <a href={pub.url} target={pub.url.startsWith("http") ? "_blank" : undefined} rel={pub.url.startsWith("http") ? "noopener noreferrer" : undefined}>
+                    {pub.title}
+                  </a>
+                ) : (
+                  pub.title
+                )}
+              </h3>
+              <p class="pub-preview-authors">{pub.authors.join(", ")}</p>
+            </div>
+            <div class="pub-preview-right">
+              <a href={`${p}/publications`} class="tag-pill">BibTeX</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / VENTURES & STARTUPS -->
+  <section class="home-section section-rule">
+    <div class="site-container">
+      <div class="sec-head">
+        <p class="sec-num">{t.sec04Num}</p>
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-title font-serif-editorial">{t.sec04Title}</h2>
+            <p class="sec-sub">{t.sec04Sub}</p>
+          </div>
+          <a href={`${p}/ventures`} class="sec-link">{t.viewAll}</a>
+        </div>
+      </div>
+
+      <div class="ventures-strip">
+        {VENTURES.map((v) => (
+          <div class="venture-item">
+            <div class="venture-top">
+              <span class="venture-period">{v.period}</span>
+              <span class:list={["tag-pill", v.status === "active" ? "tag-pill--accent" : v.status === "advisory" ? "tag-pill--blue" : ""]}>
+                {v.domain[lang]}
+              </span>
+            </div>
+            <h3 class="venture-name">{v.name}</h3>
+            <p class="venture-role">{v.role[lang]}</p>
+            <p class="venture-summary">{v.summary[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 / NOW & RECENT ACTIVITY -->
+  <section class="home-section">
+    <div class="site-container">
+      <div class="sec-head">
+        <p class="sec-num">{t.sec05Num}</p>
+        <div class="sec-head-row">
+          <div>
+            <h2 class="sec-title font-serif-editorial">{t.sec05Title}</h2>
+            <p class="sec-sub">{t.sec05Sub}</p>
+          </div>
+          <a href={`${p}/now`} class="sec-link">Now · {NOW_ITEMS.updated[lang]} →</a>
+        </div>
+      </div>
+
+      <div class="now-grid">
+        {NOW_ITEMS.items.map((item) => (
+          <div class="now-card">
+            <p class="now-area">{item.area[lang]}</p>
+            <p class="now-text">{item.text[lang]}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    padding: clamp(44px, 6vw, 84px) 0 clamp(44px, 5vw, 68px);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 0.85fr;
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .eyebrow-rule {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 0 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow-rule::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-size: var(--text-hero);
+    line-height: 1.01;
+    letter-spacing: -0.025em;
+    margin: 0 0 22px;
+    color: var(--text);
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    font-size: clamp(16.5px, 1.5vw, 18.5px);
+    line-height: 1.66;
+    color: var(--text-muted);
+    max-width: 60ch;
+    margin: 0 0 30px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 38px;
+  }
+
+  .meta-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  .meta-strip dt {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .meta-strip dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .portrait-col {
+    border-left: 1px solid var(--border);
+    padding-left: clamp(20px, 3vw, 40px);
+  }
+
+  .portrait-figure {
+    margin: 0;
+  }
+
+  .portrait-frame {
+    aspect-ratio: 4 / 4.35;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+  }
+
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .portrait-caption {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .portrait-loc {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-secondary);
+  }
+
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+
+  /* Sections */
+  .home-section {
+    padding: clamp(48px, 5.5vw, 72px) 0;
+  }
+
+  .sec-head {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
+    margin-bottom: 34px;
+    align-items: baseline;
+  }
+
+  .sec-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .sec-num {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .sec-title {
+    font-size: var(--text-2xl);
+    line-height: 1.12;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .sec-sub {
+    margin: 8px 0 0;
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 56ch;
+  }
+
+  .sec-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .sec-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* 01 / Swiss Focus Grid */
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--border);
+    border-left: 1px solid var(--border);
+  }
+
+  .area-cell {
+    padding: 22px 20px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    transition: background-color var(--duration-fast);
+  }
+  .area-cell:hover {
+    background: var(--surface);
+  }
+
+  .area-idx {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .area-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+
+  .area-desc {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  /* 02 / Precision Systems Bento */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+  }
+
+  .bento-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: border-color var(--duration-fast), transform var(--duration-fast);
+  }
+
+  .bento-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+
+  .bento-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+
+  .bento-title {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1.15;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+
+  .bento-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  .arch-flow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .arch-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 10px;
+    font-family: var(--font-mono);
+  }
+
+  .arch-node strong {
+    display: block;
+    font-size: 11.5px;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+
+  .arch-node span {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    line-height: 1.35;
+    display: block;
+  }
+
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 14px;
+  }
+
+  .bento-foot {
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .bento-go {
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* 03 / Publications preview */
+  .pub-preview-list {
+    border-top: 1px solid var(--border);
+  }
+
+  .pub-preview-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 90px;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+
+  .pub-preview-venue {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--status-amber);
+  }
+
+  .pub-preview-title {
+    font-size: 16.5px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    line-height: 1.35;
+    color: var(--text);
+  }
+
+  .pub-preview-title a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .pub-preview-authors {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .pub-preview-right {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* 04 / Ventures */
+  .ventures-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .venture-item {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .venture-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .venture-period {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .venture-name {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 400;
+    margin: 0;
+    color: var(--text);
+  }
+
+  .venture-role {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  .venture-summary {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    margin: 4px 0 0;
+    line-height: 1.52;
+  }
+
+  /* 05 / Now */
+  .now-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .now-card {
+    border-top: 2px solid var(--accent);
+    background: var(--surface);
+    padding: 20px;
+  }
+
+  .now-area {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin: 0 0 8px;
+  }
+
+  .now-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.58;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .portrait-col {
+      border-left: none;
+      padding-left: 0;
+      max-width: 340px;
+    }
+    .sec-head {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+    .areas-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .span-7,
+    .span-5,
+    .span-4 {
+      grid-column: span 12;
+    }
+    .ventures-strip,
+    .now-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .meta-strip,
+    .areas-grid,
+    .arch-flow,
+    .ventures-strip,
+    .now-grid,
+    .pub-preview-row {
+      grid-template-columns: 1fr;
+    }
+    .pub-preview-right {
+      justify-content: flex-start;
+    }
+  }
+</style>

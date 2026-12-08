@@ -1,0 +1,123 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { EDUCATION, PROFILE, PUBLICATIONS, VENTURES } from "../../data/profile";
+
+const courses = (await getCollection("teaching")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Currículo Docente — Professor de TI"
+  description="Currículo acadêmico e docente de Francisco de Assis de Souza Rodrigues para atuação como Professor Universitário de TI — visualização online e PDF."
+  lang="pt"
+>
+  <div class="site-container disc-layout">
+    <aside class="disc-sidebar" data-pagefind-ignore>
+      <p class="side-head">Disciplinas &amp; Extensão</p>
+      <ul class="side-list">
+        <li><a href="/disciplinas">Índice</a></li>
+        <li><a href="/disciplinas/cv-docente" class="active">CV Docente (PDF)</a></li>
+        {courses.map((c) => (
+          <li><a href={`/disciplinas/${c.id}`}>{c.data.shortTitle || c.data.title}</a></li>
+        ))}
+      </ul>
+    </aside>
+
+    <article class="cv-doc-main">
+      <p class="eyebrow">Currículo Docente · Professor Universitário de TI</p>
+      <h1 class="h1 font-serif-editorial">{PROFILE.name}</h1>
+      <p class="sub">Mestre e Doutorando em Ciência da Computação (CIn/UFPE) · MBA em Docência</p>
+      <p class="contacts">
+        Juazeiro do Norte – CE · <a href={PROFILE.whatsappUrl}>{PROFILE.phoneDisplay}</a> · <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a> · <a href={PROFILE.links.lattes} target="_blank" rel="noopener noreferrer">Lattes</a> · <a href={PROFILE.links.orcid} target="_blank" rel="noopener noreferrer">ORCID</a> · <a href={PROFILE.links.scholar} target="_blank" rel="noopener noreferrer">Google Scholar</a>
+      </p>
+
+      <div class="pdf-bar" data-pagefind-ignore>
+        <a href={PROFILE.cvs.docentePt} download="Francisco-Rodrigues-CV-Professor-TI.pdf" class="btn-primary">
+          Baixar CV Docente (PDF)
+        </a>
+        <a href={PROFILE.cvs.docentePt} target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          Abrir PDF no navegador ↗
+        </a>
+      </div>
+
+      <div class="editorial-prose">
+        <blockquote>
+          <p>
+            <strong>Perfil:</strong> Doutorando e Mestre em Ciência da Computação pela UFPE, com <strong>MBA em Docência no Ensino Superior</strong> e graduação em Análise e Desenvolvimento de Sistemas. Atuação como professor universitário nos cursos de <strong>ADS e Sistemas de Informação</strong> (UniFAP) e no ensino superior EAD (UFCA/UAB), além da coordenação de extensão no <strong>NExTI</strong>. Experiência com <strong>metodologias ativas e projetos integradores</strong>, pesquisa científica e desenvolvimento de software — <strong>Web (frontend e backend)</strong>, <strong>Mobile (Android)</strong>, fundamentos de <strong>Jogos</strong>, arquitetura de sistemas e Inteligência Artificial.
+          </p>
+        </blockquote>
+
+        <h2>Formação Acadêmica e Pedagógica</h2>
+        {EDUCATION.map((ed) => (
+          <p>
+            <strong>{ed.degree.pt}</strong> — {ed.institution} (<code>{ed.period}</code>)<br />
+            {ed.details.pt}
+          </p>
+        ))}
+
+        <h2>Experiência Docente, Projetos Integradores e Extensão</h2>
+        <h3>Professor Universitário (ADS e SI) &amp; Coordenador do NExTI — UniFAP</h3>
+        <ul>
+          <li><strong>Disciplinas de Web, Mobile e Engenharia:</strong> <a href="/disciplinas/mobile">Desenvolvimento para Dispositivos Móveis</a> (Android com Kotlin), <a href="/disciplinas/pi-web">Projeto Integrador — Projeto e Desenvolvimento Web</a>, <a href="/disciplinas/engenharia-software">Engenharia de Software</a> e <a href="/disciplinas/topicos-especiais">Tópicos Especiais em SI</a>.</li>
+          <li><strong>Outras disciplinas ministradas:</strong> <a href="/disciplinas/pi-governanca">Governança de TIC</a>, <a href="/disciplinas/oac">Organização e Arquitetura de Computadores</a>, <a href="/disciplinas/ciencia-dados">Ciência de Dados (EAD)</a>, <a href="/disciplinas/biohacking">Biohacking, Deep Web &amp; Criptografia</a> e <a href="/disciplinas/estagio">Estágio Supervisionado</a>.</li>
+          <li><strong>Extensão e Metodologias Ativas (<a href="/disciplinas/nexti">NExTI</a>):</strong> Coordenação do Núcleo de Extensão em TI, orientando alunos em softwares reais para empresas da região (Aprendizagem Baseada em Projetos) e oficinas práticas (Scrum, Docker, testes e segurança).</li>
+          <li><strong>Atividades Acadêmicas:</strong> Participação em bancas de TCC, orientação de estágio e projetos integradores e organização de eventos acadêmicos.</li>
+        </ul>
+
+        <h3>Professor Universitário (EAD) — UFCA / UAB (2024)</h3>
+        <p>Aulas teóricas e práticas da disciplina <em>Design Audiovisual</em> no Curso Superior de Tecnologia em Produção Multimídia.</p>
+
+        <h3>Professor de Robótica Educacional — Colégio Nossa Senhora de Fátima (2019 – 2022)</h3>
+        <p>Aulas de robótica para Ensino Fundamental e Ensino Médio em Barbalha – CE, com preparação de equipes para OBR, OBSat, TJR e TBR.</p>
+
+        <h3>Professor de Informática, Programação e Robótica — Colégio Objetivo (2016 – 2017 · 2019 – 2021)</h3>
+        <p>Lógica de programação, informática e robótica (Infantil ao Médio) em Juazeiro do Norte – CE, orientação de projetos e olimpíadas OBI, OCI e Robots.</p>
+
+        <h3>Monitor de Introdução a Algoritmos — UniLeão (2013 – 2014)</h3>
+        <p>Apoio em sala de aula, revisão de conteúdo e resolução de exercícios em Java e C/C++.</p>
+
+        <h2>Experiência Profissional em Tecnologia e Startups</h2>
+        {VENTURES.map((v) => (
+          <>
+            <h3>{v.role.pt} — {v.name} ({v.period})</h3>
+            <p>{v.summary.pt}<br /><strong>Tecnologias:</strong> {v.stack.join(", ")}.</p>
+          </>
+        ))}
+
+        <h3>Desenvolvedor Backend Python — NoVerde / Dotz (Jan/2023 – Mai/2023)</h3>
+        <p>Sistema de pagamento de empréstimos: APIs, testes automatizados e migração Ruby → Python.<br /><strong>Tecnologias:</strong> Python, PostgreSQL, AWS (Lambda, SQS, S3), Airflow, ELK.</p>
+
+        <h3>Pesquisador e Desenvolvedor em IA — NeuralMind / Bolsa FACEPE (Mai/2022 – Nov/2022)</h3>
+        <p>Pesquisa e desenvolvimento no motor de busca neural <em>NeuralSearchX</em>.<br /><strong>Tecnologias:</strong> Python, FastAPI, Transformers, Docker, AWS S3 e Azure.</p>
+
+        <h3>Desenvolvedor de Software — Cronos Cariri (2019 – 2020)</h3>
+        <p>Coletor de chips eletrônicos RFID Impinj para cronometragem de corridas esportivas.<br /><strong>Tecnologias:</strong> Java, Python, Angular, Node.js, MongoDB e WebSockets.</p>
+
+        <h2>Publicações, Material Didático e Prêmios</h2>
+        <ul>
+          {PUBLICATIONS.map((pub) => (
+            <li>
+              <strong>[{pub.venueShort}]</strong> {pub.authors.join(", ")}. <em>{pub.title}</em>. {pub.venue}.
+            </li>
+          ))}
+        </ul>
+      </div>
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  .disc-layout { display: grid; grid-template-columns: 240px 1fr; gap: 44px; padding: 40px 0 64px; align-items: start; }
+  .disc-sidebar { position: sticky; top: calc(var(--header-height) + 24px); border: 1px solid var(--border); background: var(--surface); padding: 16px; }
+  .side-head { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 12px; }
+  .side-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; }
+  .side-list a { color: var(--text-secondary); display: block; padding: 4px 6px; border-radius: var(--radius-xs); }
+  .side-list a:hover, .side-list a.active { color: var(--accent); background: var(--accent-soft); font-weight: 500; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 10px; }
+  .h1 { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 8px; }
+  .sub { font-size: 16px; color: var(--accent); font-weight: 500; margin: 0 0 8px; }
+  .contacts { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin: 0 0 22px; }
+  .contacts a:hover { color: var(--accent); text-decoration: underline; }
+  .pdf-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  @media (max-width: 860px) { .disc-layout { grid-template-columns: 1fr; } .disc-sidebar { position: static; } }
+</style>

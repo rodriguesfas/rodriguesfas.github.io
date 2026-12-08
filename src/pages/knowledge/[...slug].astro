@@ -1,0 +1,127 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const allDocs = await getCollection("garden");
+  return allDocs.map((entry) => {
+    const slugLower = entry.id.toLowerCase();
+    const backlinks = allDocs.filter(
+      (other) =>
+        other.id !== entry.id &&
+        (other.body?.toLowerCase().includes(slugLower) ||
+          other.body?.toLowerCase().includes(entry.data.title.toLowerCase()))
+    ).slice(0, 8);
+
+    const related = allDocs
+      .filter((other) => other.id !== entry.id && other.data.category === entry.data.category)
+      .slice(0, 6);
+
+    return {
+      params: { slug: entry.id },
+      props: { entry, backlinks, related },
+    };
+  });
+}
+
+const { entry, backlinks, related } = Astro.props;
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+
+const maturityMeta = {
+  seed: { label: "Semente", cls: "" },
+  growing: { label: "Em evolução", cls: "tag-pill--blue" },
+  evergreen: { label: "Consolidada", cls: "tag-pill--accent" },
+}[entry.data.maturity];
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={`${entry.data.title} — ${entry.data.category} · Digital Garden de Francisco Rodrigues.`}
+  lang="pt"
+  ogType="article"
+  readingProgress
+>
+  <div class="site-container garden-layout">
+    <article class="garden-main">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="/">Início</a><span>/</span>
+        <a href="/knowledge">Digital Garden</a><span>/</span>
+        <span>{entry.data.category}</span>
+      </nav>
+
+      <div class="meta-bar">
+        <span class="tag-pill">{entry.data.category}</span>
+        <span class:list={["tag-pill", maturityMeta.cls]}>● {maturityMeta.label}</span>
+        {entry.data.tags.slice(0, 3).map((t) => <span class="tag-pill">#{t}</span>)}
+      </div>
+
+      <h1 class="garden-h1 font-serif-editorial">{entry.data.title}</h1>
+
+      <div class="editorial-prose">
+        <Content />
+      </div>
+
+      {backlinks.length > 0 && (
+        <section class="backlinks-box" data-pagefind-ignore>
+          <h2 class="sub-heading">Backlinks ({backlinks.length})</h2>
+          <div class="link-pills">
+            {backlinks.map((b) => (
+              <a href={`/knowledge/${b.id}`} class="backlink-item">
+                <span>{b.data.title}</span>
+                <span class="tag-pill">{b.data.category}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </article>
+
+    <aside class="garden-rail" data-pagefind-ignore>
+      {toc.length > 0 && (
+        <div class="rail-box">
+          <h2 class="rail-title">Sumário</h2>
+          <ul class="toc-list">
+            {toc.map((h) => (
+              <li class:list={{ "toc-sub": h.depth === 3 }}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {related.length > 0 && (
+        <div class="rail-box">
+          <h2 class="rail-title">Notas relacionadas</h2>
+          <ul class="toc-list">
+            {related.map((r) => (
+              <li><a href={`/knowledge/${r.id}`}>{r.data.title}</a></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .garden-layout { display: grid; grid-template-columns: 1fr 250px; gap: 48px; padding: 40px 0 64px; align-items: start; }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .breadcrumbs a:hover { color: var(--accent); }
+  .meta-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .garden-h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.08; margin: 0 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+  .garden-rail { position: sticky; top: calc(var(--header-height) + 24px); display: flex; flex-direction: column; gap: 18px; }
+  .rail-box { border: 1px solid var(--border); background: var(--surface); padding: 15px; }
+  .rail-title { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin: 0 0 10px; }
+  .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .toc-list a { color: var(--text-secondary); }
+  .toc-list a:hover { color: var(--accent); }
+  .toc-sub { padding-left: 12px; font-size: 12.5px; }
+  .backlinks-box { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
+  .sub-heading { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0 0 12px; }
+  .link-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .backlink-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); background: var(--surface); font-size: 13.5px; }
+  .backlink-item:hover { border-color: var(--accent); }
+  @media (max-width: 960px) { .garden-layout, .link-pills { grid-template-columns: 1fr; } .garden-rail { position: static; } }
+</style>

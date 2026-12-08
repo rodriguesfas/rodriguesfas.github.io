@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { TIMELINE } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const catLabels = {
+  research: { pt: "Pesquisa", en: "Research", cls: "tag-pill--accent" },
+  academic: { pt: "Formação", en: "Education", cls: "tag-pill--blue" },
+  venture: { pt: "Startup", en: "Venture", cls: "tag-pill--amber" },
+  engineering: { pt: "Engenharia", en: "Engineering", cls: "" },
+  teaching: { pt: "Docência", en: "Teaching", cls: "tag-pill--accent" },
+} as const;
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Timeline Profissional e Acadêmica" : "Professional & Academic Timeline"}
+  description={
+    lang === "pt"
+      ? "Linha do tempo verificada da formação acadêmica, pesquisa, docência, engenharia de software e startups fundadas por Francisco Rodrigues."
+      : "Verified timeline of education, scientific research, university teaching, software engineering, and ventures founded by Francisco Rodrigues."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/timeline" : "/timeline"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">Timeline · 2011 – 2026</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Trajetória profissional e científica" : "Professional & scientific trajectory"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? "Registro cronológico de formação, pesquisa no CIn/UFPE, docência universitária, engenharia de software e empreendedorismo."
+          : "Chronological record of education, CIn/UFPE research, university lecturing, software engineering, and venture building."}
+      </p>
+      <div class="tl-filters" data-tl-filters>
+        <button type="button" class="f-btn f-btn--active" data-cat="all">{lang === "pt" ? "Todos" : "All"} ({TIMELINE.length})</button>
+        {Object.entries(catLabels).map(([k, v]) => (
+          <button type="button" class="f-btn" data-cat={k}>{v[lang]}</button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container tl-list">
+      {TIMELINE.map((item) => {
+        const meta = catLabels[item.category];
+        return (
+          <article class="tl-row" data-tl-item data-cat={item.category}>
+            <div class="tl-period">{item.period}</div>
+            <div class="tl-body">
+              <div class="tl-top">
+                <span class:list={["tag-pill", meta.cls]}>{meta[lang]}</span>
+                <span class="tl-org">{item.org}</span>
+              </div>
+              <h2 class="tl-title">{item.title[lang]}</h2>
+              <p class="tl-summary">{item.summary[lang]}</p>
+              {item.link && (
+                <a href={item.link} class="tl-link">{lang === "pt" ? "Ver detalhes →" : "View details →"}</a>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll("[data-tl-filters] [data-cat]");
+    const items = document.querySelectorAll("[data-tl-item]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.cat || "all";
+        btns.forEach((b) => b.classList.toggle("f-btn--active", b === btn));
+        items.forEach((it) => {
+          it.style.display = cat === "all" || it.dataset.cat === cat ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .page-hero { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0 0 22px; }
+  .tl-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-btn { font-family: var(--font-mono); font-size: 11.5px; padding: 5px 11px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); cursor: pointer; border-radius: var(--radius-xs); }
+  .f-btn--active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .page-sec { padding: 24px 0 56px; }
+  .tl-list { border-top: 1px solid var(--border); }
+  .tl-row { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .tl-period { font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); padding-top: 3px; }
+  .tl-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+  .tl-org { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .tl-title { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+  .tl-summary { font-size: 14.5px; color: var(--text-muted); margin: 0 0 8px; max-width: 66ch; }
+  .tl-link { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+  @media (max-width: 700px) { .tl-row { grid-template-columns: 1fr; gap: 8px; } }
+</style>
