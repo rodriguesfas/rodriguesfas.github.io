@@ -769,6 +769,18 @@ export const TIMELINE: TimelineItem[] = [
     link: "/engineering/octor-sereia",
   },
   {
+    period: "2023 – Atual",
+    yearSort: 2023,
+    category: "venture",
+    title: { pt: "Fundador e Engenheiro — PrimeFlight", en: "Founder & Engineer — PrimeFlight" },
+    org: "PrimeFlight",
+    summary: {
+      pt: "Software para aviação com dados aeronáuticos oficiais: wrappers Python abertos para RAB, AISWEB (DECEA), REDEMET, JetPhotos e CIV, além de apps de piloto e proprietário e módulos de telemetria.",
+      en: "Aviation software built on official aeronautical data: open-source Python wrappers for RAB, AISWEB (DECEA), REDEMET, JetPhotos, and CIV, plus pilot and owner apps and telemetry modules.",
+    },
+    link: "https://github.com/primeflight",
+  },
+  {
     period: "Jan – Mai 2023",
     yearSort: 2023,
     category: "engineering",
@@ -915,6 +927,17 @@ export const TIMELINE: TimelineItem[] = [
       en: "Capstone: DAVI assistive device, IT support internship (Alencar Representações, 2014), and ACM ICPC contests (2013–2014).",
     },
     link: "/engineering/davi",
+  },
+  {
+    period: "2010 – 2011",
+    yearSort: 2010,
+    category: "academic",
+    title: { pt: "Formação em Aviação Civil — ORBITAL / INFRAERO", en: "Civil Aviation Training — ORBITAL / INFRAERO" },
+    org: "ORBITAL / INFRAERO — Aeroporto de Juazeiro do Norte (SBJU)",
+    summary: {
+      pt: "Segurança da Aviação Civil (59h), Corpo de Voluntários de Emergência (16h), Atendimento à Pessoa com Deficiência (20h), SGSO (4h) e Operador de Raio X (28h).",
+      en: "Civil Aviation Security (59h), Emergency Volunteer Corps (16h), Disability Support (20h), SMS awareness training (4h), and X-Ray Operator (28h).",
+    },
   },
 ];
 
