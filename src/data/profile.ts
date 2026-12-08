@@ -10,7 +10,7 @@ export interface Publication {
   authors: string[];
   venue: string;
   venueShort: string;
-  type: "conference" | "preprint" | "workshop" | "book" | "thesis";
+  type: "conference" | "preprint" | "workshop" | "book" | "thesis" | "technical";
   areas: string[];
   status: "published" | "preprint" | "in-progress";
   doi?: string;
@@ -68,7 +68,8 @@ export const PROFILE = {
     orcid: "https://orcid.org/0000-0003-4258-369X",
     orcidId: "0000-0003-4258-369X",
     scholar: "https://scholar.google.com.br/citations?hl=pt-BR&user=pAVFIWwAAAAJ",
-    lattes: "http://buscatextual.cnpq.br/buscatextual/visualizacv.do?metodo=apresentar&id=K8165664Z5",
+    lattes: "http://lattes.cnpq.br/0017254712870479",
+    lattesId: "0017254712870479",
     researchgate: "https://www.researchgate.net/profile/Francisco_Rodrigues18",
     bvFapesp: "https://bv.fapesp.br/pt/pesquisador/719383/francisco-de-assis-de-souza-rodrigues",
     pypi: "https://pypi.org/user/rodriguesfas/",
@@ -265,6 +266,27 @@ export const PUBLICATIONS: Publication[] = [
 }`,
   },
   {
+    id: "cabral-2024-pressure-sensor",
+    year: 2024,
+    title: "Protótipo de Sensor de Identificação de Pressão Deletéria e do Risco de Lesão por Pressão",
+    authors: ["Jennifer Ferreira Figueiredo Cabral", "Francisco de Assis de Souza Rodrigues", "Luis Rafael Leite Sampaio"],
+    venue: "Produção Técnica — Obra Intelectual (Saúde & Hardware Biomédico), 2024",
+    venueShort: "Obra Intelectual 2024",
+    type: "technical",
+    areas: ["Healthcare", "Hardware", "Assistive Tech"],
+    status: "published",
+    abstract: {
+      pt: "Protótipo de sensor voltado à identificação de pressão deletéria e monitoramento do risco de lesão por pressão em pacientes.",
+      en: "Sensor prototype designed to detect deleterious pressure and monitor pressure ulcer risk in clinical care.",
+    },
+    bibtex: `@misc{cabral2024prototipo,
+  title={Prot{\\'o}tipo de Sensor de Identifica{\\c{c}}{\\~a}o de Press{\\~a}o Delet{\\'e}ria e do Risco de Les{\\~a}o por Press{\\~a}o},
+  author={Cabral, Jennifer Ferreira Figueiredo and Rodrigues, Francisco de Assis de Souza and Sampaio, Luis Rafael Leite},
+  year={2024},
+  note={Obra Intelectual}
+}`,
+  },
+  {
     id: "rodrigues-2020-deepnlpf",
     year: 2020,
     title: "DeepNLPF: A Framework for Integrating Third Party NLP Tools",
@@ -355,7 +377,12 @@ export const PUBLICATIONS: Publication[] = [
     id: "rodrigues-2015-jean",
     year: 2015,
     title: "JEAN — Uma Interface Cérebro-Máquina de Baixo Custo: Ajudando Deficientes a Mover Coisas no Mundo",
-    authors: ["Francisco de Assis de Souza Rodrigues", "E. A. de Carvalho Neto", "T. A. Souza"],
+    authors: [
+      "Francisco de Assis de Souza Rodrigues",
+      "Elias Alves de Carvalho Neto",
+      "T. A. Souza",
+      "F. J. S. Fernandes",
+    ],
     venue: "Anais da VII Semana de Iniciação Científica — Faculdade de Juazeiro do Norte (FJN)",
     venueShort: "SIC-FJN 2015",
     type: "workshop",
@@ -367,7 +394,7 @@ export const PUBLICATIONS: Publication[] = [
     },
     bibtex: `@inproceedings{rodrigues2015jean,
   title={JEAN -- Uma Interface C{\\'e}rebro-M{\\'a}quina de Baixo Custo: Ajudando Deficientes a Mover Coisas no Mundo},
-  author={Rodrigues, Francisco de Assis de Souza and de Carvalho Neto, E. A. and Souza, T. A.},
+  author={Rodrigues, Francisco de Assis de Souza and Carvalho Neto, Elias Alves de and Souza, T. A. and Fernandes, F. J. S.},
   booktitle={Anais da VII Semana de Inicia{\\c{c}}{\\~a}o Cient{\\'i}fica da FJN},
   year={2015}
 }`,
@@ -399,21 +426,28 @@ export const PUBLICATIONS: Publication[] = [
   {
     id: "rodrigues-2013-davi",
     year: 2013,
-    title: "DAVI — Dispositivo de Apoio para Deficientes Visuais",
-    authors: ["Francisco de Assis de Souza Rodrigues"],
-    venue: "13º Congresso Nacional de Iniciação Científica (CONIC-SEMESP) & TCC em ADS (UniLeão, 2014)",
+    title: "Dispositivo de Apoio a Deficientes Visuais — DAVI",
+    authors: [
+      "Jayr Alencar Pereira",
+      "Francisco de Assis de Souza Rodrigues",
+      "Elias Alves de Carvalho Neto",
+      "Jonatas Levi dos Santos Brito",
+      "Paulo Henrique Mauricio",
+    ],
+    venue: "13º Congresso Nacional de Iniciação Científica (CONIC-SEMESP), Campinas, 2013 & TCC em ADS (UniLeão, 2014)",
     venueShort: "CONIC 2013",
-    type: "workshop",
+    type: "conference",
     areas: ["Assistive Tech", "Hardware", "Robotics"],
     status: "published",
     abstract: {
-      pt: "Dispositivo vestível de tecnologia assistiva baseado em sensores ultrassônicos e retorno tátil/sonoro para auxiliar a locomoção de pessoas com deficiência visual. Orientação: Prof. Dr. Thiago Bessa Pontes e Profa. MSc. Renata Kalina.",
-      en: "Wearable assistive device using ultrasonic sensors and tactile/audio feedback to aid mobility for visually impaired users. Advised by Prof. Dr. Thiago Bessa Pontes and Prof. MSc. Renata Kalina.",
+      pt: "Dispositivo vestível de tecnologia assistiva baseado em sensores ultrassônicos e retorno tátil/sonoro para auxiliar a locomoção de pessoas com deficiência visual. Orientação no TCC: Prof. Dr. Thiago Bessa Pontes.",
+      en: "Wearable assistive device using ultrasonic sensors and tactile/audio feedback to aid mobility for visually impaired users. Capstone advisor: Prof. Dr. Thiago Bessa Pontes.",
     },
-    bibtex: `@inproceedings{rodrigues2013davi,
-  title={DAVI: Dispositivo de Apoio para Deficientes Visuais},
-  author={Rodrigues, Francisco de Assis de Souza},
+    bibtex: `@inproceedings{pereira2013davi,
+  title={Dispositivo de Apoio a Deficientes Visuais - DAVI},
+  author={Pereira, Jayr Alencar and Rodrigues, Francisco de Assis de Souza and Carvalho Neto, Elias Alves de and Brito, Jonatas Levi dos Santos and Mauricio, Paulo Henrique},
   booktitle={13{\\textordmasculine} Congresso Nacional de Inicia{\\c{c}}{\\~a}o Cient{\\'i}fica (CONIC-SEMESP)},
+  address={Campinas},
   year={2013}
 }`,
   },
@@ -424,7 +458,7 @@ export const VENTURES: Venture[] = [
     slug: "octor",
     name: "Octor",
     role: { pt: "Co-fundador, Cientista da Computação e Engenheiro de Software", en: "Co-founder, Computer Scientist & Software Engineer" },
-    period: "2024 – Atual",
+    period: "2023 – Atual",
     status: "active",
     domain: { pt: "Saúde Digital & IA Clínica", en: "Digital Health & Clinical AI" },
     url: "https://octor.com.br/",
@@ -491,8 +525,8 @@ export const VENTURES: Venture[] = [
   {
     slug: "realm",
     name: "Realm (BagLed)",
-    role: { pt: "Co-fundador e Engenheiro de Software", en: "Co-founder & Software Engineer" },
-    period: "2022 – 2023",
+    role: { pt: "Co-fundador, CTO e Engenheiro de Software", en: "Co-founder, CTO & Software Engineer" },
+    period: "2020 – 2024",
     status: "concluded",
     domain: { pt: "Publicidade Digital Móvel", en: "Mobile Digital Out-of-Home" },
     url: "https://realm.com.br/",
@@ -577,51 +611,63 @@ export const EDUCATION = [
     },
   },
   {
-    period: "2015 – 2016",
-    degree: { pt: "MBA em Docência no Ensino Superior", en: "MBA in Higher Education Teaching" },
-    institution: "Instituto Dom José (IDJ)",
-    badge: "Pedagogia",
+    period: "2015 – 2017",
+    degree: { pt: "Especialização — MBA em Docência e Metodologia do Ensino Superior (540h)", en: "MBA in Higher Education Teaching & Methodology (540h)" },
+    institution: "Instituto Dom José de Educação e Cultura (IDJ)",
+    badge: "540h · Pedagogia",
     details: {
-      pt: "TCC: As Tecnologias Como Ferramentas de Avaliação. Orientação: Profa. MSc. Bia Barata.",
-      en: "Capstone: Technologies as Assessment Tools. Advisor: Prof. MSc. Bia Barata.",
+      pt: "TCC: A Importância das Ferramentas Tecnológicas como Metodologia e Avaliação no Ensino Superior. Orientação: Profa. MSc. Cícera Beatriz Baratta Pinheiro (Bia Barata).",
+      en: "Capstone: The Importance of Technological Tools as Methodology and Assessment in Higher Education. Advisor: Prof. MSc. Cícera Beatriz Baratta Pinheiro (Bia Barata).",
     },
   },
   {
-    period: "2016 – 2017",
-    degree: { pt: "Graduação em Tecnologia em Automação Industrial (incompleto)", en: "BTech in Industrial Automation (Incomplete)" },
+    period: "2015 – 2017",
+    degree: { pt: "Graduação em Tecnologia em Automação Industrial (trancada)", en: "BTech in Industrial Automation (On Hold)" },
     institution: "IFCE — Campus Juazeiro do Norte",
     badge: "PIBIC",
     details: {
-      pt: "Bolsista de Iniciação Científica (PIBIC), orientação: Prof. MSc. Alan Kelvin.",
-      en: "Undergraduate Research Fellow (PIBIC), advised by Prof. MSc. Alan Kelvin.",
+      pt: "Bolsista de Iniciação Científica (PIBIC / PEVPI), orientação: Prof. MSc. Alan Kelvin.",
+      en: "Undergraduate Research Fellow (PIBIC / PEVPI), advised by Prof. MSc. Alan Kelvin.",
     },
   },
   {
     period: "2011 – 2014",
     degree: { pt: "Graduação em Análise e Desenvolvimento de Sistemas (ADS)", en: "BTech in Systems Analysis & Development" },
-    institution: "Centro Universitário Leão Sampaio (UniLeão)",
+    institution: "Centro Universitário Dr. Leão Sampaio (UniLeão)",
     badge: "Monitoria",
     details: {
-      pt: "TCC: DAVI — Dispositivo de Apoio para Deficientes Visuais (orientação: Prof. Dr. Thiago Bessa Pontes e Profa. MSc. Renata Kalina). Monitor de Introdução a Algoritmos (2013–2014).",
-      en: "Capstone: DAVI — Assistive Device for Visually Impaired Users (advised by Prof. Dr. Thiago Bessa Pontes and Prof. MSc. Renata Kalina). Teaching Assistant for Intro to Algorithms (2013–2014).",
+      pt: "TCC: Dispositivo de Apoio para Deficientes Visuais — DAVI (orientação: Prof. Dr. Thiago Bessa Pontes). Bolsista de Monitoria em Introdução a Algoritmos (2014–2015).",
+      en: "Capstone: DAVI — Assistive Device for Visually Impaired Users (advisor: Prof. Dr. Thiago Bessa Pontes). Teaching Assistant for Intro to Algorithms (2014–2015).",
     },
   },
   {
     period: "2016",
-    degree: { pt: "Formação em Robótica Educacional (120h)", en: "Educational Robotics Certificate (120h)" },
-    institution: "UFC — Centro de Educação a Distância (CED)",
+    degree: { pt: "Extensão Universitária em Robótica Educacional (120h)", en: "University Extension in Educational Robotics (120h)" },
+    institution: "SEDUC-CE / UFC — CED",
     badge: "120h",
     details: {
-      pt: "Formação complementar em metodologias e prática de robótica educacional.",
-      en: "Complementary training in educational robotics pedagogy and practice.",
+      pt: "Formação complementar em metodologias e prática de robótica educacional. Inclui também formações em Cultura Surda (20h, SENAC/CE, 2009) e Atendimento à Pessoa com Deficiência (20h, INFRAERO, 2010).",
+      en: "Complementary training in educational robotics pedagogy. Also includes Deaf Culture (20h, SENAC/CE, 2009) and Accessibility / Disability Support (20h, INFRAERO, 2010).",
     },
   },
 ];
 
 export const TIMELINE: TimelineItem[] = [
   {
+    period: "2025 – Atual",
+    yearSort: 2025,
+    category: "teaching",
+    title: { pt: "Professor Universitário (ADS e SI) & Coordenador do NExTI — UniFAP", en: "University Lecturer (ADS & IS) & NExTI Coordinator — UniFAP" },
+    org: "Centro Universitário Paraíso (UniFAP)",
+    summary: {
+      pt: "Professor (40h) em 9 disciplinas universitárias (Mobile, PI Web, Engenharia de Software, OAC, Ciência de Dados, Tópicos Especiais), bancas de TCC e coordenação de extensão no NExTI.",
+      en: "Lecturer (40h/wk) across 9 university courses (Mobile, Web Capstone, Software Engineering, Computer Architecture, Data Science, Special Topics), thesis committees, and NExTI extension leadership.",
+    },
+    link: "/disciplinas",
+  },
+  {
     period: "2024 – Atual",
-    yearSort: 2026,
+    yearSort: 2025,
     category: "research",
     title: { pt: "Doutorado em Ciência da Computação", en: "PhD Candidate in Computer Science" },
     org: "UFPE / CIn",
@@ -630,18 +676,6 @@ export const TIMELINE: TimelineItem[] = [
       en: "CAPES fellow researching AI and NLP for clinical healthcare (advised by Frederico Freitas and Rinaldo Lima).",
     },
     link: "/research",
-  },
-  {
-    period: "2024 – Atual",
-    yearSort: 2025,
-    category: "venture",
-    title: { pt: "Co-fundador e Engenheiro de Software — Octor", en: "Co-founder & Software Engineer — Octor" },
-    org: "Octor",
-    summary: {
-      pt: "Plataforma de gestão para clínicas e sistemas de IA em produção (agente clínico Sereia, Whisper, NLI e APIs em Rust/Python).",
-      en: "Clinic management platform and production clinical AI (Sereia agent, Whisper ASR, NLI, Rust/Python APIs).",
-    },
-    link: "/engineering/octor-sereia",
   },
   {
     period: "2024 – Atual",
@@ -671,7 +705,7 @@ export const TIMELINE: TimelineItem[] = [
     period: "2024",
     yearSort: 2024,
     category: "teaching",
-    title: { pt: "Professor Universitário (EAD) — UFCA / UAB", en: "University Lecturer (Distance Ed) — UFCA / UAB" },
+    title: { pt: "Professor Formador (EAD) — UFCA / UAB", en: "University Lecturer (Distance Ed) — UFCA / UAB" },
     org: "Universidade Federal do Cariri",
     summary: {
       pt: "Disciplina de Design Audiovisual no Curso Superior de Tecnologia em Produção Multimídia.",
@@ -680,37 +714,37 @@ export const TIMELINE: TimelineItem[] = [
     link: "/teaching",
   },
   {
-    period: "Ensino Superior",
+    period: "2023 – Atual",
     yearSort: 2023,
-    category: "teaching",
-    title: { pt: "Professor (ADS e SI) & Coordenador do NExTI — UniFAP", en: "Lecturer (ADS & IS) & NExTI Coordinator — UniFAP" },
-    org: "Centro Universitário Paraíso (UniFAP)",
+    category: "venture",
+    title: { pt: "Co-fundador e Engenheiro de Software — Octor", en: "Co-founder & Software Engineer — Octor" },
+    org: "Octor",
     summary: {
-      pt: "9 disciplinas universitárias (Mobile, PI Web, Engenharia de Software, OAC, Ciência de Dados, Tópicos Especiais), bancas de TCC e coordenação de extensão no NExTI.",
-      en: "9 university courses (Mobile, Web Capstone, Software Engineering, Computer Architecture, Data Science, Special Topics), thesis committees, and NExTI extension leadership.",
+      pt: "Plataforma de gestão para clínicas e sistemas de IA em produção (agente clínico Sereia, Whisper, NLI e APIs em Rust/Python).",
+      en: "Clinic management platform and production clinical AI (Sereia agent, Whisper ASR, NLI, Rust/Python APIs).",
     },
-    link: "/disciplinas",
+    link: "/engineering/octor-sereia",
   },
   {
     period: "Jan – Mai 2023",
     yearSort: 2023,
     category: "engineering",
-    title: { pt: "Desenvolvedor Backend Python — NoVerde / Dotz", en: "Python Backend Engineer — NoVerde / Dotz" },
-    org: "NoVerde / Dotz",
+    title: { pt: "Analista de Desenvolvimento Backend Python — NoVerde / Dotz", en: "Python Backend Engineer — NoVerde / Dotz" },
+    org: "NoVerde Tecnologia e Pagamentos S/A",
     summary: {
       pt: "Time de TechFin (crédito): APIs de pagamento, testes automatizados, migração Ruby → Python, AWS Lambda/SQS/S3, Airflow e ELK.",
       en: "TechFin credit team: loan payment APIs, automated testing, Ruby → Python migration, AWS Lambda/SQS/S3, Airflow, and ELK.",
     },
   },
   {
-    period: "2022 – 2023",
+    period: "2020 – 2024",
     yearSort: 2022,
     category: "venture",
-    title: { pt: "Co-fundador e Engenheiro — Realm (BagLed)", en: "Co-founder & Engineer — Realm (BagLed)" },
+    title: { pt: "Co-fundador, CTO e Engenheiro — Realm (BagLed)", en: "Co-founder, CTO & Engineer — Realm (BagLed)" },
     org: "Realm",
     summary: {
-      pt: "Startup de publicidade digital móvel em mochilas com LED: rastreamento, telemetria e painel de campanhas.",
-      en: "Mobile LED backpack advertising startup: route tracking, telemetry, and campaign analytics.",
+      pt: "Startup de publicidade digital móvel em mochilas com LED: rastreamento, telemetria, portais e painel de campanhas.",
+      en: "Mobile LED backpack advertising startup: route tracking, telemetry, portals, and campaign analytics.",
     },
     link: "/ventures",
   },
@@ -718,11 +752,11 @@ export const TIMELINE: TimelineItem[] = [
     period: "Mai – Nov 2022",
     yearSort: 2022,
     category: "research",
-    title: { pt: "Pesquisador e Desenvolvedor em IA/PLN — NeuralMind", en: "AI / NLP Researcher & Engineer — NeuralMind" },
-    org: "NeuralMind (Bolsa FACEPE)",
+    title: { pt: "Cientista de Dados / Pesquisador em IA — NeuralMind", en: "Data Scientist / AI Researcher — NeuralMind" },
+    org: "NeuralMind Inteligência Artificial (Bolsa FACEPE)",
     summary: {
-      pt: "P&D no sistema de busca neural NeuralSearchX (Transformers, QA, FastAPI, Docker, AWS/Azure).",
-      en: "R&D on NeuralSearchX neural search engine (Transformers, QA, FastAPI, Docker, AWS/Azure).",
+      pt: "P&D no sistema de busca neural NeuralSearchX, datasets de avaliação e modelos de PLN (Transformers, FastAPI, Docker, AWS/Azure).",
+      en: "R&D on NeuralSearchX neural search engine, evaluation datasets, and NLP models (Transformers, FastAPI, Docker, AWS/Azure).",
     },
     link: "/engineering/neuralsearchx",
   },
@@ -739,7 +773,7 @@ export const TIMELINE: TimelineItem[] = [
     link: "/ventures",
   },
   {
-    period: "2019 – 2022",
+    period: "2019 – 2021",
     yearSort: 2020,
     category: "teaching",
     title: { pt: "Professor de Robótica — Colégio N. Sra. de Fátima", en: "Robotics Teacher — Colégio N. Sra. de Fátima" },
@@ -753,7 +787,7 @@ export const TIMELINE: TimelineItem[] = [
     period: "2019 – 2020",
     yearSort: 2020,
     category: "engineering",
-    title: { pt: "Desenvolvedor de Software — Cronos Cariri", en: "Software Developer — Cronos Cariri" },
+    title: { pt: "Engenheiro de Software — Cronos Cariri", en: "Software Engineer — Cronos Cariri" },
     org: "Cronos Cariri",
     summary: {
       pt: "Coletor de tags RFID Impinj para cronometragem de corridas de rua em Java, Python, Angular e Node.js.",
@@ -787,22 +821,44 @@ export const TIMELINE: TimelineItem[] = [
     period: "2016 – 2021",
     yearSort: 2016,
     category: "teaching",
-    title: { pt: "Professor de Programação e Robótica — Colégio Objetivo", en: "Programming & Robotics Teacher — Colégio Objetivo" },
-    org: "Colégio Objetivo Juazeiro",
+    title: { pt: "Professor de Informática e Robótica — Colégio Objetivo / Modelo", en: "IT & Robotics Teacher — Colégio Objetivo / Modelo" },
+    org: "Colégio Objetivo / Colégio Modelo (Juazeiro do Norte)",
     summary: {
-      pt: "Ensino de lógica, programação e robótica (2016–2017 e 2019–2021); olimpíadas OBI, OCI e torneio Robots.",
-      en: "Programming, logic, and robotics teaching (2016–2017 & 2019–2021); OBI, OCI, and Robots tournament.",
+      pt: "Disciplina de Informática (Linguagens e Códigos) e robótica (2016–2017 e 2019–2021); 6 orientações de Iniciação Científica e olimpíadas OBI, OCI e Robots.",
+      en: "Programming, IT, and robotics teaching (2016–2017 & 2019–2021); 6 student research supervisions plus OBI, OCI, and Robots contests.",
     },
   },
   {
-    period: "2015 – 2016",
+    period: "2015 – 2017",
     yearSort: 2016,
     category: "academic",
-    title: { pt: "MBA em Docência no Ensino Superior — IDJ", en: "MBA in Higher Education Teaching — IDJ" },
-    org: "Instituto Dom José",
+    title: { pt: "MBA em Docência e Metodologia do Ensino Superior (540h)", en: "MBA in Higher Education Teaching & Methodology (540h)" },
+    org: "Instituto Dom José de Educação e Cultura (IDJ)",
     summary: {
-      pt: "TCC sobre tecnologias como ferramentas de avaliação, sob orientação de Bia Barata.",
-      en: "Capstone on educational technologies for assessment, advised by Bia Barata.",
+      pt: "TCC: A Importância das Ferramentas Tecnológicas como Metodologia e Avaliação no Ensino Superior (orientação: Cícera Beatriz Baratta Pinheiro).",
+      en: "Capstone on technological tools for methodology and assessment in higher education (advised by Cícera Beatriz Baratta Pinheiro).",
+    },
+  },
+  {
+    period: "2014 – 2017",
+    yearSort: 2015,
+    category: "engineering",
+    title: { pt: "Desenvolvedor Web — TAS Consultoria", en: "Web Developer — TAS Consultoria" },
+    org: "TAS Consultoria",
+    summary: {
+      pt: "Desenvolvimento e manutenção de sites institucionais e soluções web.",
+      en: "Development and maintenance of web platforms and institutional sites.",
+    },
+  },
+  {
+    period: "2014 – 2015",
+    yearSort: 2014,
+    category: "teaching",
+    title: { pt: "Monitor Bolsista de Introdução a Algoritmos — UniLeão", en: "Teaching Assistant — Intro to Algorithms (UniLeão)" },
+    org: "Centro Universitário Dr. Leão Sampaio (UniLeão)",
+    summary: {
+      pt: "Monitoria em Lógica de Programação e Introdução a Algoritmos (Java e C/C++).",
+      en: "Undergraduate TA supporting Programming Logic and Intro to Algorithms (Java & C/C++).",
     },
   },
   {
@@ -810,10 +866,10 @@ export const TIMELINE: TimelineItem[] = [
     yearSort: 2014,
     category: "academic",
     title: { pt: "Graduação em ADS — UniLeão", en: "BTech in Systems Analysis & Development — UniLeão" },
-    org: "UniLeão",
+    org: "Centro Universitário Dr. Leão Sampaio (UniLeão)",
     summary: {
-      pt: "Projeto DAVI (dispositivo para deficientes visuais), monitoria de Algoritmos e competições ICPC (2013–2014).",
-      en: "DAVI assistive device capstone, Algorithms TA, and ICPC contests (2013–2014).",
+      pt: "TCC: DAVI (dispositivo para deficientes visuais), estágio de suporte de TI (Alencar Representações, 2014) e competições ACM ICPC (2013–2014).",
+      en: "Capstone: DAVI assistive device, IT support internship (Alencar Representações, 2014), and ACM ICPC contests (2013–2014).",
     },
     link: "/engineering/davi",
   },
@@ -821,25 +877,54 @@ export const TIMELINE: TimelineItem[] = [
 
 export const AWARDS = [
   {
-    year: "2016",
-    title: { pt: "Finalista MOCINN / MOCICA (credenciamento FENECIT 2017)", en: "MOCINN / MOCICA Finalist (FENECIT 2017 credential)" },
-    detail: { pt: "Projeto Hidropoino — jardim hidropônico inteligente e sustentável.", en: "Hidropoino project — smart sustainable hydroponic garden." },
-  },
-  {
-    year: "2016",
-    title: { pt: "3º Lugar — Robô Seguidor de Linha (GERIS UniLeão)", en: "3rd Place — Line Follower Robot (GERIS UniLeão)" },
+    year: "2017",
+    title: { pt: "3º Lugar — Campeonato de Robô Line Follower (GERIS UniLeão)", en: "3rd Place — Line Follower Robot Championship (GERIS UniLeão)" },
     detail: { pt: "Competição regional de robótica autônoma.", en: "Regional autonomous robotics competition." },
   },
   {
+    year: "2016",
+    title: { pt: "4º Lugar — 1ª Mostra de Ciência do Cariri (MOCINN/MOCICA)", en: "4th Place — 1st Cariri Science Exhibition (MOCINN/MOCICA)" },
+    detail: { pt: "Projeto Hidropoino — horta hidropônica inteligente e sustentável (credenciamento FENECIT 2017).", en: "Hidropoino project — smart sustainable hydroponic system (FENECIT 2017 credential)." },
+  },
+  {
     year: "2013 & 2014",
-    title: { pt: "Certificado de Conquista — ICPC (ACM / IBM)", en: "Certificate of Achievement — ICPC (ACM / IBM)" },
+    title: { pt: "Certificate of Achievement — ACM ICPC (IBM)", en: "Certificate of Achievement — ACM ICPC (IBM)" },
     detail: { pt: "Maratona Internacional de Programação — IFCE Campus Crato.", en: "International Collegiate Programming Contest — IFCE Campus Crato." },
   },
   {
-    year: "2011",
-    title: { pt: "Certificado de Ouro — II Sinfor / IV Mostra de Projetos Integradores", en: "Gold Certificate — II Sinfor / IV Capstone Showcase" },
-    detail: { pt: "Melhor apresentação de projeto (UniLeão) com VANT aplicado à segurança patrimonial.", en: "Best project presentation (UniLeão) for an autonomous UAV for perimeter security." },
+    year: "2013",
+    title: { pt: "Microsoft Virtual Academy — Windows 8: Sua Primeira App na Windows Store", en: "Microsoft Virtual Academy — Windows 8 First App on Windows Store" },
+    detail: { pt: "Reconhecimento em desenvolvimento de aplicativo Windows 8.", en: "Recognition in Windows 8 app development." },
   },
+  {
+    year: "2011",
+    title: { pt: "Certificado de Ouro — Melhor Projeto de Pesquisa (UniLeão)", en: "Gold Certificate — Best Research Project (UniLeão)" },
+    detail: { pt: "II Sinfor / IV Mostra de Projetos Integradores — VANT aplicado à segurança patrimonial.", en: "II Sinfor / IV Capstone Showcase — autonomous UAV for perimeter security." },
+  },
+];
+
+export const SUPERVISIONS = [
+  { year: "2018", student: "Paula Lavínia", project: "ZeroCol", institution: "Colégio Objetivo Juazeiro (IC)" },
+  { year: "2017", student: "Luiz Henrique Santana", project: "Garduino (FEBIC 2017)", institution: "Colégio Objetivo Juazeiro (IC)" },
+  { year: "2017", student: "Luyan Ricardo e Ítalo Thales", project: "VTron", institution: "Colégio Objetivo Juazeiro (IC)" },
+  { year: "2017", student: "José Vinícius", project: "NutriOrganic", institution: "Colégio Objetivo Juazeiro (IC)" },
+  { year: "2017", student: "Davi Brener", project: "ElecPlants", institution: "Colégio Objetivo Juazeiro (IC)" },
+  { year: "2017", student: "Danilo", project: "Smart Semaphore", institution: "Colégio Objetivo Juazeiro (IC)" },
+];
+
+export const COMMITTEES = [
+  {
+    year: "2020",
+    candidate: "Alexsandro Ferreira Coelho",
+    title: "VTRON: A Placa de Automação Veicular e Residencial",
+    level: { pt: "Banca de Monografia de Especialização", en: "Graduate Specialization Thesis Committee" },
+  },
+];
+
+export const LANGUAGES = [
+  { name: { pt: "Português", en: "Portuguese" }, level: { pt: "Nativo", en: "Native" } },
+  { name: { pt: "Inglês", en: "English" }, level: { pt: "Leitura, compreensão e escrita razoáveis", en: "Working reading, listening & writing" } },
+  { name: { pt: "Espanhol", en: "Spanish" }, level: { pt: "Compreensão razoável", en: "Basic / reading comprehension" } },
 ];
 
 export const NOW_ITEMS = {

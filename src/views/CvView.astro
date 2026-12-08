@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { AWARDS, EDUCATION, PROFILE, PUBLICATIONS, VENTURES } from "../data/profile";
+import { AWARDS, COMMITTEES, EDUCATION, LANGUAGES, PROFILE, PUBLICATIONS, SUPERVISIONS, VENTURES } from "../data/profile";
 import type { Lang } from "../data/i18n";
 
 interface Props {
@@ -114,11 +114,22 @@ const { lang } = Astro.props;
         <div class="cv-row">
           <div class="cv-period">2019 – 2020</div>
           <div>
-            <h3 class="cv-role">Cronos Cariri — {lang === "pt" ? "Desenvolvedor de Software" : "Software Developer"}</h3>
+            <h3 class="cv-role">Cronos Cariri — {lang === "pt" ? "Engenheiro de Software" : "Software Engineer"}</h3>
             <p class="cv-desc">
               {lang === "pt"
                 ? "Coletor de tags RFID Impinj para cronometragem esportiva em Java, Python, Angular, Node.js, MongoDB e WebSockets."
                 : "Impinj RFID tag collector for race timing built with Java, Python, Angular, Node.js, MongoDB, and WebSockets."}
+            </p>
+          </div>
+        </div>
+        <div class="cv-row">
+          <div class="cv-period">2014 – 2017</div>
+          <div>
+            <h3 class="cv-role">TAS Consultoria — {lang === "pt" ? "Desenvolvedor Web" : "Web Developer"}</h3>
+            <p class="cv-desc">
+              {lang === "pt"
+                ? "Desenvolvimento e manutenção de sites institucionais e soluções web."
+                : "Development and maintenance of institutional web platforms."}
             </p>
           </div>
         </div>
@@ -134,9 +145,9 @@ const { lang } = Astro.props;
       </div>
       <div class="cv-list">
         <div class="cv-row">
-          <div class="cv-period">UniFAP</div>
+          <div class="cv-period">2025 – Atual</div>
           <div>
-            <h3 class="cv-role">{lang === "pt" ? "Professor Universitário (ADS e SI) & Coordenador do NExTI" : "University Lecturer (ADS & IS) & NExTI Coordinator"}</h3>
+            <h3 class="cv-role">UniFAP — {lang === "pt" ? "Professor Universitário (ADS e SI, 40h) & Coordenador do NExTI" : "University Lecturer (ADS & IS, 40h) & NExTI Coordinator"}</h3>
             <p class="cv-desc">
               {lang === "pt"
                 ? "Disciplinas: Desenvolvimento para Dispositivos Móveis (Android/Kotlin), Projeto Integrador Web, Engenharia de Software, Tópicos Especiais em SI, Governança de TIC, Organização e Arquitetura de Computadores, Ciência de Dados (EAD), Biohacking/Criptografia e Estágio. Coordenação do NExTI e participação em bancas de TCC."
@@ -147,7 +158,7 @@ const { lang } = Astro.props;
         <div class="cv-row">
           <div class="cv-period">2024</div>
           <div>
-            <h3 class="cv-role">UFCA / UAB — {lang === "pt" ? "Professor Universitário (EAD)" : "University Lecturer (Distance Ed)"}</h3>
+            <h3 class="cv-role">UFCA / UAB — {lang === "pt" ? "Professor Formador (EAD)" : "University Lecturer (Distance Ed)"}</h3>
             <p class="cv-desc">
               {lang === "pt"
                 ? "Disciplina de Design Audiovisual no Curso Superior de Tecnologia em Produção Multimídia."
@@ -156,13 +167,24 @@ const { lang } = Astro.props;
           </div>
         </div>
         <div class="cv-row">
-          <div class="cv-period">2016 – 2022</div>
+          <div class="cv-period">2016 – 2021</div>
           <div>
-            <h3 class="cv-role">{lang === "pt" ? "Professor de Robótica e Programação (Educação Básica)" : "K–12 Robotics & Programming Teacher"}</h3>
+            <h3 class="cv-role">{lang === "pt" ? "Professor de Robótica e Informática (Educação Básica)" : "K–12 Robotics & IT Teacher"}</h3>
             <p class="cv-desc">
               {lang === "pt"
-                ? "Colégio Nossa Senhora de Fátima (2019–2022) e Colégio Objetivo Juazeiro (2016–2017; 2019–2021) — preparação de equipes para OBR, OBSat, TJR, TBR, OBI e OCI."
-                : "Colégio Nossa Senhora de Fátima (2019–2022) and Colégio Objetivo Juazeiro (2016–2017; 2019–2021) — coaching teams for OBR, OBSat, TJR, TBR, OBI, and OCI."}
+                ? "Colégio Nossa Senhora de Fátima (2019–2021) e Colégio Objetivo / Colégio Modelo (2016–2017; 2019–2021) — 6 orientações concluídas de Iniciação Científica e preparação de equipes para OBR, OBSat, TJR, TBR, OBI e OCI."
+                : "Colégio Nossa Senhora de Fátima (2019–2021) and Colégio Objetivo / Modelo (2016–2017; 2019–2021) — 6 supervised student research projects plus OBR, OBSat, TJR, TBR, OBI, and OCI coaching."}
+            </p>
+          </div>
+        </div>
+        <div class="cv-row">
+          <div class="cv-period">2014 – 2015</div>
+          <div>
+            <h3 class="cv-role">UniLeão — {lang === "pt" ? "Monitor Bolsista de Introdução a Algoritmos" : "Undergraduate TA — Intro to Algorithms"}</h3>
+            <p class="cv-desc">
+              {lang === "pt"
+                ? "Monitoria em Lógica de Programação e Introdução a Algoritmos (Java e C/C++)."
+                : "Undergraduate TA supporting Programming Logic and Intro to Algorithms (Java & C/C++)."}
             </p>
           </div>
         </div>
@@ -187,7 +209,7 @@ const { lang } = Astro.props;
       </div>
 
       <div>
-        <h2 class="sec-h2 font-serif-editorial">{lang === "pt" ? "Honras e Prêmios" : "Honors & Awards"}</h2>
+        <h2 class="sec-h2 font-serif-editorial">{lang === "pt" ? "Honras, Prêmios, Orientações e Idiomas" : "Honors, Awards, Supervisions & Languages"}</h2>
         <ul class="simple-list">
           {AWARDS.map((a) => (
             <li>
@@ -195,6 +217,15 @@ const { lang } = Astro.props;
             </li>
           ))}
         </ul>
+        <p class="cv-desc">
+          <strong>{lang === "pt" ? "Bancas:" : "Committees:"}</strong> {COMMITTEES.map((c) => `${c.level[lang]} (${c.year}) — ${c.candidate}: ${c.title}`).join("; ")} + {lang === "pt" ? "bancas de TCC na UniFAP." : "undergraduate thesis committees at UniFAP."}
+        </p>
+        <p class="cv-desc" style="margin-top:8px;">
+          <strong>{lang === "pt" ? `Orientações de IC concluídas (${SUPERVISIONS.length}):` : `Completed Student Research Supervisions (${SUPERVISIONS.length}):`}</strong> {SUPERVISIONS.map((s) => `${s.project} (${s.student}, ${s.year})`).join(" · ")}.
+        </p>
+        <p class="cv-desc" style="margin-top:8px;">
+          <strong>{lang === "pt" ? "Idiomas:" : "Languages:"}</strong> {LANGUAGES.map((l) => `${l.name[lang]} (${l.level[lang]})`).join(" · ")}.
+        </p>
       </div>
     </div>
   </section>

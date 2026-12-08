@@ -1,7 +1,7 @@
 ---
 title: "Octor & Sereia — Plataforma Clínica e IA em Produção"
 subtitle: "Arquitetura distribuída combinando microsserviços em Rust/Python, agente clínico LLM com tools e motor determinístico NLI para gestão de clínicas médicas."
-period: "2024 – Atual"
+period: "2023 – Atual"
 role: "Co-fundador, Cientista da Computação e Engenheiro de Software"
 status: "production"
 domain: "Saúde Digital & IA Clínica"
