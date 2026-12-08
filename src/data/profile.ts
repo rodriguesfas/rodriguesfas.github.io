@@ -484,8 +484,8 @@ export const VENTURES: Venture[] = [
     domain: { pt: "Saúde Digital & IA Clínica", en: "Digital Health & Clinical AI" },
     url: "https://octor.com.br/",
     summary: {
-      pt: "Plataforma SaaS de gestão para clínicas médicas e consultórios — agenda, prontuário eletrônico, financeiro, telemedicina, busca clínica, calculadoras clínicas públicas (calculadoras.octor.com.br) e camada de IA em produção (agente clínico Sereia, transcrição de áudio e apoio à decisão).",
-      en: "SaaS management platform for medical clinics — scheduling, electronic health records, billing, telemedicine, clinical search, public clinical calculators (calculadoras.octor.com.br), and production AI (Sereia clinical agent, speech transcription, and decision support).",
+      pt: "Plataforma SaaS de gestão para clínicas médicas e consultórios — agenda, prontuário eletrônico, financeiro, telemedicina, busca clínica, calculadoras clínicas públicas (calculadoras.octor.com.br) e camada de IA em produção (agente clínico Sereia, transcrição de áudio e apoio à decisão). Operação em infraestrutura própria: servidores bare metal, contêineres orquestrados e inferência em GPU em rede interna.",
+      en: "SaaS management platform for medical clinics — scheduling, electronic health records, billing, telemedicine, clinical search, public clinical calculators (calculadoras.octor.com.br), and production AI (Sereia clinical agent, speech transcription, and decision support). Operated on self-hosted infrastructure: bare-metal servers, orchestrated containers, and in-network GPU inference.",
     },
     problem: {
       pt: "Clínicas lidam com processos fragmentados, faltas de pacientes e sobrecarga administrativa, enquanto LLMs genéricos apresentam risco de alucinação clínica.",
@@ -697,7 +697,7 @@ export const EDUCATION = [
 
 export const TIMELINE: TimelineItem[] = [
   {
-    period: "2025 – Atual",
+    period: "2025 – 2026",
     yearSort: 2025,
     category: "teaching",
     title: { pt: "Professor Universitário (ADS e SI) & Coordenador do NExTI — UniFAP", en: "University Lecturer (ADS & IS) & NExTI Coordinator — UniFAP" },
