@@ -44,5 +44,19 @@ export default defineConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      watch: {
+        ignored: [
+          "**/phd/**",
+          "**/.venv/**",
+          "**/static/disciplinas-slides/**",
+          "**/build/**",
+          "**/dist/**",
+          "**/.make/**",
+          "**/test-results/**",
+          "**/playwright-report/**",
+        ],
+      },
+    },
   },
 });
