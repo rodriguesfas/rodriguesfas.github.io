@@ -48,6 +48,27 @@ export interface TimelineItem {
   link?: string;
 }
 
+export type GithubCategory =
+  | "research"
+  | "systems"
+  | "aviation-hardware"
+  | "teaching-community"
+  | "ventures";
+
+export interface GithubProjectItem {
+  id: string;
+  name: string;
+  org?: string;
+  category: GithubCategory;
+  visibility: "public" | "hybrid" | "private";
+  period: string;
+  summary: { pt: string; en: string };
+  tags: string[];
+  url?: string;
+  demoUrl?: string;
+  highlights?: { pt: string[]; en: string[] };
+}
+
 export const PROFILE = {
   name: "Francisco de Assis de Souza Rodrigues",
   shortName: "Francisco Rodrigues",
@@ -463,8 +484,8 @@ export const VENTURES: Venture[] = [
     domain: { pt: "Saúde Digital & IA Clínica", en: "Digital Health & Clinical AI" },
     url: "https://octor.com.br/",
     summary: {
-      pt: "Plataforma SaaS de gestão para clínicas médicas e consultórios — agenda, prontuário eletrônico, financeiro, telemedicina e camada de IA em produção (agente clínico Sereia, transcrição Whisper, motor determinístico NLI e OCR).",
-      en: "SaaS management platform for medical clinics — scheduling, electronic health records, billing, telemedicine, and production AI (Sereia clinical agent, Whisper ASR, deterministic NLI engine, and OCR).",
+      pt: "Plataforma SaaS de gestão para clínicas médicas e consultórios — agenda, prontuário eletrônico, financeiro, telemedicina, busca clínica, calculadoras clínicas públicas (calculadoras.octor.com.br) e camada de IA em produção (agente clínico Sereia, transcrição de áudio e apoio à decisão).",
+      en: "SaaS management platform for medical clinics — scheduling, electronic health records, billing, telemedicine, clinical search, public clinical calculators (calculadoras.octor.com.br), and production AI (Sereia clinical agent, speech transcription, and decision support).",
     },
     problem: {
       pt: "Clínicas lidam com processos fragmentados, faltas de pacientes e sobrecarga administrativa, enquanto LLMs genéricos apresentam risco de alucinação clínica.",
@@ -476,6 +497,28 @@ export const VENTURES: Venture[] = [
     },
     stack: ["Rust (Actix)", "Python (FastAPI)", "vLLM", "Whisper", "Redis", "PHP", "MySQL", "SQLite", "Docker"],
     caseStudySlug: "octor-sereia",
+  },
+  {
+    slug: "allytech",
+    name: "Allytech.digital",
+    role: { pt: "Arquiteto e Engenheiro de Software", en: "Software Architect & Engineer" },
+    period: "2025 – Atual",
+    status: "active",
+    domain: { pt: "Plataformas Web & Produtos", en: "Web Platforms & Products" },
+    url: "https://allytech.digital/",
+    summary: {
+      pt: "Ecossistema de infraestrutura web, painel próprio de hospedagem, suíte de plugins gerenciados para WordPress e produtos verticais como PolarEase (geladeiras inteligentes/vending) e Mekano (gestão de oficinas).",
+      en: "Digital engineering studio and product ecosystem spanning managed hosting, a proprietary WordPress operations suite, and vertical products such as PolarEase (smart vending fridges) and Mekano (auto repair management).",
+    },
+    problem: {
+      pt: "Pequenas e médias operações digitais precisam de presença web confiável, segurança contínua e softwares verticais sem depender de pilhas fragmentadas de terceiros.",
+      en: "Small and mid-sized businesses need reliable web operations, continuous security, and vertical software without fragile third-party plugin sprawl.",
+    },
+    solution: {
+      pt: "Consolidação de hospedagem, monitoramento, segurança e produtos verticais sob uma operação unificada e orientada a produto.",
+      en: "Unified hosting, monitoring, security tooling, and domain-specific software products under a single operational model.",
+    },
+    stack: ["Rust", "TypeScript", "PHP", "Python", "WordPress", "Web Ops"],
   },
   {
     slug: "neuroespectro",
@@ -531,8 +574,8 @@ export const VENTURES: Venture[] = [
     domain: { pt: "Publicidade Digital Móvel", en: "Mobile Digital Out-of-Home" },
     url: "https://realm.com.br/",
     summary: {
-      pt: "Startup de mídia móvel em mochilas com tela de LED para entregadores: rastreamento em rota, monitoramento de hardware em campo e painel de métricas de campanhas.",
-      en: "Mobile advertising startup using LED delivery backpacks: route tracking, field hardware monitoring, and campaign analytics dashboards.",
+      pt: "Startup de mídia móvel em mochilas com tela de LED para entregadores (BagLed), além de desdobramentos em sinalização digital (Smart Signage), pedidos comerciais (RS Pedidos) e automação de geladeiras inteligentes (PolarEase).",
+      en: "Mobile advertising startup using LED delivery backpacks (BagLed), alongside spin-off initiatives in digital signage (Smart Signage), order management (RS Pedidos), and smart vending refrigeration (PolarEase).",
     },
     problem: {
       pt: "Anunciantes locais precisavam de visibilidade mensurável em mídia de rua e operação controlada de dispositivos móveis em campo.",
@@ -596,8 +639,8 @@ export const EDUCATION = [
     institution: "UFPE — Centro de Informática (CIn)",
     badge: "CAPES",
     details: {
-      pt: "Pesquisa em IA e PLN aplicados à saúde clínica. Orientação: Prof. Dr. Frederico Freitas · Coorientação: Prof. Dr. Rinaldo Lima.",
-      en: "Research on AI and NLP applied to clinical healthcare. Advisor: Prof. Dr. Frederico Freitas · Co-advisor: Prof. Dr. Rinaldo Lima.",
+      pt: "Pesquisa em IA e PLN aplicados à saúde clínica. Área de concentração: Banco de Dados (SIGAA, jan/2025). CR 4,0; 330/390h integralizadas. Orientação: Prof. Dr. Frederico Freitas · Coorientação: Prof. Dr. Rinaldo Lima.",
+      en: "Research on AI and NLP applied to clinical healthcare. Concentration area: Databases (SIGAA, Jan 2025). CR 4.0; 330/390h completed. Advisor: Prof. Dr. Frederico Freitas · Co-advisor: Prof. Dr. Rinaldo Lima.",
     },
   },
   {
@@ -606,14 +649,14 @@ export const EDUCATION = [
     institution: "UFPE — Centro de Informática (CIn)",
     badge: "CAPES",
     details: {
-      pt: "Dissertação: DeepNLPF — um framework para integrar análise linguística e anotação semântica de documentos de texto (LREC 2020). Orientação: Prof. Dr. Robson Fidalgo · Coorientação: Prof. Dr. Rinaldo Lima.",
-      en: "Thesis: DeepNLPF — a framework for integrating linguistic analysis and semantic annotation of text documents (LREC 2020). Advisor: Prof. Dr. Robson Fidalgo · Co-advisor: Prof. Dr. Rinaldo Lima.",
+      pt: "Dissertação: DeepNLPF — um framework para integrar análise linguística e anotação semântica de documentos de texto (LREC 2020). Área de concentração: Inteligência Artificial. Conclusão no 2º semestre de 2019. Orientação: Prof. Dr. Robson Fidalgo · Coorientação: Prof. Dr. Rinaldo Lima.",
+      en: "Thesis: DeepNLPF — a framework for integrating linguistic analysis and semantic annotation of text documents (LREC 2020). Concentration area: Artificial Intelligence. Completed in the second semester of 2019. Advisor: Prof. Dr. Robson Fidalgo · Co-advisor: Prof. Dr. Rinaldo Lima.",
     },
   },
   {
     period: "2015 – 2017",
     degree: { pt: "Especialização — MBA em Docência e Metodologia do Ensino Superior (540h)", en: "MBA in Higher Education Teaching & Methodology (540h)" },
-    institution: "Instituto Dom José de Educação e Cultura (IDJ)",
+    institution: "FACPED — Faculdade Padre Dourado",
     badge: "540h · Pedagogia",
     details: {
       pt: "TCC: A Importância das Ferramentas Tecnológicas como Metodologia e Avaliação no Ensino Superior. Orientação: Profa. MSc. Cícera Beatriz Baratta Pinheiro (Bia Barata).",
@@ -636,8 +679,8 @@ export const EDUCATION = [
     institution: "Centro Universitário Dr. Leão Sampaio (UniLeão)",
     badge: "Monitoria",
     details: {
-      pt: "TCC: Dispositivo de Apoio para Deficientes Visuais — DAVI (orientação: Prof. Dr. Thiago Bessa Pontes). Bolsista de Monitoria em Introdução a Algoritmos (2014–2015).",
-      en: "Capstone: DAVI — Assistive Device for Visually Impaired Users (advisor: Prof. Dr. Thiago Bessa Pontes). Teaching Assistant for Intro to Algorithms (2014–2015).",
+      pt: "TCC: Dispositivo de Apoio para Deficientes Visuais — DAVI (orientação: Prof. Dr. Thiago Bessa Pontes). Média global 7,27; carga horária total 2.440h; ENADE 2014. Monitor remunerado de Introdução a Algoritmos (2014.2–2015.1, 320h, orientador Herlon Ribeiro).",
+      en: "Capstone: DAVI — Assistive Device for Visually Impaired Users (advisor: Prof. Dr. Thiago Bessa Pontes). Overall GPA 7.27; total workload 2,440h; ENADE 2014. Paid Teaching Assistant for Intro to Algorithms (2014.2–2015.1, 320h, advisor Herlon Ribeiro).",
     },
   },
   {
@@ -646,8 +689,8 @@ export const EDUCATION = [
     institution: "SEDUC-CE / UFC — CED",
     badge: "120h",
     details: {
-      pt: "Formação complementar em metodologias e prática de robótica educacional. Inclui também formações em Cultura Surda (20h, SENAC/CE, 2009) e Atendimento à Pessoa com Deficiência (20h, INFRAERO, 2010).",
-      en: "Complementary training in educational robotics pedagogy. Also includes Deaf Culture (20h, SENAC/CE, 2009) and Accessibility / Disability Support (20h, INFRAERO, 2010).",
+      pt: "Formação complementar em metodologias e prática de robótica educacional. Inclui também formações em Cultura Surda (20h, SENAC/CE, 2009) e Atendimento à Pessoa com Deficiência (20h, INFRAERO, 2010). Cursos recentes: Apache Airflow na Prática (Udemy, 3,5h, 2023) e Algoritmos — Java (Softex/BrasilMaisTI, 40h, 2015).",
+      en: "Complementary training in educational robotics pedagogy. Also includes Deaf Culture (20h, SENAC/CE, 2009) and Accessibility / Disability Support (20h, INFRAERO, 2010). Recent courses: Apache Airflow in Practice (Udemy, 3.5h, 2023) and Algorithms — Java (Softex/BrasilMaisTI, 40h, 2015).",
     },
   },
 ];
@@ -833,7 +876,7 @@ export const TIMELINE: TimelineItem[] = [
     yearSort: 2016,
     category: "academic",
     title: { pt: "MBA em Docência e Metodologia do Ensino Superior (540h)", en: "MBA in Higher Education Teaching & Methodology (540h)" },
-    org: "Instituto Dom José de Educação e Cultura (IDJ)",
+    org: "FACPED — Faculdade Padre Dourado",
     summary: {
       pt: "TCC: A Importância das Ferramentas Tecnológicas como Metodologia e Avaliação no Ensino Superior (orientação: Cícera Beatriz Baratta Pinheiro).",
       en: "Capstone on technological tools for methodology and assessment in higher education (advised by Cícera Beatriz Baratta Pinheiro).",
@@ -851,14 +894,14 @@ export const TIMELINE: TimelineItem[] = [
     },
   },
   {
-    period: "2014 – 2015",
+    period: "2014.2 – 2015.1",
     yearSort: 2014,
     category: "teaching",
-    title: { pt: "Monitor Bolsista de Introdução a Algoritmos — UniLeão", en: "Teaching Assistant — Intro to Algorithms (UniLeão)" },
+    title: { pt: "Monitor Remunerado de Introdução a Algoritmos — UniLeão", en: "Paid Teaching Assistant — Intro to Algorithms (UniLeão)" },
     org: "Centro Universitário Dr. Leão Sampaio (UniLeão)",
     summary: {
-      pt: "Monitoria em Lógica de Programação e Introdução a Algoritmos (Java e C/C++).",
-      en: "Undergraduate TA supporting Programming Logic and Intro to Algorithms (Java & C/C++).",
+      pt: "Monitor remunerado de Lógica de Programação e Introdução a Algoritmos (Java e C/C++), 320h, orientador Herlon Ribeiro.",
+      en: "Paid undergraduate TA supporting Programming Logic and Intro to Algorithms (Java & C/C++), 320h, advisor Herlon Ribeiro.",
     },
   },
   {
@@ -889,7 +932,7 @@ export const AWARDS = [
   {
     year: "2013 & 2014",
     title: { pt: "Certificate of Achievement — ACM ICPC (IBM)", en: "Certificate of Achievement — ACM ICPC (IBM)" },
-    detail: { pt: "Maratona Internacional de Programação — IFCE Campus Crato.", en: "International Collegiate Programming Contest — IFCE Campus Crato." },
+    detail: { pt: "Maratona Internacional de Programação — IFCE Campus Crato. Em 2013: 5º lugar (equipe Rayanne Oliveira Barbosa, Jayr Alencar Pereira e Francisco Rodrigues; coach João Vilian de Moraes Lima Marinus), 14/09/2013. Em 2014: Honorable Mention.", en: "International Collegiate Programming Contest — IFCE Campus Crato. In 2013: 5th place (team Rayanne Oliveira Barbosa, Jayr Alencar Pereira and Francisco Rodrigues; coach João Vilian de Moraes Lima Marinus), 14 Sep 2013. In 2014: Honorable Mention." },
   },
   {
     year: "2013",
@@ -927,28 +970,412 @@ export const LANGUAGES = [
   { name: { pt: "Espanhol", en: "Spanish" }, level: { pt: "Compreensão razoável", en: "Basic / reading comprehension" } },
 ];
 
+export const GITHUB_ECOSYSTEM: GithubProjectItem[] = [
+  // ── 1. Pesquisa & Laboratórios Acadêmicos ──
+  {
+    id: "aac-ai-lab",
+    name: "AAC AI Lab",
+    org: "aac-ai-lab",
+    category: "research",
+    visibility: "hybrid",
+    period: "2024 – Atual",
+    summary: {
+      pt: "Laboratório de pesquisa em Inteligência Artificial e PLN aplicados à Comunicação Aumentativa e Alternativa (CAA), reunindo ferramentas públicas (EmoTalk, ConjugAI, e2t) e linhas de pesquisa em síntese telegráfica e datasets em português.",
+      en: "Research lab dedicated to AI and NLP for Augmentative and Alternative Communication (AAC), bringing together public tools (EmoTalk, ConjugAI, e2t) and ongoing Portuguese telegraphic synthesis and dataset research.",
+    },
+    tags: ["AAC", "NLP", "Rust", "Python", "JavaScript", "Portuguese"],
+    url: "https://github.com/aac-ai-lab",
+    demoUrl: "https://aac-ai-lab.github.io",
+    highlights: {
+      pt: [
+        "EmoTalk, ConjugAI e e2t (Emoji para Telegráfico) disponíveis publicamente com demos web",
+        "Pesquisa em datasets e transformação de sentenças telegráficas para CAA em português",
+      ],
+      en: [
+        "EmoTalk, ConjugAI, and e2t (Emoji to Telegraphic) publicly available with live web demos",
+        "Ongoing research on Portuguese telegraphic synthesis datasets and sentence transformation for AAC",
+      ],
+    },
+  },
+  {
+    id: "ufca-llms-praact",
+    name: "UFCA LLMs — PrAACT v2",
+    org: "ufca-llms",
+    category: "research",
+    visibility: "public",
+    period: "2023 – Atual",
+    summary: {
+      pt: "Iniciativa colaborativa de pesquisa em Comunicação Aumentativa e Alternativa preditiva baseada em Transformers e LLMs (PrAACT e PrAACT v2).",
+      en: "Collaborative research initiative on predictive Augmentative and Alternative Communication with Transformers and LLMs (PrAACT and PrAACT v2).",
+    },
+    tags: ["LLMs", "Transformers", "AAC", "Python", "UFCA"],
+    url: "https://github.com/ufca-llms/praact-v2",
+  },
+  {
+    id: "deepnlpf-org",
+    name: "DeepNLPF (Ecossistema Modular)",
+    org: "deepnlpf",
+    category: "research",
+    visibility: "public",
+    period: "2018 – 2023",
+    summary: {
+      pt: "Organização open source do framework publicado no LREC 2020, composta por 18 repositórios públicos: núcleo, dashboard gráfico, benchmarking e plugins para toolkits de PLN (SpaCy, Stanza, SciSpaCy, StanfordCoreNLP, SEMAFOR, SupWSD, entre outros).",
+      en: "Open-source organization for the LREC 2020 framework across 18 public repositories: core library, GUI dashboard, benchmarking suite, and plugins for third-party NLP toolkits (SpaCy, Stanza, SciSpaCy, StanfordCoreNLP, SEMAFOR, SupWSD, and more).",
+    },
+    tags: ["NLP", "Python", "18 repos", "LREC 2020", "Open Source"],
+    url: "https://github.com/deepnlpf",
+    demoUrl: "https://deepnlpf.github.io/site/",
+  },
+  {
+    id: "tmgufrpe",
+    name: "TMG / UFRPE — BioNLP & Text Mining",
+    org: "tmgufrpe",
+    category: "research",
+    visibility: "hybrid",
+    period: "2019 – 2022",
+    summary: {
+      pt: "Colaboração acadêmica no grupo Text Mining Group (UFRPE) em extração de relações biomédicas (BioNLP) e análise de sentimentos.",
+      en: "Academic collaboration with the Text Mining Group (UFRPE) on biomedical relation extraction (BioNLP) and sentiment analysis.",
+    },
+    tags: ["BioNLP", "Text Mining", "Research", "UFRPE"],
+    url: "https://github.com/tmgufrpe",
+    demoUrl: "https://tmgufrpe.github.io",
+  },
+
+  // ── 2. Sistemas Operacionais, Edge AI & Ferramentas Open Source ──
+  {
+    id: "aios-b-612",
+    name: "AIOS & Ecossistema B-612",
+    org: "aios-b-612",
+    category: "systems",
+    visibility: "hybrid",
+    period: "2026 – Atual",
+    summary: {
+      pt: "Exploração em sistemas operacionais e borda para IA (AIOS em Rust/Redox com modelos compactos locais), acompanhada do roteador local de ferramentas Laya Gateway, do editor científico PaperFlow e utilitários de administração SQLite.",
+      en: "Exploration in desktop and edge AI operating systems (AIOS in Rust/Redox with local small language models), alongside the local tool-routing Laya Gateway, PaperFlow scientific writing editor, and SQLite utilities.",
+    },
+    tags: ["Rust", "Redox OS", "Edge AI", "SLMs", "TypeScript"],
+    url: "https://github.com/aios-b-612",
+    demoUrl: "https://aios-b-612.github.io",
+    highlights: {
+      pt: [
+        "aios e fork de kernel Redox orientados a apps e SLMs locais",
+        "laya-gateway: gateway local de LLMs para seleção de ferramentas",
+        "paperflow: editor de escrita científica inspirado no Overleaf",
+      ],
+      en: [
+        "aios and Redox kernel fork tailored to local apps and small language models",
+        "laya-gateway: local LLM gateway for lightweight tool routing",
+        "paperflow: Overleaf-inspired scientific writing editor",
+      ],
+    },
+  },
+  {
+    id: "mcp-indicator",
+    name: "MCP Indicator (GNOME Shell Extension)",
+    org: "rodriguesfas",
+    category: "systems",
+    visibility: "public",
+    period: "2026",
+    summary: {
+      pt: "Extensão publicada no GNOME Extensions (#11408) que exibe no painel do Linux os servidores Model Context Protocol (MCP) configurados e em execução na máquina.",
+      en: "Published GNOME Shell extension (#11408) surfacing configured and running Model Context Protocol (MCP) servers directly in the Linux top bar.",
+    },
+    tags: ["GNOME Shell", "MCP", "Linux", "Open Source"],
+    url: "https://github.com/rodriguesfas/mcp-indicator",
+    demoUrl: "https://extensions.gnome.org/extension/11408/mcp-indicator",
+  },
+  {
+    id: "cursor-memory-mcp",
+    name: "Cursor Memory MCP & AI Dev Tooling",
+    org: "rodriguesfas",
+    category: "systems",
+    visibility: "public",
+    period: "2026",
+    summary: {
+      pt: "Conjunto de utilitários abertos para fluxo de trabalho com agentes de código: cursor-memory-mcp (servidor MCP + interface local de memória do Cursor), nvidia-harness (instalador unificado NVIDIA NIM) e opencode-terminal (plugin de terminal Linux).",
+      en: "Open-source developer utilities for AI coding workflows: cursor-memory-mcp (MCP server + local UI for Cursor memory), nvidia-harness (unified NVIDIA NIM installer), and opencode-terminal (Linux terminal plugin).",
+    },
+    tags: ["MCP", "Python", "Shell", "AI Tooling", "Linux"],
+    url: "https://github.com/rodriguesfas/cursor-memory-mcp",
+    highlights: {
+      pt: [
+        "cursor-memory-mcp — consulta e indexação local de históricos, planos e regras",
+        "nvidia-harness — configuração unificada de NVIDIA NIM para múltiplos editores",
+        "opencode-terminal — integração rápida de terminal Linux no OpenCode",
+      ],
+      en: [
+        "cursor-memory-mcp — local indexing and search over chats, plans, and rules",
+        "nvidia-harness — unified NVIDIA NIM setup across AI editors",
+        "opencode-terminal — Linux workspace terminal plugin for OpenCode",
+      ],
+    },
+  },
+  {
+    id: "nitrosense-linux",
+    name: "NitroSense Linux (GTK4) & Hibernate",
+    org: "rodriguesfas",
+    category: "systems",
+    visibility: "public",
+    period: "2026",
+    summary: {
+      pt: "Clone comunitário do Acer NitroSense para Linux em Python + GTK4 (testado em ANV15-51), acompanhado de utilitário de hibernação/suspensão para Ubuntu com NVIDIA.",
+      en: "Community Acer NitroSense clone for Linux built with Python and GTK4 (tested on ANV15-51), paired with hibernate/suspend restore tooling for Ubuntu + NVIDIA.",
+    },
+    tags: ["Linux", "Python", "GTK4", "Desktop", "Hardware Control"],
+    url: "https://github.com/rodriguesfas/nitrosense",
+  },
+  {
+    id: "dev-utilities-oss",
+    name: "Utilitários Web, Infra & APIs Abertas",
+    org: "rodriguesfas",
+    category: "systems",
+    visibility: "public",
+    period: "2023 – 2025",
+    summary: {
+      pt: "Ferramentas open source de produtividade e infraestrutura: git-board, SafeKeepDB (backup automatizado de MySQL com alertas), beats (observabilidade para CodeIgniter), inga (microcore FaaS), nebula-ml, statusquohub e APIs abertas brasileiras (holidays e places).",
+      en: "Open-source engineering utilities and APIs: git-board, SafeKeepDB (automated MySQL backups with notifications), beats (CodeIgniter performance insights), inga (microcore FaaS), nebula-ml, statusquohub, and Brazilian open APIs (holidays and places).",
+    },
+    tags: ["Python", "PHP", "JavaScript", "Shell", "APIs"],
+    url: "https://github.com/rodriguesfas/git-board",
+    demoUrl: "https://rodriguesfas.github.io/holidays/",
+  },
+
+  // ── 3. Aviação, Hardware, IoT & Aplicativos ──
+  {
+    id: "primeflight",
+    name: "PrimeFlight — Dados Aeronáuticos & Telemetria",
+    org: "primeflight",
+    category: "aviation-hardware",
+    visibility: "hybrid",
+    period: "2023 – 2026",
+    summary: {
+      pt: "Ecossistema de software voltado à aviação com wrappers Python open source para fontes brasileiras e internacionais — RAB (Registro Aeronáutico Brasileiro), AISWEB (DECEA), REDEMET, JetPhotos e CIV — além de módulos web de instrumentos e telemetria.",
+      en: "Aviation software ecosystem featuring open-source Python wrappers for Brazilian and international aviation data — RAB, AISWEB (DECEA), REDEMET, JetPhotos, and CIV — alongside telemetry and instrument modules.",
+    },
+    tags: ["Aviation", "Python", "DECEA", "RAB", "Telemetry"],
+    url: "https://github.com/primeflight",
+    demoUrl: "https://primeflight.github.io",
+  },
+  {
+    id: "ipm-biotrace-health",
+    name: "IPM & BioTrace — Saúde e Biofeedback",
+    org: "Bi0Trace",
+    category: "aviation-hardware",
+    visibility: "public",
+    period: "2020 – 2025",
+    summary: {
+      pt: "Repositórios abertos ligados à tecnologia em saúde: Injury Prevention Monitor (IPM, relacionado ao protótipo de sensor de pressão deletéria registrado em 2024) e o guia aberto BioTrace sobre biofeedback.",
+      en: "Open health-tech repositories: Injury Prevention Monitor (IPM, connected to the 2024 pressure-ulcer sensor IP prototype) and BioTrace, an open biofeedback guide.",
+    },
+    tags: ["Health Tech", "Biofeedback", "Sensors", "Open Source"],
+    url: "https://github.com/rodriguesfas/ipm",
+    demoUrl: "https://github.com/Bi0Trace/biotrace.github.io",
+  },
+  {
+    id: "hardware-iot-private-2026",
+    name: "Homestation & APEX Link (Hardware & Telemetria)",
+    org: "rodriguesfas",
+    category: "aviation-hardware",
+    visibility: "private",
+    period: "2026",
+    summary: {
+      pt: "Projetos pessoais recentes de hardware embarcado e telemetria: Homestation (estação ambiental com alimentação solar e dashboard local) e APEX Link (leitura passiva de telemetria automotiva OBD-II com visualização HUD).",
+      en: "Recent personal hardware and telemetry prototypes: Homestation (solar-powered environmental station with local dashboard) and APEX Link (read-only automotive OBD-II telemetry with HUD display).",
+    },
+    tags: ["IoT", "ESP8266", "OBD-II", "Telemetry", "Python"],
+  },
+  {
+    id: "tinycubesat-iot-classics",
+    name: "TinyCubeSat, TinyCluster, Gas-Monitor & Clássicos Arduino",
+    org: "rodriguesfas",
+    category: "aviation-hardware",
+    visibility: "public",
+    period: "2015 – 2021",
+    summary: {
+      pt: "Protótipos e bibliotecas abertas de embarcados, visão computacional e infraestrutura local: TinyCubeSat, TinyCluster, Gas-Monitor (medição de gás por peso), DAVI, VTron, Hidropoino, Reconhecimento Facial com OpenCV+Arduino, Sonar Processing, MonokArduino e bibliotecas LM35 / DMPH_L298N.",
+      en: "Open embedded prototypes, computer vision demos, and Arduino libraries: TinyCubeSat, TinyCluster, Gas-Monitor, DAVI, VTron, Hidropoino, Face Recognition with OpenCV+Arduino, Sonar Processing, MonokArduino, and LM35 / DMPH_L298N libraries.",
+    },
+    tags: ["Arduino", "OpenCV", "C++", "CubeSat", "Embedded"],
+    url: "https://github.com/tinycubesat",
+  },
+  {
+    id: "onbible",
+    name: "OnBible PWA",
+    org: "onbible",
+    category: "aviation-hardware",
+    visibility: "public",
+    period: "2021 – 2026",
+    summary: {
+      pt: "Aplicação web progressiva (PWA) aberta para leitura bíblica com suporte offline e API auxiliar.",
+      en: "Open-source Progressive Web App (PWA) for Bible reading with offline support and companion API.",
+    },
+    tags: ["PWA", "JavaScript", "Open Source"],
+    url: "https://github.com/onbible",
+    demoUrl: "https://onbible.github.io",
+  },
+
+  // ── 4. Docência, Extensão & Comunidade ──
+  {
+    id: "learning-skills-fap",
+    name: "Plataformas Acadêmicas UniFAP / NExTI",
+    org: "Learning-Skills-FAP",
+    category: "teaching-community",
+    visibility: "private",
+    period: "2025 – Atual",
+    summary: {
+      pt: "Sistemas institucionais desenvolvidos no contexto da docência e da coordenação do NExTI (UniFAP) para gestão da Mostra de Projetos Integradores e acompanhamento de Trabalhos de Conclusão de Curso (TCC).",
+      en: "Institutional web platforms built within university teaching and NExTI extension leadership (UniFAP) to support Capstone Project Showcases (Mostra PI) and Thesis (TCC) management.",
+    },
+    tags: ["UniFAP", "NExTI", "TypeScript", "Higher Education"],
+  },
+  {
+    id: "mobile-device-dev",
+    name: "Mobile Device Development (Exemplos Kotlin)",
+    org: "Mobile-Device-Development",
+    category: "teaching-community",
+    visibility: "public",
+    period: "2025",
+    summary: {
+      pt: "Repositórios didáticos públicos em Android + Kotlin criados para a disciplina de Desenvolvimento para Dispositivos Móveis: persistência SQLite, consumo de APIs REST com Retrofit, sensores do dispositivo e notificações em background.",
+      en: "Public Android + Kotlin teaching repositories created for the Mobile Device Development course: SQLite persistence, REST API integration with Retrofit, device sensors, and background notifications.",
+    },
+    tags: ["Kotlin", "Android", "Teaching", "UniFAP"],
+    url: "https://github.com/Mobile-Device-Development",
+  },
+  {
+    id: "workshops-maratona-metodologia",
+    name: "Workshops, Maratona de Programação & Metodologia Científica",
+    org: "rodriguesfas",
+    category: "teaching-community",
+    visibility: "public",
+    period: "2024 – 2025",
+    summary: {
+      pt: "Materiais abertos de formação técnica e científica: Workshop de Testes Unitários com Python, utilitário testscase para validação de soluções de maratona de programação e o Guia de Metodologia Científica para Computação.",
+      en: "Open technical and academic training materials: Python Unit Testing Workshop, testscase runner for competitive programming problems, and the Scientific Methodology Guide for Computer Science students.",
+    },
+    tags: ["Python", "Testing", "Competitive Programming", "Methodology"],
+    url: "https://github.com/rodriguesfas/Workshop-Testes-Unit-rios-com-Python",
+    demoUrl: "https://metodologiaemcomputacao.github.io",
+  },
+  {
+    id: "clube-dos-geeks",
+    name: "Clube dos Geeks Coding",
+    org: "ClubeDosGeeksCoding",
+    category: "teaching-community",
+    visibility: "public",
+    period: "2016 – 2019",
+    summary: {
+      pt: "Comunidade e acervo educacional open source com 24 repositórios públicos (76+ estrelas) sobre desenvolvimento web, APIs REST, aplicações desktop com Electron/NW.js, Arduino em tempo real e transcrição Tengwar.",
+      en: "Open-source educational community repository collection with 24 public repos (76+ stars) covering web development, REST APIs, Electron/NW.js desktop apps, real-time Arduino sensors, and Tengwar transcription.",
+    },
+    tags: ["Community", "Web", "Electron", "PHP", "Education"],
+    url: "https://github.com/ClubeDosGeeksCoding",
+  },
+  {
+    id: "obs-cnsf-enactus",
+    name: "Olimpíada Brasileira do Saber, CNSF Robots & Enactus",
+    org: "olimpiadabrasileiradosaber",
+    category: "teaching-community",
+    visibility: "hybrid",
+    period: "2017 – 2026",
+    summary: {
+      pt: "Iniciativas de educação, olimpíadas e impacto social: portais digitais, processamento de provas e emissão de certificados para a Olimpíada Brasileira do Saber (OBS); repositórios de robótica educacional (CNSF-Robots); e aplicativo móvel de extensão (ENACTUS-UNILEAO).",
+      en: "Education, olympiad, and social impact initiatives: exam portals, automated grading, and certificate generation for the Brazilian Knowledge Olympiad (OBS); school robotics repositories (CNSF-Robots); and community extension mobile app (ENACTUS-UNILEAO).",
+    },
+    tags: ["Education", "Olympiads", "Robotics", "Extension"],
+    url: "https://github.com/CNSF-Robots",
+  },
+
+  // ── 5. Ecossistemas de Engenharia & Ventures (Visão Geral) ──
+  {
+    id: "octor-ecosystem",
+    name: "Octor — Ecossistema de Saúde Digital & IA",
+    org: "0ctor",
+    category: "ventures",
+    visibility: "private",
+    period: "2023 – Atual",
+    summary: {
+      pt: "Ecossistema de engenharia da healthtech Octor reunindo aplicações web e mobile, serviços de prontuário e gestão clínica, calculadoras clínicas públicas, busca clínica, inteligência de negócios, automação de atendimento, agentes de IA e infraestrutura própria.",
+      en: "Engineering ecosystem behind the Octor healthtech platform spanning web and mobile apps, clinical management services, public clinical calculators, clinical search, BI, AI assistance, and self-hosted infrastructure.",
+    },
+    tags: ["Healthtech", "TypeScript", "Rust", "Python", "Clinical AI"],
+    demoUrl: "https://octor.com.br/",
+  },
+  {
+    id: "allytech-ecosystem",
+    name: "Allytech.digital — Hospedagem, Suíte Web & Verticais",
+    org: "ally-42",
+    category: "ventures",
+    visibility: "hybrid",
+    period: "2025 – Atual",
+    summary: {
+      pt: "Operação de engenharia digital contemplando plataforma de hospedagem, suíte proprietária de segurança/observabilidade para WordPress, produtos verticais (PolarEase e Mekano) e o utilitário aberto ping-log.",
+      en: "Digital engineering suite covering managed hosting, proprietary WordPress security and observability plugins, vertical software (PolarEase and Mekano), and the open-source ping-log watchdog.",
+    },
+    tags: ["Rust", "TypeScript", "PHP", "Python", "Web Ops"],
+    url: "https://github.com/ally-42/ping-log",
+    demoUrl: "https://allytech.digital/",
+  },
+  {
+    id: "coderealm-ecosystem",
+    name: "CodeRealm — Realm, PolarEase & Smart Signage",
+    org: "coderealmhub",
+    category: "ventures",
+    visibility: "hybrid",
+    period: "2020 – 2025",
+    summary: {
+      pt: "Ecossistema de software da Realm (marketplace e mídia móvel BagLed) e projetos derivados em sinalização digital (Smart Signage), pedidos comerciais (RS Pedidos) e automação embarcada para geladeiras inteligentes (PolarEase).",
+      en: "Software ecosystem behind Realm (marketplace and BagLed mobile media) plus spin-offs in digital signage (Smart Signage), order management (RS Pedidos), and embedded smart fridge automation (PolarEase).",
+    },
+    tags: ["Marketplace", "IoT", "Digital Signage", "Mobile", "Web"],
+    url: "https://github.com/coderealmhub",
+  },
+  {
+    id: "cronos-yaakov-revise",
+    name: "Cronos Cariri, Yaakov Tech & ReviseHub",
+    org: "cronoscariri",
+    category: "ventures",
+    visibility: "hybrid",
+    period: "2019 – 2025",
+    summary: {
+      pt: "Soluções verticais desenvolvidas em diferentes ciclos: Cronos Cariri (cronometragem esportiva por chip RFID), Yaakov Tech (produtos digitais como PrepStock, PrepMed, CrediWise, Birth Journal e QuoFyi) e ReviseHub (inspeção e manutenção veicular).",
+      en: "Vertical software initiatives across multiple cycles: Cronos Cariri (RFID race timing), Yaakov Tech (digital products including PrepStock, PrepMed, CrediWise, Birth Journal, and QuoFyi), and ReviseHub (vehicle inspection).",
+    },
+    tags: ["RFID", "SaaS", "Java", "Web", "Python"],
+    url: "https://github.com/rodriguesfas/prepstock",
+  },
+];
+
 export const NOW_ITEMS = {
   updated: { pt: "Dezembro de 2026", en: "December 2026" },
   items: [
     {
-      area: { pt: "Doutorado (CIn/UFPE)", en: "PhD Research (CIn/UFPE)" },
+      area: { pt: "Doutorado & AAC AI Lab (CIn/UFPE)", en: "PhD & AAC AI Lab (CIn/UFPE)" },
       text: {
-        pt: "Pesquisa em LLMs, modelos compactos (SLMs) e extração de informação clínica em português, sob orientação de Frederico Freitas e Rinaldo Lima.",
-        en: "Researching LLMs, Small Language Models (SLMs), and clinical information extraction in Portuguese, advised by Frederico Freitas and Rinaldo Lima.",
+        pt: "Pesquisa em LLMs, modelos compactos (SLMs), extração de informação clínica em português e Comunicação Aumentativa e Alternativa (aac-ai-lab / PrAACT v2), sob orientação de Frederico Freitas e Rinaldo Lima.",
+        en: "Researching LLMs, Small Language Models (SLMs), Portuguese clinical information extraction, and Augmentative and Alternative Communication (aac-ai-lab / PrAACT v2), advised by Frederico Freitas and Rinaldo Lima.",
       },
     },
     {
-      area: { pt: "Octor (Produção)", en: "Octor (Production)" },
+      area: { pt: "Octor & Allytech (Produção)", en: "Octor & Allytech (Production)" },
       text: {
-        pt: "Evolução do agente clínico Sereia (Rust, Redis, vLLM, Whisper) e motores determinísticos de decisão tipada (NLI) para clínicas médicas.",
-        en: "Advancing the Sereia clinical agent (Rust, Redis, vLLM, Whisper) and deterministic typed decision engines (NLI) for medical clinics.",
+        pt: "Evolução da plataforma clínica e de IA na Octor (agente Sereia, busca clínica e calculadoras) e de sistemas web, hospedagem e produtos verticais na Allytech.digital.",
+        en: "Advancing the clinical SaaS and AI platform at Octor (Sereia agent, clinical search, calculators) alongside web platforms, hosting, and vertical software at Allytech.digital.",
       },
     },
     {
-      area: { pt: "Docência & Conteúdo Aberto", en: "Teaching & Open Material" },
+      area: { pt: "Sistemas, Open Source & Lab", en: "Systems, Open Source & Lab" },
       text: {
-        pt: "Organização aberta das disciplinas universitárias, currículo docente e evolução deste jardim digital em ciência e engenharia.",
-        en: "Publishing university course materials, teaching CV, and evolving this digital garden across science and engineering.",
+        pt: "Experimentos em sistemas para Edge AI (aios-b-612), extensões Linux e ferramentas MCP (mcp-indicator, cursor-memory-mcp, nitrosense) e protótipos embarcados de telemetria.",
+        en: "Exploring edge AI systems (aios-b-612), Linux and MCP developer tools (mcp-indicator, cursor-memory-mcp, nitrosense), and embedded telemetry prototypes.",
+      },
+    },
+    {
+      area: { pt: "Docência & Extensão (UniFAP / NExTI)", en: "Teaching & Extension (UniFAP / NExTI)" },
+      text: {
+        pt: "Disciplinas nos cursos de ADS e SI, coordenação do NExTI, plataformas acadêmicas (Mostra PI e TCC) e publicação aberta de slides e repositórios didáticos.",
+        en: "Teaching in ADS and IS programs, coordinating NExTI extension, building academic platforms (Capstone Showcase & Thesis), and publishing open course slides and repositories.",
       },
     },
   ],

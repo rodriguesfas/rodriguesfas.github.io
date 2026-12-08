@@ -39,6 +39,14 @@ const statusLabel: Record<string, { pt: string; en: string }> = {
           ? "Sistemas projetados e operados de ponta a ponta — contexto, problema, arquitetura, compromissos técnicos e resultados verificados."
           : "Systems designed and operated end to end — context, problem statement, architecture, technical trade-offs, and verified outcomes."}
       </p>
+      <div class="hero-cta-row">
+        <a href={lang === "pt" ? "/open-source" : "/en/open-source"} class="btn-secondary">
+          {lang === "pt" ? "Explorar Open Source & Ecossistema GitHub →" : "Explore Open Source & GitHub Ecosystem →"}
+        </a>
+        <a href={lang === "pt" ? "/ventures" : "/en/ventures"} class="btn-secondary">
+          {lang === "pt" ? "Ver Ventures & Startups →" : "View Ventures & Startups →"}
+        </a>
+      </div>
     </div>
   </section>
 
@@ -92,7 +100,8 @@ const statusLabel: Record<string, { pt: string; en: string }> = {
   .page-hero { padding: 56px 0 40px; }
   .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
   .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
-  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 64ch; margin: 0 0 22px; }
+  .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .page-sec { padding: 48px 0; }
   .cases-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .case-card {

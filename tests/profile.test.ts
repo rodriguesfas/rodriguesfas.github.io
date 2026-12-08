@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EDUCATION, PROFILE, PUBLICATIONS, RESEARCH_LINES, SUPERVISIONS, TIMELINE, VENTURES } from "../src/data/profile";
+import { EDUCATION, GITHUB_ECOSYSTEM, PROFILE, PUBLICATIONS, RESEARCH_LINES, SUPERVISIONS, TIMELINE, VENTURES } from "../src/data/profile";
 
 describe("Profile & Academic Data Integrity", () => {
   it("contains valid verified researcher identity and canonical Lattes ID", () => {
@@ -46,6 +46,18 @@ describe("Profile & Academic Data Integrity", () => {
       expect(pub.bibtex).toMatch(/^@[a-z]+\{/);
       expect(pub.abstract.pt.length).toBeGreaterThan(20);
       expect(pub.abstract.en.length).toBeGreaterThan(20);
+    }
+  });
+
+  it("curates GitHub ecosystem with unique IDs and never links private-only repos", () => {
+    expect(GITHUB_ECOSYSTEM.length).toBeGreaterThanOrEqual(20);
+    const ids = new Set(GITHUB_ECOSYSTEM.map((g) => g.id));
+    expect(ids.size).toBe(GITHUB_ECOSYSTEM.length);
+
+    const privateOnly = GITHUB_ECOSYSTEM.filter((g) => g.visibility === "private");
+    expect(privateOnly.length).toBeGreaterThan(0);
+    for (const item of privateOnly) {
+      expect(item.url).toBeUndefined();
     }
   });
 });

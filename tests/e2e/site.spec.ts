@@ -6,6 +6,7 @@ const CORE_ROUTES = [
   "/publications",
   "/engineering",
   "/engineering/octor-sereia",
+  "/open-source",
   "/ventures",
   "/lab",
   "/knowledge",
@@ -21,6 +22,7 @@ const CORE_ROUTES = [
   "/en/",
   "/en/publications",
   "/en/research",
+  "/en/open-source",
 ];
 
 test.describe("Core Navigation, Console Health & Responsiveness", () => {
@@ -90,7 +92,7 @@ test.describe("Interactive Features", () => {
     await page.locator(".lang-btn").click();
     await expect(page).toHaveURL(/\/en\/?$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator("h1")).toContainText("Researcher");
+    await expect(page.locator("main h1").first()).toContainText("Researcher");
   });
 
   test("pesquisa restricted gate blocks unauthorized access and emits noindex", async ({ page }) => {
@@ -111,5 +113,16 @@ test.describe("Interactive Features", () => {
 
     await page.locator("[data-mobile-toggle]").click();
     await expect(page.locator("#mobile-nav-drawer")).toBeVisible();
+  });
+
+  test("open-source page filters categories cleanly", async ({ page }) => {
+    await page.goto("/open-source");
+    const allCount = await page.locator("[data-os-card]:visible").count();
+    expect(allCount).toBeGreaterThanOrEqual(20);
+
+    await page.locator('[data-os-filters] [data-cat="research"]').click();
+    const researchCount = await page.locator("[data-os-card]:visible").count();
+    expect(researchCount).toBeGreaterThanOrEqual(4);
+    expect(researchCount).toBeLessThan(allCount);
   });
 });

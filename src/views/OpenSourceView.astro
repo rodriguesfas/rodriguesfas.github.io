@@ -1,0 +1,199 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { GITHUB_ECOSYSTEM, PROFILE, type GithubCategory } from "../data/profile";
+import type { Lang } from "../data/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const categoryLabels: Record<GithubCategory, { pt: string; en: string }> = {
+  research: { pt: "Pesquisa & Labs", en: "Research & Labs" },
+  systems: { pt: "Sistemas, Edge AI & Tooling", en: "Systems, Edge AI & Tooling" },
+  "aviation-hardware": { pt: "Aviação, Hardware & IoT", en: "Aviation, Hardware & IoT" },
+  "teaching-community": { pt: "Docência & Comunidade", en: "Teaching & Community" },
+  ventures: { pt: "Ventures & Ecossistemas", en: "Ventures & Ecosystems" },
+};
+
+const visibilityMeta = {
+  public: { pt: "Open Source", en: "Open Source", cls: "tag-pill--accent" },
+  hybrid: { pt: "Público + Privado", en: "Public + Private", cls: "tag-pill--blue" },
+  private: { pt: "Privado · Visão Geral", en: "Private · Overview", cls: "tag-pill--amber" },
+} as const;
+
+const categoryEntries = Object.entries(categoryLabels) as Array<[GithubCategory, { pt: string; en: string }]>;
+
+const counts = {
+  total: GITHUB_ECOSYSTEM.length,
+  public: GITHUB_ECOSYSTEM.filter((i) => i.visibility === "public").length,
+  hybrid: GITHUB_ECOSYSTEM.filter((i) => i.visibility === "hybrid").length,
+  private: GITHUB_ECOSYSTEM.filter((i) => i.visibility === "private").length,
+};
+---
+
+<BaseLayout
+  title={lang === "pt" ? "Open Source & Ecossistema GitHub" : "Open Source & GitHub Ecosystem"}
+  description={
+    lang === "pt"
+      ? "Mapa de organizações, projetos open source, laboratórios de pesquisa, ferramentas Linux/MCP, aviação, hardware, docência e ecossistemas privados de Francisco Rodrigues no GitHub."
+      : "Map of GitHub organizations, open-source repositories, research labs, Linux/MCP tools, aviation wrappers, hardware, teaching repos, and private ecosystems by Francisco Rodrigues."
+  }
+  lang={lang}
+  alternatePath={lang === "pt" ? "/en/open-source" : "/open-source"}
+>
+  <section class="page-hero section-rule">
+    <div class="site-container">
+      <p class="eyebrow">GitHub · {lang === "pt" ? "Open Source & Ecossistema" : "Open Source & Ecosystem"}</p>
+      <h1 class="page-title font-serif-editorial">
+        {lang === "pt" ? "Projetos Open Source, Laboratórios e Organizações" : "Open Source, Research Labs & Organizations"}
+      </h1>
+      <p class="page-lead">
+        {lang === "pt"
+          ? "Curadoria das frentes mantidas no GitHub em pesquisa científica, sistemas operacionais/Edge AI, extensões Linux e MCP, dados aeronáuticos, hardware, docência e ecossistemas de produto. Projetos privados são apresentados apenas em visão de alto nível."
+          : "Curated map of GitHub work across scientific research, edge AI systems, Linux and MCP tooling, aviation data, hardware, teaching, and product ecosystems. Private initiatives are presented at high level only."}
+      </p>
+
+      <div class="hero-actions">
+        <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          github.com/rodriguesfas ↗
+        </a>
+        <a href={lang === "pt" ? "/engineering" : "/en/engineering"} class="btn-secondary">
+          {lang === "pt" ? "Estudos de Caso →" : "Case Studies →"}
+        </a>
+        <a href={lang === "pt" ? "/lab" : "/en/lab"} class="btn-secondary">
+          {lang === "pt" ? "Laboratório →" : "Laboratory →"}
+        </a>
+      </div>
+
+      <div class="os-filters" data-os-filters role="group" aria-label={lang === "pt" ? "Filtrar por categoria" : "Filter by category"}>
+        <button type="button" class="f-btn f-btn--active" data-cat="all">
+          {lang === "pt" ? "Todos" : "All"} ({counts.total})
+        </button>
+        {categoryEntries.map(([key, label]) => (
+          <button type="button" class="f-btn" data-cat={key}>
+            {label[lang]} ({GITHUB_ECOSYSTEM.filter((i) => i.category === key).length})
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec tech-grid-surface">
+    <div class="site-container os-grid">
+      {GITHUB_ECOSYSTEM.map((item) => {
+        const vis = visibilityMeta[item.visibility];
+        const cat = categoryLabels[item.category][lang];
+        return (
+          <article class="os-card" data-os-card data-cat={item.category}>
+            <div>
+              <div class="os-top">
+                <span class="os-cat">{cat}</span>
+                <span class:list={["tag-pill", vis.cls]}>{vis[lang]}</span>
+              </div>
+              <div class="os-head-row">
+                <h2 class="os-title font-serif-editorial">{item.name}</h2>
+                <span class="os-period">{item.period}</span>
+              </div>
+              {item.org && (
+                <p class="os-org">@{item.org}</p>
+              )}
+              <p class="os-summary">{item.summary[lang]}</p>
+              {item.highlights && (
+                <ul class="os-highlights">
+                  {item.highlights[lang].map((hl) => (
+                    <li>{hl}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div class="os-foot">
+              <div class="os-tags">
+                {item.tags.map((tag) => <span class="tag-pill">{tag}</span>)}
+              </div>
+              <div class="os-links">
+                {item.url && (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer" class="os-link">
+                    GitHub ↗
+                  </a>
+                )}
+                {item.demoUrl && (
+                  <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="os-link">
+                    {lang === "pt" ? "Site / Demo ↗" : "Live / Site ↗"}
+                  </a>
+                )}
+                {!item.url && !item.demoUrl && (
+                  <span class="os-private-note">
+                    {lang === "pt" ? "Repositório privado" : "Private repository"}
+                  </span>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const btns = document.querySelectorAll("[data-os-filters] [data-cat]");
+    const cards = document.querySelectorAll("[data-os-card]");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.dataset.cat || "all";
+        btns.forEach((b) => b.classList.toggle("f-btn--active", b === btn));
+        cards.forEach((c) => {
+          c.style.display = cat === "all" || c.dataset.cat === cat ? "" : "none";
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .page-hero { padding: 56px 0 36px; }
+  .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
+  .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 16px; }
+  .page-lead { font-size: 17px; color: var(--text-muted); max-width: 68ch; margin: 0 0 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+  .os-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+  .f-btn {
+    font-family: var(--font-mono); font-size: 11.5px; padding: 5px 11px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--text-muted);
+    cursor: pointer; border-radius: var(--radius-xs);
+  }
+  .f-btn--active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .page-sec { padding: 44px 0 64px; }
+  .os-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .os-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    transition: border-color var(--duration-fast);
+  }
+  .os-card:hover { border-color: var(--accent); }
+  .os-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .os-cat { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+  .os-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .os-title { font-size: 25px; line-height: 1.15; margin: 0; }
+  .os-period { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+  .os-org { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin: 4px 0 10px; }
+  .os-summary { font-size: 14.5px; color: var(--text-secondary); margin: 0; line-height: 1.58; }
+  .os-highlights { margin: 12px 0 0; padding-left: 18px; font-size: 13.5px; color: var(--text-muted); display: flex; flex-direction: column; gap: 4px; line-height: 1.5; }
+  .os-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--border); }
+  .os-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .os-links { display: flex; gap: 12px; align-items: center; font-family: var(--font-mono); font-size: 12px; }
+  .os-link { color: var(--accent); white-space: nowrap; }
+  .os-link:hover { text-decoration: underline; }
+  .os-private-note { color: var(--text-muted); font-size: 11px; }
+  @media (max-width: 860px) { .os-grid { grid-template-columns: 1fr; } }
+</style>

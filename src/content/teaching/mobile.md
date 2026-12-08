@@ -22,6 +22,15 @@ Disciplina leccionada na [UniFAP](https://unifapce.edu.br/) (Sistemas de Informa
 - **10 - Notificações e serviços em background** · [PDF](/disciplinas-slides/mobile/10%20-%20Notifica%C3%A7%C3%B5es%20e%20servi%C3%A7os%20em%20background.pdf) · [Web](/disciplinas-slides/viewer.html?file=%2Fdisciplinas-slides%2Fmobile%2F10%20-%20Notifica%C3%A7%C3%B5es%20e%20servi%C3%A7os%20em%20background.pdf)
 - **11 - Dialogs** · [PDF](/disciplinas-slides/mobile/11%20-%20Dialogs.pdf) · [Web](/disciplinas-slides/viewer.html?file=%2Fdisciplinas-slides%2Fmobile%2F11%20-%20Dialogs.pdf)
 
+## Repositórios Práticos (Android + Kotlin)
+
+Exemplos abertos mantidos na organização [`Mobile-Device-Development`](https://github.com/Mobile-Device-Development) como apoio às aulas práticas:
+
+- [SQLiteExample](https://github.com/Mobile-Device-Development/SQLiteExample) — Persistência de dados local com SQLite no Android
+- [RetrofitExample](https://github.com/Mobile-Device-Development/RetrofitExample) — Consumo de APIs REST e integração com backend
+- [DeviceExample](https://github.com/Mobile-Device-Development/DeviceExample) — Uso de recursos e sensores do dispositivo
+- [NotificationsServicesBackground](https://github.com/Mobile-Device-Development/NotificationsServicesBackground) — Notificações e serviços em background
+
 ## Bibliografia
 
 - [Kotlin com Android](https://www.casadocodigo.com.br/products/livro-kotlin-android)

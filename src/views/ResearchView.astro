@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PublicationList from "../components/PublicationList.astro";
-import { PROFILE, PUBLICATIONS, RESEARCH_LINES } from "../data/profile";
+import { GITHUB_ECOSYSTEM, PROFILE, PUBLICATIONS, RESEARCH_LINES } from "../data/profile";
 import type { Lang } from "../data/i18n";
 
 interface Props {
@@ -9,6 +9,7 @@ interface Props {
 }
 
 const { lang } = Astro.props;
+const researchRepos = GITHUB_ECOSYSTEM.filter((item) => item.category === "research");
 ---
 
 <BaseLayout
@@ -68,6 +69,44 @@ const { lang } = Astro.props;
     </div>
   </section>
 
+  <section class="page-sec section-rule">
+    <div class="site-container">
+      <div class="sec-bar">
+        <h2 class="sec-h2 font-serif-editorial">
+          {lang === "pt" ? "Laboratórios & Repositórios de Pesquisa" : "Research Labs & Repositories"}
+        </h2>
+        <a href={lang === "pt" ? "/open-source" : "/en/open-source"} class="sec-all">
+          {lang === "pt" ? "Ver todo o ecossistema GitHub →" : "Browse full GitHub ecosystem →"}
+        </a>
+      </div>
+      <div class="repo-grid">
+        {researchRepos.map((repo) => (
+          <article class="repo-card">
+            <div class="line-top">
+              <span class="line-period">{repo.period}</span>
+              <span class="tag-pill">{repo.org ? `@${repo.org}` : "GitHub"}</span>
+            </div>
+            <h3 class="repo-title font-serif-editorial">{repo.name}</h3>
+            <p class="line-summary">{repo.summary[lang]}</p>
+            <div class="repo-foot">
+              <div class="line-tags">
+                {repo.tags.slice(0, 4).map((t) => <span class="tag-pill">{t}</span>)}
+              </div>
+              <div class="repo-links">
+                {repo.url && (
+                  <a href={repo.url} target="_blank" rel="noopener noreferrer" class="sec-all">GitHub ↗</a>
+                )}
+                {repo.demoUrl && (
+                  <a href={repo.demoUrl} target="_blank" rel="noopener noreferrer" class="sec-all">Site ↗</a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="page-sec">
     <div class="site-container">
       <div class="sec-bar">
@@ -100,5 +139,10 @@ const { lang } = Astro.props;
   .line-advisors { font-size: 13px; color: var(--text-muted); margin: 0; }
   .line-summary { font-size: 14px; color: var(--text-secondary); margin: 6px 0 0; line-height: 1.55; flex: 1; }
   .line-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  @media (max-width: 960px) { .lines-grid { grid-template-columns: 1fr; } }
+  .repo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .repo-card { border: 1px solid var(--border); background: var(--surface); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .repo-title { font-size: 23px; line-height: 1.18; margin: 4px 0 0; }
+  .repo-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .repo-links { display: flex; gap: 12px; }
+  @media (max-width: 960px) { .lines-grid, .repo-grid { grid-template-columns: 1fr; } }
 </style>

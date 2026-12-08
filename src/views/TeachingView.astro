@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { PROFILE } from "../data/profile";
+import { GITHUB_ECOSYSTEM, PROFILE } from "../data/profile";
 import type { Lang } from "../data/i18n";
 
 interface Props {
@@ -10,6 +10,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const courses = (await getCollection("teaching")).sort((a, b) => a.data.order - b.data.order);
+const teachingRepos = GITHUB_ECOSYSTEM.filter((item) => item.category === "teaching-community");
 ---
 
 <BaseLayout
@@ -78,7 +79,7 @@ const courses = (await getCollection("teaching")).sort((a, b) => a.data.order - 
     </div>
   </section>
 
-  <section class="page-sec">
+  <section class="page-sec section-rule">
     <div class="site-container extra-teaching">
       <div class="extra-card">
         <span class="course-inst">UFCA / UAB · 2024</span>
@@ -102,6 +103,45 @@ const courses = (await getCollection("teaching")).sort((a, b) => a.data.order - 
         <a href="/knowledge/robotica/conceitos-basicos/sumario" class="course-go">
           {lang === "pt" ? "Ver material de robótica no Digital Garden →" : "Browse robotics material in Digital Garden →"}
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-sec">
+    <div class="site-container">
+      <div class="sec-head-row">
+        <h2 class="sec-h2 font-serif-editorial">
+          {lang === "pt" ? "Plataformas Acadêmicas, Repositórios Didáticos & Comunidade" : "Academic Platforms, Teaching Repos & Community"}
+        </h2>
+        <a href={lang === "pt" ? "/open-source" : "/en/open-source"} class="course-go">
+          {lang === "pt" ? "Ver todo o ecossistema GitHub →" : "Browse full GitHub ecosystem →"}
+        </a>
+      </div>
+      <div class="extra-teaching">
+        {teachingRepos.map((item) => (
+          <article class="extra-card">
+            <div class="course-top">
+              <span class="course-inst">{item.period}</span>
+              <span class="tag-pill">
+                {item.visibility === "private"
+                  ? lang === "pt" ? "Institucional" : "Institutional"
+                  : item.org ? `@${item.org}` : "Open Source"}
+              </span>
+            </div>
+            <h3 class="course-title font-serif-editorial">{item.name}</h3>
+            <p class="extra-desc">{item.summary[lang]}</p>
+            <div class="repo-links">
+              {item.url && (
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="course-go">GitHub ↗</a>
+              )}
+              {item.demoUrl && (
+                <a href={item.demoUrl} target="_blank" rel="noopener noreferrer" class="course-go">
+                  {lang === "pt" ? "Portal ↗" : "Website ↗"}
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
@@ -136,5 +176,8 @@ const courses = (await getCollection("teaching")).sort((a, b) => a.data.order - 
   .extra-teaching { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .extra-card { border: 1px solid var(--border); background: var(--surface); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
   .extra-desc { font-size: 14px; color: var(--text-muted); margin: 0; line-height: 1.55; }
+  .sec-head-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
+  .sec-head-row .sec-h2 { margin: 0; }
+  .repo-links { display: flex; gap: 14px; margin-top: auto; padding-top: 6px; }
   @media (max-width: 900px) { .course-grid, .extra-teaching { grid-template-columns: 1fr; } }
 </style>

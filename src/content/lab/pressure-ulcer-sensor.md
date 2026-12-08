@@ -5,6 +5,7 @@ area: "Hardware Biomédico & Saúde"
 stage: "completed"
 period: "2024"
 stack: ["Embedded Sensors", "Healthcare Tech", "Biomedical Prototyping"]
+repoUrl: "https://github.com/rodriguesfas/ipm"
 order: 2
 ---
 

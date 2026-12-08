@@ -9,7 +9,8 @@ featured: true
 order: 2
 stack: ["Python", "NLP Pipelines", "Multiprocessing", "Plugin Architecture", "GUI", "Database Persistence"]
 problem: "Integrar múltiplos toolkits de PLN (tokenização, análise sintática, anotação semântica) exige reescrever adaptadores para formatos, linguagens e representações incompatíveis, com execução sequencial lenta."
-outcome: "Framework extensível com gestão de plugins, execução paralela transparente, estatísticas de corpus e interface gráfica. Publicado no LREC 2020 (Marseille, França) e disponível na ACL Anthology."
+outcome: "Framework extensível com gestão de plugins, execução paralela transparente, estatísticas de corpus e interface gráfica. Publicado no LREC 2020 (Marseille, França) e mantido em organização open source com 18 repositórios."
+repoUrl: "https://github.com/deepnlpf"
 liveUrl: "https://deepnlpf.github.io/site/"
 paperUrl: "https://aclanthology.org/2020.lrec-1.895/"
 archNodes:
@@ -45,4 +46,5 @@ Pipelines reais de PLN raramente dependem de uma única biblioteca: pesquisadore
 
 - **Artigo internacional:** *DeepNLPF: A Framework for Integrating Third Party NLP Tools*, LREC 2020, ELRA / [ACL Anthology](https://aclanthology.org/2020.lrec-1.895/), pp. 7244–7251.
 - **Dissertação (UFPE):** disponível no [Repositório Institucional da UFPE](https://repositorio.ufpe.br/handle/123456789/37648).
+- **Organização Open Source (18 repositórios):** [github.com/deepnlpf](https://github.com/deepnlpf) — inclui núcleo, dashboard gráfico, benchmarking e plugins para toolkits como SpaCy, Stanza, SciSpaCy, StanfordCoreNLP, SEMAFOR, SupWSD e MongoDB.
 - **Documentação do projeto:** [deepnlpf.github.io/site](https://deepnlpf.github.io/site/).

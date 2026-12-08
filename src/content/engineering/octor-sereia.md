@@ -22,7 +22,7 @@ archNodes:
 
 ## Contexto
 
-A [Octor](https://octor.com.br/) (anteriormente qHoras) nasceu como sistema de agendamento online para clínicas e evoluiu para uma plataforma completa de gestão clínica: agenda, prontuário eletrônico, financeiro, controle de estoque, telemedicina, confirmações e automações de atendimento.
+A [Octor](https://octor.com.br/) (anteriormente qHoras) nasceu como sistema de agendamento online para clínicas e evoluiu para um ecossistema de saúde digital que abrange aplicações web e mobile, prontuário eletrônico, financeiro, telemedicina, busca clínica, calculadoras clínicas públicas ([calculadoras.octor.com.br](https://calculadoras.octor.com.br/)), inteligência de negócios, automações de atendimento e infraestrutura própria.
 
 Com o avanço de modelos de linguagem (LLMs) e reconhecimento de fala (ASR), o desafio deixou de ser apenas digitalizar formulários e passou a ser **reduzir atrito cognitivo e operacional na rotina clínica sem introduzir riscos de alucinação**.
 
