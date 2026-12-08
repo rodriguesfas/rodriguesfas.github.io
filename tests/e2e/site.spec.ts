@@ -10,6 +10,7 @@ const CORE_ROUTES = [
   "/lab",
   "/knowledge",
   "/disciplinas",
+  "/disciplinas/mobile",
   "/disciplinas/cv-docente",
   "/timeline",
   "/cv",
