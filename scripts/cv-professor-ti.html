@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Francisco de Assis de Souza Rodrigues — CV Professor de TI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10.5mm 13mm 10.5mm 13mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 8.7pt;
+      line-height: 1.38;
+      color: #1a242b;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: #145c4c;
+      text-decoration: none;
+    }
+
+    /* Header */
+    .header {
+      border-bottom: 1.8px solid #145c4c;
+      padding-bottom: 6.5pt;
+      margin-bottom: 8pt;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10pt;
+    }
+
+    .name {
+      font-size: 16.5pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0e3f35;
+      margin: 0 0 2pt 0;
+      line-height: 1.12;
+    }
+
+    .headline {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: #1f7a66;
+      margin: 0 0 5pt 0;
+    }
+
+    .badge-target {
+      background: #e9f4f1;
+      border: 1px solid #b8dbd2;
+      color: #0e3f35;
+      font-size: 7.9pt;
+      font-weight: 600;
+      padding: 3.5pt 8pt;
+      border-radius: 4pt;
+      white-space: nowrap;
+      text-align: right;
+      line-height: 1.3;
+    }
+
+    .badge-target span {
+      display: block;
+      font-weight: 400;
+      color: #2c5e52;
+      font-size: 7.3pt;
+    }
+
+    .contact-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 2pt;
+      font-size: 8pt;
+      color: #32424d;
+    }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2pt 7pt;
+    }
+
+    .contact-bar span {
+      white-space: nowrap;
+    }
+
+    .contact-bar .sep {
+      color: #9ab3ac;
+    }
+
+    /* Profile summary */
+    .summary {
+      background: #f4f9f7;
+      border-left: 3px solid #1f7a66;
+      padding: 6pt 9pt;
+      margin: 0 0 8.5pt 0;
+      font-size: 8.5pt;
+      line-height: 1.4;
+      color: #1f2d36;
+      border-radius: 0 3pt 3pt 0;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 9pt;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #0e3f35;
+      border-bottom: 1.2px solid #c3dcd5;
+      padding-bottom: 2pt;
+      margin: 0 0 6pt 0;
+      page-break-after: avoid;
+    }
+
+    /* Entries */
+    .entry {
+      margin-bottom: 6.5pt;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8pt;
+      margin-bottom: 1.5pt;
+    }
+
+    .entry-title {
+      font-size: 9pt;
+      font-weight: 700;
+      color: #132028;
+    }
+
+    .entry-org {
+      font-weight: 600;
+      color: #145c4c;
+    }
+
+    .entry-date {
+      font-size: 8pt;
+      font-weight: 600;
+      color: #4a606c;
+      white-space: nowrap;
+    }
+
+    .entry-desc {
+      font-size: 8.4pt;
+      color: #26353f;
+      margin: 1pt 0 0 0;
+      line-height: 1.37;
+    }
+
+    .entry-tech {
+      font-size: 7.9pt;
+      color: #425964;
+      margin: 1.5pt 0 0 0;
+    }
+
+    ul {
+      margin: 2pt 0 0 13pt;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 2pt;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Education compact list */
+    .edu-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 4.5pt;
+    }
+
+    .edu-item {
+      page-break-inside: avoid;
+    }
+
+    .edu-detail {
+      font-size: 8.2pt;
+      color: #344752;
+      margin-top: 0.8pt;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: #e6f3ef;
+      color: #0e3f35;
+      border: 1px solid #bddcd3;
+      border-radius: 3pt;
+      padding: 0.4pt 4pt;
+      font-size: 7.2pt;
+      font-weight: 600;
+      margin-left: 4pt;
+      vertical-align: middle;
+    }
+
+    /* Competency 2x2 Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6pt;
+    }
+
+    .skill-card {
+      background: #f8fbfa;
+      border: 1px solid #d5e5e0;
+      border-radius: 4pt;
+      padding: 5.5pt 7.5pt;
+      page-break-inside: avoid;
+    }
+
+    .skill-card h3 {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0e3f35;
+      margin: 0 0 2.5pt 0;
+    }
+
+    .skill-card p {
+      font-size: 8pt;
+      line-height: 1.35;
+      color: #26353f;
+      margin: 0;
+    }
+
+    /* Publications */
+    .pub-list {
+      margin: 0 0 0 13pt;
+      padding: 0;
+      font-size: 8.2pt;
+      line-height: 1.38;
+    }
+
+    .pub-list li {
+      margin-bottom: 2.8pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .compact-note {
+      font-size: 8pt;
+      color: #344752;
+      margin: 6pt 0 0 0;
+      padding-top: 5pt;
+      border-top: 1px solid #dce8e4;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABEÇALHO -->
+  <header class="header">
+    <div class="header-top">
+      <div>
+        <h1 class="name">Francisco de Assis de Souza Rodrigues</h1>
+        <p class="headline">Mestre e Doutorando em Ciência da Computação (CIn/UFPE) · MBA em Docência</p>
+      </div>
+      <div class="badge-target">
+        Candidatura: Professor de TI
+        <span>Juazeiro do Norte – CE · Ensino Superior</span>
+      </div>
+    </div>
+    <div class="contact-rows">
+      <div class="contact-bar">
+        <span><strong>Cidade:</strong> Juazeiro do Norte – CE</span>
+        <span class="sep">·</span>
+        <span><strong>Tel/WhatsApp:</strong> <a href="https://api.whatsapp.com/send/?phone=5588988480232">(88) 98848-0232</a></span>
+        <span class="sep">·</span>
+        <span><strong>E-mail:</strong> <a href="mailto:franciscosouzaacer@gmail.com">franciscosouzaacer@gmail.com</a></span>
+      </div>
+      <div class="contact-bar">
+        <span><strong>Portfólio:</strong> <a href="https://rodriguesfas.github.io">rodriguesfas.github.io</a></span>
+        <span class="sep">·</span>
+        <span><a href="http://buscatextual.cnpq.br/buscatextual/visualizacv.do?metodo=apresentar&id=K8165664Z5">Currículo Lattes</a></span>
+        <span class="sep">·</span>
+        <span><a href="https://orcid.org/0000-0003-4258-369X">ORCID</a></span>
+        <span class="sep">·</span>
+        <span><a href="https://github.com/rodriguesfas">GitHub</a></span>
+        <span class="sep">·</span>
+        <span><a href="https://www.linkedin.com/in/rodriguesfas/">LinkedIn</a></span>
+        <span class="sep">·</span>
+        <span><a href="https://scholar.google.com.br/citations?hl=pt-BR&user=pAVFIWwAAAAJ">Google Scholar</a></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESUMO -->
+  <div class="summary">
+    <strong>Perfil:</strong> Doutorando e Mestre em Ciência da Computação pela UFPE, com <strong>MBA em Docência no Ensino Superior</strong> e graduação em Análise e Desenvolvimento de Sistemas. Atuação como professor universitário nos cursos de <strong>ADS e Sistemas de Informação</strong> (UniFAP) e no ensino superior EAD (UFCA/UAB), além da coordenação de extensão no <strong>NExTI</strong>. Experiência com <strong>metodologias ativas e projetos integradores</strong>, pesquisa científica e desenvolvimento de software — <strong>Web (frontend e backend)</strong>, <strong>Mobile (Android)</strong>, fundamentos de <strong>Jogos</strong>, arquitetura de sistemas e Inteligência Artificial.
+  </div>
+
+  <!-- FORMAÇÃO ACADÊMICA E PEDAGÓGICA -->
+  <section>
+    <h2>Formação Acadêmica e Pedagógica</h2>
+    <div class="edu-grid">
+      <div class="edu-item">
+        <div class="entry-head">
+          <div class="entry-title">Doutorado em Ciência da Computação <span class="entry-org">— UFPE / Centro de Informática (CIn)</span></div>
+          <div class="entry-date">2024 – Atual</div>
+        </div>
+        <div class="edu-detail">Bolsista CAPES. Pesquisa em Inteligência Artificial e Processamento de Linguagem Natural aplicados à saúde clínica. Orientação: Prof. Dr. Frederico Freitas; coorientação: Prof. Dr. Rinaldo Lima.</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="entry-head">
+          <div class="entry-title">Mestrado em Ciência da Computação <span class="entry-org">— UFPE / Centro de Informática (CIn)</span></div>
+          <div class="entry-date">2017 – 2019</div>
+        </div>
+        <div class="edu-detail">Bolsista CAPES. Dissertação: <em>DeepNLPF: um framework para integrar análise linguística e anotação semântica de documentos de texto</em> (publicado no LREC 2020). Orientação: Prof. Dr. Robson Fidalgo e Prof. Dr. Rinaldo Lima.</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="entry-head">
+          <div class="entry-title">MBA em Docência no Ensino Superior <span class="entry-org">— Instituto Dom José (IDJ)</span><span class="pill-tag">Formação Pedagógica</span></div>
+          <div class="entry-date">2015 – 2016</div>
+        </div>
+        <div class="edu-detail">TCC: <em>As Tecnologias Como Ferramentas de Avaliação</em>. Orientação: Profa. MSc. Bia Barata. Didática do ensino superior, planejamento pedagógico, metodologias de ensino e avaliação com tecnologia.</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="entry-head">
+          <div class="entry-title">Graduação em Tecnologia em Automação Industrial (incompleto) <span class="entry-org">— IFCE Campus Juazeiro do Norte</span></div>
+          <div class="entry-date">2016 – 2017</div>
+        </div>
+        <div class="edu-detail">Bolsista de Iniciação Científica (PIBIC), orientação: Prof. MSc. Alan Kelvin.</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="entry-head">
+          <div class="entry-title">Graduação em Análise e Desenvolvimento de Sistemas (ADS) <span class="entry-org">— UniLeão</span></div>
+          <div class="entry-date">2011 – 2014</div>
+        </div>
+        <div class="edu-detail">TCC: <em>DAVI — Dispositivo de Apoio para Deficientes Visuais</em> (tecnologia assistiva). Monitor de Introdução a Algoritmos (2013–2014).</div>
+      </div>
+
+      <div class="edu-item">
+        <div class="entry-head">
+          <div class="entry-title">Formação Complementar em Robótica Educacional (120h) <span class="entry-org">— UFC / CED</span></div>
+          <div class="entry-date">2016</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA DOCENTE E EXTENSÃO -->
+  <section>
+    <h2>Experiência Docente, Projetos Integradores e Extensão</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Professor Universitário (ADS e SI) &amp; Coordenador do NExTI <span class="entry-org">— UniFAP</span></div>
+        <div class="entry-date">Juazeiro do Norte – CE</div>
+      </div>
+      <ul>
+        <li><strong>Disciplinas de Web, Mobile e Engenharia:</strong> <em>Desenvolvimento para Dispositivos Móveis</em> (Android com Kotlin, interfaces, navegação, banco de dados local, integração com APIs, câmera/GPS/sensores e notificações); <em>Projeto Integrador — Projeto e Desenvolvimento Web</em>; <em>Engenharia de Software</em> (requisitos, modelagem, arquitetura, métodos ágeis, testes e qualidade); <em>Tópicos Especiais em SI</em> (nuvem, microsserviços, DevOps, IA e visão computacional).</li>
+        <li><strong>Outras disciplinas ministradas:</strong> <em>Projeto Integrador — Governança de TIC</em> (COBIT, ITIL, PMBOK), <em>Organização e Arquitetura de Computadores</em>, <em>Ciência de Dados (EAD)</em>, <em>Biohacking, Deep Web &amp; Criptografia</em> e <em>Estágio Supervisionado</em>.</li>
+        <li><strong>Extensão e Metodologias Ativas (NExTI):</strong> Coordenação do Núcleo de Extensão em TI, orientando alunos no desenvolvimento de softwares reais para empresas e organizações da região (Aprendizagem Baseada em Projetos), além de oficinas práticas (Scrum, Docker, testes automatizados e segurança).</li>
+        <li><strong>Atividades Acadêmicas:</strong> Participação em bancas de TCC, orientação de estágio e projetos integradores, avaliação de trabalhos e organização de eventos acadêmicos.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Professor Universitário (Modalidade EAD) <span class="entry-org">— UFCA / UAB</span></div>
+        <div class="entry-date">2024</div>
+      </div>
+      <p class="entry-desc">Aulas teóricas e práticas da disciplina <em>Design Audiovisual</em> no Curso Superior de Tecnologia em Produção Multimídia, com atualização de conteúdo, orientação de projetos e reuniões pedagógicas.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Professor de Robótica Educacional <span class="entry-org">— Colégio Nossa Senhora de Fátima</span></div>
+        <div class="entry-date">2019 – 2022</div>
+      </div>
+      <p class="entry-desc">Aulas de robótica para Ensino Fundamental e Ensino Médio em Barbalha – CE, com treinamento de equipes para competições nacionais (OBR, OBSat, TJR e TBR).</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Professor de Informática, Programação e Robótica <span class="entry-org">— Colégio Objetivo</span></div>
+        <div class="entry-date">2016 – 2017 · 2019 – 2021</div>
+      </div>
+      <p class="entry-desc">Ensino de lógica de programação, informática e robótica (Educação Infantil ao Ensino Médio) em Juazeiro do Norte – CE, orientação de projetos para feiras de ciências e preparação para olimpíadas de informática (OBI, OCI e torneio Robots).</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Monitor de Introdução a Algoritmos <span class="entry-org">— UniLeão</span></div>
+        <div class="entry-date">2013 – 2014</div>
+      </div>
+      <p class="entry-desc">Apoio em sala de aula, revisão de conteúdo e atendimento de dúvidas dos alunos de graduação em algoritmos (Java e C/C++).</p>
+    </div>
+  </section>
+
+  <!-- PÁGINA 2 -->
+  <div class="page-break"></div>
+
+  <!-- COMPETÊNCIAS TÉCNICAS -->
+  <section>
+    <h2>Competências Técnicas e Áreas de Atuação</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>Desenvolvimento Web (Frontend e Backend)</h3>
+        <p><strong>Frontend e Interface:</strong> HTML5, CSS3, JavaScript, Angular, Bootstrap, Framework7, telas responsivas e painéis administrativos.<br />
+        <strong>Backend e Servidores:</strong> Python (FastAPI, Flask, Django), PHP (Laravel, CodeIgniter), Node.js, Java, Rust (Actix), APIs REST e microsserviços.<br />
+        <strong>Bancos de Dados e Nuvem:</strong> MySQL, PostgreSQL, SQLite, MongoDB, Redis, Docker, CI/CD, AWS, Azure e Linux.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Desenvolvimento Mobile (Android e Híbrido)</h3>
+        <p><strong>Android Nativo:</strong> Android Studio, Kotlin e Java, arquitetura MVVM, criação de layouts, navegação entre telas e ciclo de vida de aplicativos.<br />
+        <strong>Recursos do Aparelho:</strong> Banco local (SQLite), integração com APIs, câmera, GPS, sensores, Bluetooth, notificações e tarefas em segundo plano.<br />
+        <strong>Apps Web Mobile:</strong> Interfaces adaptadas para celular com Framework7 e Web responsiva.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Desenvolvimento de Jogos e Multimídia</h3>
+        <p><strong>Fundamentos de Jogos:</strong> Programação de jogos 2D, ciclo de atualização (game loop), sprites, controles, detecção de colisão, efeitos sonoros, prototipação e documentação de jogos (GDD).<br />
+        <strong>Experiência Prática:</strong> Autor do e-book didático <em>Champs da Galáxia — Introdução ao Desenvolvimento de Jogos com Java</em> (2014), criação de jogos 2D e docência em <em>Design Audiovisual</em>.</p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Engenharia de Software, Ensino e IA</h3>
+        <p><strong>Ensino e Gestão de Projetos:</strong> Metodologias Ativas, Aprendizagem Baseada em Projetos (PBL), Projetos Integradores, Scrum/Ágil, Engenharia de Requisitos, Testes, Segurança (OWASP) e Governança de TI.<br />
+        <strong>Inteligência Artificial:</strong> Modelos de Linguagem (LLMs), Processamento de Linguagem Natural, Machine Learning, Deep Learning e Visão Computacional.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA PROFISSIONAL EM TECNOLOGIA (UM BLOCO POR EMPRESA) -->
+  <section>
+    <h2>Experiência Profissional em Tecnologia e Startups</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Co-fundador e Engenheiro de Software <span class="entry-org">— Octor (octor.com.br)</span></div>
+        <div class="entry-date">2024 – Atual</div>
+      </div>
+      <p class="entry-desc">Sistema web de gestão para clínicas médicas e consultórios (agendamento, prontuário eletrônico, financeiro, telemedicina e automações via WhatsApp). Responsável pela arquitetura, desenvolvimento das APIs e recursos de Inteligência Artificial em produção (assistente clínico, transcrição de áudio e leitura automática de documentos).</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> Python (FastAPI), Rust (Actix), PHP, Redis, MySQL, SQLite, Docker, Linux, LLMs e Whisper.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Consultor (Advisor) de Tecnologia <span class="entry-org">— Clínica NeuroEspectro</span></div>
+        <div class="entry-date">2024 – Atual</div>
+      </div>
+      <p class="entry-desc">Consultoria em tecnologia para clínica especializada em transtornos cognitivos, apoiando a implantação de telemedicina, prontuário eletrônico e automação de rotinas internas.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Fundador e Engenheiro de Software <span class="entry-org">— CoWatch (cowatch.com.br)</span></div>
+        <div class="entry-date">2024 – 2026</div>
+      </div>
+      <p class="entry-desc">Plataforma web e mobile para gestão de fazendas e rebanhos leiteiros, com painel financeiro, controle de produção de leite, pesagens e manejo animal com acesso por celular e computador.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> PHP (CodeIgniter), JavaScript, Framework7, Python (FastAPI) e MySQL.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Desenvolvedor Backend Python <span class="entry-org">— NoVerde / Dotz</span></div>
+        <div class="entry-date">Jan/2023 – Mai/2023</div>
+      </div>
+      <p class="entry-desc">Atuação no time de tecnologia financeira (sistema de pagamento de empréstimos): desenvolvimento de novas funcionalidades em APIs, testes automatizados e migração de sistema legado de Ruby para Python.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> Python, PostgreSQL, AWS (Lambda, SQS, S3, CloudWatch), Airflow, ELK e Ruby.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Co-fundador e Engenheiro de Software <span class="entry-org">— Realm (realm.com.br)</span></div>
+        <div class="entry-date">2022 – 2023</div>
+      </div>
+      <p class="entry-desc">Startup de publicidade digital móvel em mochilas com tela de LED para entregadores (<em>BagLed</em>). Desenvolvimento do site institucional, sistema de rastreamento em rota, monitoramento das mochilas em campo e painel de métricas para anunciantes.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> Python (FastAPI), PHP (CodeIgniter), JavaScript, MySQL, Docker e AWS.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Pesquisador e Desenvolvedor em Inteligência Artificial <span class="entry-org">— NeuralMind (Bolsa FACEPE)</span></div>
+        <div class="entry-date">Mai/2022 – Nov/2022</div>
+      </div>
+      <p class="entry-desc">Pesquisa e desenvolvimento no <em>NeuralSearchX</em>, sistema de busca em grandes bases de documentos capaz de responder perguntas usando modelos de linguagem.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> Python, FastAPI, Transformers, Docker, AWS S3 e Azure.</p>
+    </div>
+  </section>
+
+  <!-- PÁGINA 3 -->
+  <div class="page-break"></div>
+
+  <!-- CONTINUAÇÃO EXPERIÊNCIA PROFISSIONAL -->
+  <section>
+    <h2>Experiência Profissional (Continuação)</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Co-fundador e Engenheiro de Software <span class="entry-org">— Zafie (zafie.com.br)</span></div>
+        <div class="entry-date">2021 – 2022</div>
+      </div>
+      <p class="entry-desc">Plataforma web de cardápio digital e pedidos online para restaurantes e lanchonetes, com leitura por QR Code na mesa, integração com WhatsApp, cupons promocionais e painel de gestão de pedidos.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> PHP (CodeIgniter), JavaScript, HTML, CSS, Bootstrap e MySQL.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Desenvolvedor de Software <span class="entry-org">— Cronos Cariri</span></div>
+        <div class="entry-date">2019 – 2020</div>
+      </div>
+      <p class="entry-desc">Desenvolvimento de coletor de chips eletrônicos (RFID Impinj) para cronometragem automática de atletas em corridas de rua e eventos esportivos.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> Java, Python, Angular, Node.js, MongoDB e WebSockets.</p>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Fundador e Desenvolvedor Educacional <span class="entry-org">— CreateLab</span></div>
+        <div class="entry-date">2019</div>
+      </div>
+      <p class="entry-desc">Startup de educação tecnológica para escolas: produção de material didático de programação e robótica, capacitação de professores, montagem de kits pedagógicos e desenvolvimento de portal online para escolas e alunos.</p>
+      <p class="entry-tech"><strong>Tecnologias:</strong> PHP (Laravel), Angular, JavaScript, HTML, CSS, MySQL, Arduino e LEGO.</p>
+    </div>
+  </section>
+
+  <!-- PROJETOS AUTORAIS POR ÁREA -->
+  <section>
+    <h2>Projetos Autorais em Mobile, Jogos e Web</h2>
+    <ul>
+      <li><strong>Aplicativos Android (Java / Android Studio):</strong> <em>Listir</em> (apoio à rotina de crianças com autismo), <em>Andruino Bluetooth</em> (controle de sensores embarcados), <em>Vtron Car / Home</em> (automação veicular e residencial), <em>DuSitio</em> (venda de alimentos naturais) e orientação do aplicativo estudantil <em>Nutri Organic</em>.</li>
+      <li><strong>Jogos 2D (Java):</strong> Desenvolvimento dos jogos <em>Champs da Galáxia</em>, <em>Odisseia</em> e <em>Quebra-cabeça</em>, acompanhados de material didático aberto sobre programação de jogos.</li>
+      <li><strong>Portais Web e Sistemas Educacionais:</strong> Portais <em>Thor</em> (cadastro de escolas) e <em>Loki</em> (provas online) da Olimpíada Brasileira do Saber (OBS), além do portal educacional <em>Clube dos Geeks</em> e do guia <em>Metodologia em Computação</em>.</li>
+    </ul>
+  </section>
+
+  <!-- PUBLICAÇÕES, MATERIAL DIDÁTICO E PRÊMIOS -->
+  <section>
+    <h2>Publicações, Material Didático e Prêmios</h2>
+    <ul class="pub-list">
+      <li><strong>[Artigo Internacional — LREC 2020]</strong> RODRIGUES, F.; LIMA, R.; DOMINGUES, W.; FIDALGO, R.; CHIFU, A.; ESPINASSE, B.; FOURNIER, S. <em>DeepNLPF: A Framework for Integrating Third Party NLP Tools</em>. 12th Language Resources and Evaluation Conference, Marseille, França, ELRA / ACL Anthology, pp. 7244–7251, 2020.</li>
+      <li><strong>[Artigo — IEEE LARS/SBR/WRE 2019]</strong> PEREIRA, J.; MELO, M.; FRANCO, N.; RODRIGUES, F.; COELHO, A.; FIDALGO, R. <em>Using Assistive Robotics for Aphasia Rehabilitation</em>. IEEE Latin American Robotics Symposium, pp. 387–392, 2019.</li>
+      <li><strong>[Artigo Preprint — 2024]</strong> PEREIRA, J.; RODRIGUES, F.; PEREIRA, J.; ZANCHETTIN, C.; FIDALGO, R. <em>Enhancing Augmentative and Alternative Communication with Card Prediction and Colourful Semantics</em>. arXiv:2405.15896, 2024.</li>
+      <li><strong>[E-book Didático — Jogos]</strong> RODRIGUES, F. A. S. <em>Champs da Galáxia: Introdução ao Desenvolvimento de Jogos com Java</em>. Licença Creative Commons, Juazeiro do Norte – CE, 2014.</li>
+      <li><strong>[Palestras, Minicursos e Congressos]</strong> Apresentação de trabalhos no 13º CONIC-SEMESP (2013) e VII Semana de Iniciação Científica da FJN (2015); palestras e minicursos no IFCE (SNCT e SeTAI) e FLISOL.</li>
+      <li><strong>[Prêmios]</strong> Certificado de Conquista na <strong>ICPC</strong> (Maratona Internacional de Programação — ACM/IBM, 2013 e 2014); Finalista na <strong>MOCINN/MOCICA</strong> com credenciamento FENECIT (2016); Certificado de Ouro na <strong>II Sinfor / IV Mostra de Projetos Integradores</strong> (UniLeão, 2011).</li>
+    </ul>
+    <p class="compact-note">
+      <strong>Currículo online, slides de aulas e repositórios públicos:</strong> <a href="https://rodriguesfas.github.io/disciplinas/cv-docente">rodriguesfas.github.io/disciplinas/cv-docente</a> · <a href="https://rodriguesfas.github.io/disciplinas/">rodriguesfas.github.io/disciplinas</a> · <a href="https://github.com/rodriguesfas">github.com/rodriguesfas</a>
+    </p>
+  </section>
+
+</body>
+</html>

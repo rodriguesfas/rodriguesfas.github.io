@@ -15,7 +15,7 @@
     "serve": "docusaurus serve",
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
-    "cv:pdf": "node scripts/generate-cv-pdfs.mjs"
+    "cv:pdf": "node scripts/generate-cv-pdfs.mjs && node scripts/generate-cv-professor-ti.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "3.9.2",
