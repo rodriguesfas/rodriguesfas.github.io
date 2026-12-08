@@ -19,6 +19,12 @@ npm run test:e2e     # suíte Playwright (navegação, tema, ⌘K, filtros, i18n
 
 ## Publicação (GitHub Pages)
 
+Atalho local:
+
+```bash
+make deploy          # roda check + test + build, valida branch main limpa e publica via GitHub Actions
+```
+
 O workflow `.github/workflows/deploy.yml` executa automaticamente em push na branch `main` (ou via `workflow_dispatch`):
 1. `npm ci`
 2. `npm run check && npm test`

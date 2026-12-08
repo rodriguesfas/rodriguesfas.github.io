@@ -1,17 +1,19 @@
 # Site pessoal — Astro 5 (rodriguesfas.github.io)
-# Uso: make help | make up | make down | make status | make build …
+# Uso: make help | make up | make down | make status | make build | make deploy …
 
 .DEFAULT_GOAL := help
 
-PORT     ?= 4321
-HOST     ?= 0.0.0.0
-PID_DIR  := .make
-PID_FILE := $(PID_DIR)/dev.pid
-LOG_FILE := $(PID_DIR)/dev.log
-NPM      ?= npm
+PORT          ?= 4321
+HOST          ?= 0.0.0.0
+DEPLOY_BRANCH ?= main
+DEPLOY_REMOTE ?= origin
+PID_DIR       := .make
+PID_FILE      := $(PID_DIR)/dev.pid
+LOG_FILE      := $(PID_DIR)/dev.log
+NPM           ?= npm
 
 .PHONY: help install deps up dev down restart status logs \
-	build preview serve clear check test test-e2e cv-pdf migrate \
+	build preview serve clear check test test-e2e deploy cv-pdf migrate \
 	sync-pesquisa sync-disciplinas-slides convert-disciplinas-slides clean
 
 help: ## Lista os comandos disponíveis
@@ -19,7 +21,7 @@ help: ## Lista os comandos disponíveis
 	@grep -E '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
 		awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36mmake %-26s\033[0m %s\n", $$1, $$2}'
 	@echo ""
-	@echo "Variáveis: PORT=$(PORT)  HOST=$(HOST)"
+	@echo "Variáveis: PORT=$(PORT)  HOST=$(HOST)  DEPLOY_BRANCH=$(DEPLOY_BRANCH)"
 
 install: ## Instala dependências (npm install)
 	$(NPM) install
@@ -92,6 +94,34 @@ serve: ## Serve o build já gerado em ./dist (rode make build antes)
 
 clear: ## Limpa cache do Astro (.astro)
 	rm -rf .astro
+
+deploy: check test build ## Valida, faz build e publica no GitHub Pages (push main / GitHub Actions)
+	@CUR_BRANCH=$$(git rev-parse --abbrev-ref HEAD); \
+	if [ "$$CUR_BRANCH" != "$(DEPLOY_BRANCH)" ]; then \
+		echo "Erro: você está na branch '$$CUR_BRANCH'. Troque para '$(DEPLOY_BRANCH)' (ou use DEPLOY_BRANCH=$$CUR_BRANCH) antes de rodar make deploy."; \
+		exit 1; \
+	fi
+	@if [ -n "$$(git status --porcelain)" ]; then \
+		echo "Erro: há alterações não commitadas. Faça commit antes de rodar make deploy."; \
+		git status -s; \
+		exit 1; \
+	fi
+	@LOCAL_SHA=$$(git rev-parse HEAD); \
+	REMOTE_SHA=$$(git rev-parse $(DEPLOY_REMOTE)/$(DEPLOY_BRANCH) 2>/dev/null || echo ""); \
+	if [ "$$LOCAL_SHA" != "$$REMOTE_SHA" ]; then \
+		echo "Publicando $(DEPLOY_BRANCH) → $(DEPLOY_REMOTE)/$(DEPLOY_BRANCH) …"; \
+		git push $(DEPLOY_REMOTE) $(DEPLOY_BRANCH); \
+	elif command -v gh >/dev/null 2>&1; then \
+		echo "$(DEPLOY_BRANCH) já está sincronizada com $(DEPLOY_REMOTE); disparando workflow deploy.yml …"; \
+		gh workflow run deploy.yml --ref $(DEPLOY_BRANCH); \
+	else \
+		echo "$(DEPLOY_BRANCH) já está sincronizada com $(DEPLOY_REMOTE). Instale 'gh' ou faça um novo commit para acionar o GitHub Actions."; \
+		exit 0; \
+	fi
+	@echo "Deploy acionado no GitHub Actions → https://rodriguesfas.github.io/"
+	@if command -v gh >/dev/null 2>&1; then \
+		echo "Acompanhe com: gh run list --workflow=deploy.yml --limit 3"; \
+	fi
 
 cv-pdf: ## Gera PDF do CV Docente em static/cv/
 	$(NPM) run cv:pdf
