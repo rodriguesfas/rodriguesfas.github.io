@@ -96,8 +96,8 @@ const p = lang === "pt" ? "" : "/en";
   .eyebrow { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 12px; }
   .page-title { font-size: var(--text-3xl); line-height: 1.06; margin: 0 0 14px; }
   .page-lead { font-size: 18px; color: var(--text-muted); max-width: 56ch; margin: 0; }
-  .about-photo { aspect-ratio: 1; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
-  .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .about-photo { aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.06); display: block; }
   .page-sec { padding: 40px 0 64px; }
   @media (max-width: 720px) { .about-hero-grid { grid-template-columns: 1fr; } .about-photo { max-width: 220px; } }
 </style>

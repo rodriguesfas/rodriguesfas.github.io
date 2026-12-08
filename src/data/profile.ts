@@ -60,7 +60,7 @@ export const PROFILE = {
   phoneDisplay: "(88) 98848-0232",
   whatsappUrl: "https://api.whatsapp.com/send/?phone=5588988480232",
   siteUrl: "https://rodriguesfas.github.io",
-  portrait: "/img/portrait.jpg",
+  portrait: "/img/profile-pic3.jpg",
   links: {
     github: "https://github.com/rodriguesfas",
     gitlab: "https://gitlab.com/rodriguesfas",
