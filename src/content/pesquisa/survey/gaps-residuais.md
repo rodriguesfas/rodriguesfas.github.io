@@ -64,6 +64,10 @@ group: "Survey"
   <h2>3. Implicação para a tese</h2>
   <p>O survey sustenta um problema científico centrado em <strong>G1∩G2∩G3</strong> (IE→KG clínico pt-BR + regimes + eval de construção), com <strong>G4</strong> como extensão temporal se houver dados. Isto alinha-se à contribuição&nbsp;3 esboçada em <a href="/pesquisa/estrutura_tese_tres_contribuicoes">três contribuições</a> e à linha O11 — agora com evidência de que EN avançou em GraphRAG enquanto PT parou em IE/ontologia leve/terminologia.</p>
 
-  <p class="foot"><a href="/pesquisa/survey/">índice survey</a> · <a href="/pesquisa/survey/sintese">síntese</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/matriz_oportunidades">O01–O20</a>. 28/11/2026.</p>
+  <div class="box">
+    <p><strong>Actualização 08/12/2026 (checagem de saturação):</strong> a revisão sistemática de <a href="https://doi.org/10.1038/s41746-026-03364-0">Gorenshtein et al. (npj Digital Medicine, dez/2026)</a>, o survey de RAG biomédico de <a href="https://doi.org/10.1007/s10462-026-11743-y">He et al. (AI Review, 2026)</a>, o survey de SLMs de <a href="https://arxiv.org/abs/2504.17119">Garg et al. (2025)</a> e o trabalho de normalização ontológica <a href="https://arxiv.org/abs/2609.10055">OntologyAligner (Song et al., set/2026)</a> reforçam a escolha de <strong>foco único na construção e validação ontológica de KGs a partir de narrativas clínicas (G1∩G3, com extensão temporal G4)</strong> — diferenciando a tese dos surveys recentes centrados em consumo de KG/GraphRAG. Detalhe completo em <a href="/pesquisa/panorama-surveys-lacunas-2026">surveys 2025–2026 e lacunas</a> e <a href="/pesquisa/bibliografia">bibliografia §3c</a> (contagem S01–S52 preservada).</p>
+  </div>
+
+  <p class="foot"><a href="/pesquisa/survey/">índice survey</a> · <a href="/pesquisa/survey/sintese">síntese</a> · <a href="/pesquisa/survey/matriz_artigos">matriz</a> · <a href="/pesquisa/matriz_oportunidades">O01–O20</a> · <a href="/pesquisa/panorama-surveys-lacunas-2026">surveys 2025–2026 e lacunas</a>. 28/11/2026 · nota 08/12/2026.</p>
 
 </div>

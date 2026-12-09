@@ -60,8 +60,8 @@ group: "Diário"
   <p><em>Gap documentado:</em> extracção quando a informação é implícita, negada, hipotética ou terminologicamente ambígua.</p>
 
   <h3>2.5 Modelos pequenos / locais</h3>
-  <p>Levantamentos e estudos de hospital em língua não inglesa (surveys 2026; avaliações on-prem) apontam: SLMs vão bem em classificação/QA simples; pioram em sumarização clínica, PII e tarefas complexas; eficiência ≠ confiabilidade. Detalhe e DOIs adicionais entram na <a href="/pesquisa/bibliografia">bibliografia</a> à medida que a leitura dos full texts fechar.</p>
-  <p><em>Gap documentado (direcção):</em> SLMs em tarefas clínicas complexas com avaliação de segurança — não só custo.</p>
+  <p class="cite"><strong>Garg et al.</strong> — <a href="https://arxiv.org/abs/2504.17119">arXiv:2504.17119</a> (2025). Survey abrangente de SLMs (&lt;10B) em saúde (privacidade on-prem, quantização, fine-tuning e custo). Em paralelo, benchmarks em português (<a href="https://doi.org/10.2196/89839">Fernandes da Silva et al., JMIR MedEdu 2026</a>) mostram SLMs puros 12–15&nbsp;pp atrás dos modelos de fronteira: eficiência ≠ confiabilidade. Síntese completa de saturação e lacunas em <a href="/pesquisa/panorama-surveys-lacunas-2026">surveys 2025–2026 e lacunas</a> e entradas na <a href="/pesquisa/bibliografia">bibliografia (§3c)</a>.</p>
+  <p><em>Gap documentado (direcção):</em> SLMs em tarefas clínicas complexas com avaliação de segurança e suporte simbólico — não só custo.</p>
 
   <h2>3. Síntese — gaps com evidência (intersecções)</h2>
   <table>

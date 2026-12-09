@@ -6,7 +6,7 @@ group: "Diário"
 ---
 <div class="diario-doc">
 
-<p class="meta">Leitura do recorte clínico + modelos de linguagem · nov/2026</p>
+<p class="meta">Leitura do recorte clínico + modelos de linguagem · nov–dez/2026</p>
 
   <div class="box">
     <p>Inventário do que sustenta o <a href="/pesquisa/slp_mapa_conceitual">mapa SLP</a>, o <a href="/pesquisa/survey/">survey</a>, a <a href="/pesquisa/revisao_exploratoria_gaps_llm_saude">revisão exploratória</a>, a <a href="/pesquisa/estrategia_benchmarks_desafios">estratégia por benchmarks</a>, a <a href="/pesquisa/matriz_oportunidades">matriz</a> e a <a href="/pesquisa/metodologia_wazlawick">metodologia</a>.</p>
@@ -196,7 +196,7 @@ group: "Diário"
         <td><a href="https://doi.org/10.1093/jamia/ocaf059">doi</a></td>
       </tr>
       <tr>
-        <td><em>A Survey on Unifying Large Language Models and Knowledge Graphs for Biomedicine and Healthcare</em> (BioMedKLM).</td>
+        <td>Xu, R. et al. <em>A Survey on Unifying Large Language Models and Knowledge Graphs for Biomedicine and Healthcare</em> (BioMedKLM). ACM SIGKDD / PMC.</td>
         <td>2025</td>
         <td>Framework survey LLM↔KG biomédico. <span class="tag cit">citado</span></td>
         <td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12995553/">PMC</a></td>
@@ -362,6 +362,58 @@ group: "Diário"
         <td>2025</td>
         <td>GNN temporal + SNOMED em EHR (risco clínico). <span class="tag cit">citado</span></td>
         <td><a href="https://arxiv.org/abs/2511.01249">arXiv:2511.01249</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3c. Surveys 2025–2026 (neuro-simbólico, RAG biomédico, SLMs), normalização ontológica e MCQ BR — rodada 08/12/2026</h2>
+  <p>Fonte da nota <a href="/pesquisa/panorama-surveys-lacunas-2026">panorama de surveys (2025–2026) e recorte de lacunas</a>. Complementa §2 e §3b sem alterar a contagem congelada S01–S52 de 29/11/2026.</p>
+  <table>
+    <thead>
+      <tr><th>Trabalho</th><th>Ano</th><th>Papel no recorte</th><th>Acesso</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Gorenshtein, A.; Omar, M.; Barash, Y.; Nadkarni, G. N.; Klang, E. <em>Neuro-symbolic LLM integration in clinical medicine: a systematic review and taxonomy</em>. npj Digital Medicine.</td>
+        <td>2026</td>
+        <td>PRISMA (21 estudos, 18 cenários); taxonomia em 4 níveis de autoridade simbólica; ganho mediano +21,9%; 100% mitigam alucinação e 81,0% alinham diretrizes; gargalos em OWL em tempo real e fidelidade estrutural. <span class="tag cit">citado</span></td>
+        <td><a href="https://doi.org/10.1038/s41746-026-03364-0">doi</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12935018/">PMC</a></td>
+      </tr>
+      <tr>
+        <td>He, J.; Zhang, B.; Rouhizadeh, H.; Chen, Y.; Yang, R.; Lu, J.; Chen, X.; Liu, N.; Li, I.; Teodoro, D. <em>Retrieval-Augmented Generation in Biomedicine: A Survey of Technologies, Datasets, and Clinical Applications</em>. Artificial Intelligence Review.</td>
+        <td>2026</td>
+        <td>Survey amplo (~180 registos) de RAG biomédico (naive, avançado, modular); confirma transição para grafos e métricas factuais clínicas. <span class="tag cit">citado</span></td>
+        <td><a href="https://doi.org/10.1007/s10462-026-11743-y">doi</a> · <a href="https://arxiv.org/abs/2505.01146">arXiv:2505.01146</a></td>
+      </tr>
+      <tr>
+        <td>Garg, M.; Raza, S.; Rayana, S.; Liu, X.; Sohn, S. <em>The Rise of Small Language Models in Healthcare: A Comprehensive Survey</em>.</td>
+        <td>2025</td>
+        <td>Survey abrangente de SLMs (&lt;10B) em saúde: privacidade on-prem, quantização, fine-tuning e limites em tarefas complexas. <span class="tag cit">citado</span></td>
+        <td><a href="https://arxiv.org/abs/2504.17119">arXiv:2504.17119</a> · <a href="https://doi.org/10.48550/arXiv.2504.17119">doi</a></td>
+      </tr>
+      <tr>
+        <td>Song, J.; Xu, Z.; Lu, Z.; Xiao, M.; Bi, C.; Zhang, Y.; Zheng, X.; Li, X.; Cao, Q.; Yang, H.; Shen, B. <em>OntologyAligner: Ontology-Aligned Retrieval and Hierarchy-Guided Large Language Model Reranking for Biomedical Ontology Normalization</em>.</td>
+        <td>2026</td>
+        <td>Normalização ontológica biomédica em múltiplos estágios (retrieval alinhado + reranking guiado por hierarquia); elo directo para L1/G1. <span class="tag cit">citado</span></td>
+        <td><a href="https://arxiv.org/abs/2609.10055">arXiv:2609.10055</a> · <a href="https://doi.org/10.48550/arXiv.2609.10055">doi</a></td>
+      </tr>
+      <tr>
+        <td>Wang, Z.; Wang, H.; Danek, B.; Li, Y.; Mack, C.; Arbuckle, L. <em>A perspective for adapting generalist AI to specialized medical AI applications and their challenges</em>. npj Digital Medicine.</td>
+        <td>2025</td>
+        <td>Perspectiva metodológica sobre limites de modelos generalistas vs. especialização clínica e validação. <span class="tag cit">citado</span></td>
+        <td><a href="https://doi.org/10.1038/s41746-025-01789-7">doi</a></td>
+      </tr>
+      <tr>
+        <td>Fernandes da Silva, F. de L. et al. <em>Performance of Large Language Models on the Brazilian National Medical Education Examination: Comparative Benchmark Study</em>. JMIR Medical Education, 12:e89839.</td>
+        <td>2026</td>
+        <td>Benchmark ENAMED (99 itens, 5 runs); erro de convergência; SLMs puros 12–15&nbsp;pp atrás dos frontier; reconhece limite de MCQ como proxy clínico. <span class="tag cit">citado</span></td>
+        <td><a href="https://doi.org/10.2196/89839">doi</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13263655/">PMC</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42213480/">PubMed</a></td>
+      </tr>
+      <tr>
+        <td>Bruneti Severino, J. V. et al. <em>Benchmarking open-source large language models on Portuguese Revalida multiple-choice questions</em>. BMJ Health &amp; Care Informatics.</td>
+        <td>2025</td>
+        <td>Benchmark Revalida em português com modelos abertos; antecedente na linha de exames MCQ no Brasil. <span class="tag cit">citado</span></td>
+        <td><a href="https://doi.org/10.1136/bmjhci-2024-101195">doi</a></td>
       </tr>
     </tbody>
   </table>
@@ -584,6 +636,6 @@ group: "Diário"
     </tbody>
   </table>
 
-  <p class="foot">Fontes de busca: <a href="https://ieeexplore.ieee.org/">IEEE Xplore</a>, <a href="https://dl.acm.org/">ACM Digital Library</a>, <a href="https://aclanthology.org/">ACL Anthology</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://arxiv.org/">arXiv</a>, <a href="https://physionet.org/">PhysioNet</a>, <a href="https://paperswithcode.com/">Papers with Code</a>, <a href="https://huggingface.co/datasets">Hugging Face Datasets</a>, <a href="https://biocreative.bioinformatics.udel.edu/">BioCreative</a>, <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>. Surveys de SLM e estudos hospitalares locais adicionais entram quando o full text estiver fichado.</p>
+  <p class="foot">Fontes de busca: <a href="https://ieeexplore.ieee.org/">IEEE Xplore</a>, <a href="https://dl.acm.org/">ACM Digital Library</a>, <a href="https://aclanthology.org/">ACL Anthology</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://arxiv.org/">arXiv</a>, <a href="https://physionet.org/">PhysioNet</a>, <a href="https://paperswithcode.com/">Papers with Code</a>, <a href="https://huggingface.co/datasets">Hugging Face Datasets</a>, <a href="https://biocreative.bioinformatics.udel.edu/">BioCreative</a>, <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>. Actualizada em 08/12/2026 (§3c: surveys 2025–2026, neuro-simbólico, SLMs, normalização ontológica e benchmarks MCQ BR).</p>
 
 </div>
