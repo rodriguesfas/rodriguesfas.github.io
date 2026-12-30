@@ -6,14 +6,14 @@ group: "Survey"
 ---
 <div class="diario-doc">
 
-<p class="meta">Contribuição&nbsp;1 da tese · prateleira de trabalho · 20/11/2026 · revista 29/11/2026</p>
+<p class="meta">Contribuição&nbsp;1 da tese · prateleira de trabalho · 20/11/2026 · revista 29/12/2026</p>
 
   <div class="box">
     <p>Esta pasta é o <strong>artigo de revisão</strong> em construção — não a revisão exploratória já feita. Alimenta-se de <a href="/pesquisa/revisao_exploratoria_gaps_llm_saude">gaps</a>, <a href="/pesquisa/estrategia_benchmarks_desafios">benchmarks</a> e da <a href="/pesquisa/bibliografia">bibliografia</a>, mas o entregável é um survey com protocolo, cobertura e síntese defendáveis (tipicamente 30–40 páginas; literatura a partir de ~2022). Esqueleto: <a href="/pesquisa/estrutura_tese_tres_contribuicoes">três contribuições</a>.</p>
   </div>
 
   <div class="box warn">
-    <p>Recorte de trabalho actual (ainda ajustável no <a href="/pesquisa/survey/protocolo">protocolo</a>): <strong>PLN clínico + representação semântica / grafos de conhecimento</strong>, com ênfase em português quando houver evidência, e contraste com RAG / LLMs sem estrutura. Objectivo fino da contribuição&nbsp;3 <em>não</em> se fecha aqui — o survey delimita o que já existe e o que falta.</p>
+    <p>Recorte consolidado (08–29/12/2026): foco único na <strong>Lacuna&nbsp;1 (G1 ∩ G3, extensão G4)</strong> — <strong>construção e validação de grafos de conhecimento clínicos orientados por ontologias a partir de narrativas médicas na era dos LLMs</strong>, com atenção a recursos não-ingleses (PT-BR, FR, IT). Ver <a href="/pesquisa/survey/proposta-l1-prisma">proposta PRISMA revisada (L1)</a> e <a href="/pesquisa/panorama-surveys-lacunas-2026">surveys 2025–2026 e lacunas</a>.</p>
   </div>
 
   <h2>Peças do survey</h2>
@@ -23,9 +23,14 @@ group: "Survey"
     </thead>
     <tbody>
       <tr>
-        <td><a href="/pesquisa/survey/protocolo">Protocolo de revisão</a></td>
+        <td><a href="/pesquisa/survey/protocolo">Protocolo de revisão (v1)</a></td>
         <td>Perguntas, inclusão/exclusão, fontes, anos, eixos de extracção</td>
         <td>Strings A/B/C fechadas (1.ª passagem)</td>
+      </tr>
+      <tr>
+        <td><a href="/pesquisa/survey/proposta-l1-prisma">Proposta PRISMA revisada (v2 — L1)</a></td>
+        <td>Título L1, RQ1–RQ5, diferenciação 2025–2026, IC/EC e strings PRISMA em 5 bases</td>
+        <td>Rascunho completo · 29/12/2026</td>
       </tr>
       <tr>
         <td><a href="/pesquisa/survey/matriz_artigos">Matriz de artigos</a></td>
@@ -80,11 +85,11 @@ group: "Survey"
 
   <h2>Próximo passo</h2>
   <ol>
-    <li><strong>Não submeter agora.</strong> O pacote BMC fica em espera (<code>manuscript/SUBMISSION.md</code>); funding/e-mail só quando houver decisão de envio.</li>
-    <li>Seguir a agenda de método em <a href="/pesquisa/survey/gaps_residuais">G1∩G3</a> (schema SemClinBr → grafo + métricas de construção; G2 no mesmo protocolo).</li>
-    <li>Snowball r2 / revisão do manuscript só se abrir buraco bibliográfico ou pedido explícito de envio.</li>
+    <li><strong>Validar o protocolo v2 (<a href="/pesquisa/survey/proposta-l1-prisma">proposta PRISMA — L1</a>)</strong> antes de disparar a 2.ª passagem completa em PubMed, Scopus, IEEE Xplore, ACM DL e ACL Anthology.</li>
+    <li><strong>Manter o pacote BMC v0.4 em espera</strong> (<code>manuscript/SUBMISSION.md</code>); não submeter antes de fechar a 2.ª passagem alinhada à Lacuna&nbsp;1.</li>
+    <li>Preparar em paralelo o desenho experimental da Contribuição&nbsp;2 em <a href="/pesquisa/survey/gaps-residuais">G1∩G3</a> (≥3 datasets: PT-BR, FR e baseline EN; métricas de construção do grafo).</li>
   </ol>
 
-  <p class="foot">Menu <em>Survey</em> no lateral. Nota de 20/11/2026 · revista 29/11/2026 (contribuição 1 em rascunho; submissão diferida).</p>
+  <p class="foot">Menu <em>Survey</em> no lateral. Nota de 20/11/2026 · revista 29/12/2026 (proposta PRISMA v2 para Lacuna 1 adicionada; pacote BMC v0.4 em espera).</p>
 
 </div>

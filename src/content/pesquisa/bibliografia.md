@@ -366,8 +366,8 @@ group: "Diário"
     </tbody>
   </table>
 
-  <h2>3c. Surveys 2025–2026 (neuro-simbólico, RAG biomédico, SLMs), normalização ontológica e MCQ BR — rodada 08/12/2026</h2>
-  <p>Fonte da nota <a href="/pesquisa/panorama-surveys-lacunas-2026">panorama de surveys (2025–2026) e recorte de lacunas</a>. Complementa §2 e §3b sem alterar a contagem congelada S01–S52 de 29/11/2026.</p>
+  <h2>3c. Surveys 2025–2026 (neuro-simbólico, RAG biomédico, SLMs), normalização ontológica, corpora abertos não-ingleses e MCQ BR — rodadas dez/2026</h2>
+  <p>Fonte da nota <a href="/pesquisa/panorama-surveys-lacunas-2026">panorama de surveys (2025–2026) e recorte de lacunas</a> e da <a href="/pesquisa/survey/proposta-l1-prisma">proposta PRISMA revisada (Lacuna 1)</a>. Complementa §2 e §3b sem alterar a contagem congelada S01–S52 de 29/11/2026.</p>
   <table>
     <thead>
       <tr><th>Trabalho</th><th>Ano</th><th>Papel no recorte</th><th>Acesso</th></tr>
@@ -414,6 +414,12 @@ group: "Diário"
         <td>2025</td>
         <td>Benchmark Revalida em português com modelos abertos; antecedente na linha de exames MCQ no Brasil. <span class="tag cit">citado</span></td>
         <td><a href="https://doi.org/10.1136/bmjhci-2024-101195">doi</a></td>
+      </tr>
+      <tr>
+        <td>Ferrazzi, P.; Calderaro, M.; Campana, P. G.; Catania, F.; Fontana, L.; Frontini, D.; Ghilardi, G.; Labruna, T.; Lavelli, A.; Nattino, G.; Signorini, F.; Speranza, M.; Zanoli, R.; Zatelli, D.; Bertolini, G.; Magnini, B. <em>eCREAM-medCorpus-v1.1, a freely accessible dataset of 9.3 million clinical notes from emergency departments of five Italian hospitals</em>. arXiv (cs.CL).</td>
+        <td>2026</td>
+        <td>9,3&nbsp;M de notas clínicas reais desidentificadas (293,6&nbsp;M de palavras) de pronto-socorros de 5 hospitais italianos (2021–2023), acesso aberto (CC-BY 4.0); reforça a disponibilidade de narrativas clínicas não-inglesas em línguas românicas sem gold ontológico (paralelo ao <a href="https://doi.org/10.13026/ay8n-qf21">BRATECA</a> em PT-BR) para IE, generalização cross-institucional e avaliação de LLMs. <span class="tag cit">citado</span></td>
+        <td><a href="https://arxiv.org/abs/2612.41323v1">arXiv:2612.41323v1</a></td>
       </tr>
     </tbody>
   </table>
@@ -636,6 +642,6 @@ group: "Diário"
     </tbody>
   </table>
 
-  <p class="foot">Fontes de busca: <a href="https://ieeexplore.ieee.org/">IEEE Xplore</a>, <a href="https://dl.acm.org/">ACM Digital Library</a>, <a href="https://aclanthology.org/">ACL Anthology</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://arxiv.org/">arXiv</a>, <a href="https://physionet.org/">PhysioNet</a>, <a href="https://paperswithcode.com/">Papers with Code</a>, <a href="https://huggingface.co/datasets">Hugging Face Datasets</a>, <a href="https://biocreative.bioinformatics.udel.edu/">BioCreative</a>, <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>. Actualizada em 08/12/2026 (§3c: surveys 2025–2026, neuro-simbólico, SLMs, normalização ontológica e benchmarks MCQ BR).</p>
+  <p class="foot">Fontes de busca: <a href="https://ieeexplore.ieee.org/">IEEE Xplore</a>, <a href="https://dl.acm.org/">ACM Digital Library</a>, <a href="https://aclanthology.org/">ACL Anthology</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/">PubMed</a>, <a href="https://arxiv.org/">arXiv</a>, <a href="https://physionet.org/">PhysioNet</a>, <a href="https://paperswithcode.com/">Papers with Code</a>, <a href="https://huggingface.co/datasets">Hugging Face Datasets</a>, <a href="https://biocreative.bioinformatics.udel.edu/">BioCreative</a>, <a href="https://github.com/ajdavidl/Portuguese-NLP">Portuguese-NLP</a>. Actualizada em 29/12/2026 (§3c: surveys 2025–2026, neuro-simbólico, SLMs, normalização ontológica, benchmarks MCQ BR e <a href="https://arxiv.org/abs/2612.41323v1">eCREAM-medCorpus-v1.1</a>).</p>
 
 </div>
