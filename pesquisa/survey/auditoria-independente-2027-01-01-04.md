@@ -1,0 +1,17 @@
+# Auditoria independente — 2027-01-01, rodada 04
+
+Base: protocolo V2 e matriz dev (blob 38621de53faeacd73bba23dd4777c5ea7c6021b5; 52 IDs únicos). refs.bib d8f933abf0324141ffce499d33f5cd1833e22adc. Busca de commits por survey retornou vazio; histórico de branch não confirmado. Nenhuma alteração à matriz histórica.
+
+## S44 — Oliveira e Rodrigues, PROPOR 2026, pp.128–134
+Fonte primária: https://aclanthology.org/2026.propor-2.20.pdf (seções 3–5, tabelas 2–3, apêndice). Autoria confirmada; DOI não consta no registro bibliográfico anterior.
+População automática OWL a partir de anotações SemClinBr, não extração de texto bruto. 1.000 episódios, 57 classes, 17.663 indivíduos, 87.634 axiomas. HermiT sem contradições detectadas e consultas SPARQL. A ficha histórica subestima a população automática; distinguir escala de população de escala de extração. Consistência lógica não demonstra correção clínica. Duplicatas lexicais, relações genéricas e alinhamento formal SNOMED/ICD ainda pendentes. IC1–3 e IC5 atendidos; IC4 atendido para avaliação estrutural descritiva com protocolo explícito, não para precisão factual. Elegível provisoriamente como etapa de construção, sem duplicar ID. EC1–5 sem exclusão evidente.
+
+## S46 — Araujo, Moro, Martinez, PROPOR 2026, pp.1085–1091
+Registro https://aclanthology.org/2026.propor-1.115/ (DOI não informado); PDF https://aclanthology.org/2026.propor-1.115.pdf, seção 4 e tabela 1.
+Dez narrativas TempClinBr, 111 spans de referência. Classificação semântica, não codificação de IDs SNOMED. Llama 3 8B local. Recall não calculado. A ficha afirma superioridade da avaliação LLM; tabela 1 contradiz generalização: GPT-4.1 BERT 58/91 (63,7%), LLM 46/91 (50,5%). São proporções de saídas julgadas corretas, não F1. Mesmo modelo gerador e avaliador em sessões separadas: risco de viés correlacionado permanece, embora haja revisão humana. Negação ausente. IC1,2,4,5 atendidos; IC3 elegível provisoriamente como etapa transferível de categorização, não como KG completo. EC4 não aplicável se considerada categorização semântica; registrar fronteira de escopo. Sem novo ID.
+
+## Síntese proposta para manuscrito (não incorporada)
+G1: população OWL a partir de anotações PT-BR já demonstrada; separar extração de spans, categorização, ligação a IDs e população. G2: execução local de modelo compacto não demonstra eficiência comparativa. G3: separar consistência lógica, fidelidade ao texto e avaliação humana independente; não usar proporção de acertos como recall/F1. G4: episódios e negação não demonstram resolução longitudinal de conflitos. Hipóteses de lacuna, não originalidade comprovada.
+
+## Snowballing e PRISMA
+Referências retrospectivas selecionadas para triagem futura: Abdulnazar et al. (2023), SapBERT-based medical concept normalization using SNOMED CT, SHTI 302:825–826; Khan (2024), Extraction of normalized symptom mentions from clinical narratives using large language models. DOI e elegibilidade ainda não verificados. Busca exploratória web: NormaTex MapSNOMED clinical narratives; recuperação direta dos dois PDFs ACL. Não executadas buscas nativas ou exportações das cinco bases. 2 registros históricos reavaliados, 0 novas inclusões, 2 referências selecionadas sem triagem definitiva. Não alterar PRISMA formal. Auditoria crítica de afirmações nas fichas, sem atribuir autoria a agentes sem histórico verificável. Próxima etapa: validar referências retrospectivas, Kim et al., ampliar reclassificação V2 e integrar correções ao manuscrito após identificar versão corrente.
